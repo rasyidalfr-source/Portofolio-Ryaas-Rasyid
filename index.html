@@ -198,7 +198,6 @@
     .social-brand-icon.whatsapp { color:#25D366; }
     .social-brand-icon.email { color:currentColor; }
     @media (prefers-reduced-motion:reduce) { .section-doodle,.ornament-frame::after { animation:none !important; } }
-
   </style>
 </head>
 <body class="bg-canvas text-ink bg-editorial-grid selection:bg-acid selection:text-ink">
@@ -234,7 +233,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
       <nav id="nav-container" class="flex items-center justify-between rounded-full px-4 sm:px-6 py-2.5 transition-all duration-300 border border-transparent">
         <a href="#hero" class="flex items-center gap-2.5 group cursor-trigger" aria-label="Home">
-          
           <span id="nav-brand-name" class="font-display font-bold text-base sm:text-lg tracking-tight uppercase">
             RYAAS RASYID
           </span>
@@ -333,7 +331,6 @@
         <div class="hero-stagger flex flex-wrap items-center justify-between gap-3 pb-5 mb-10 border-b border-ink/15">
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-acid text-ink border border-ink font-mono text-xs font-bold uppercase tracking-wider">
-              
               <span>OPEN FOR COLLABORATION</span>
             </span>
             <span id="hero-positioning-pill" class="px-3.5 py-1 rounded-full bg-surface border border-ink/15 font-mono text-xs text-ink font-medium uppercase tracking-wide">
@@ -342,7 +339,6 @@
           </div>
 
           <div class="flex items-center gap-2.5 font-mono text-xs text-ink font-medium px-3.5 py-1 rounded-full bg-canvas border border-ink/15">
-            
             <span id="hero-location-label">SURAKARTA, ID</span>
             <span class="text-muted">•</span>
             <span id="surakarta-live-clock" class="font-bold text-ink">--:-- WIB</span>
@@ -396,7 +392,7 @@
               <div id="hero-social-links" class="flex items-center gap-2.5"></div>
               <button
                 type="button"
-                onclick="copyToClipboard('rasyidalfr@gmail.com', 'Alamat email berhasil disalin!')"
+                onclick="copyToClipboard(PORTFOLIO_CONFIG.social.email.address, 'Alamat email berhasil disalin!')"
                 class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-surface hover:bg-acid border-2 border-ink font-mono text-xs font-semibold text-ink transition-colors cursor-trigger"
                 title="Salin Email"
               >
@@ -865,7 +861,6 @@
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/15">
         <div class="space-y-2 max-w-lg">
           <div class="flex items-center gap-2.5">
-            
             <h3 id="footer-name" class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight">
               RYAAS RASYID AL-FARA
             </h3>
@@ -1650,19 +1645,31 @@
 
     function copyToClipboard(text, successMsg) {
       try {
-        const tempInput = document.createElement("textarea");
-        tempInput.value = text;
-        tempInput.setAttribute("readonly", "");
-        tempInput.style.position = "fixed";
-        tempInput.style.opacity = "0";
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        showToast(successMsg || `Disalin: ${text}`);
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg || `Disalin: ${text}`);
+          }).catch(() => {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
       } catch (err) {
         showToast(`Kontak: ${text}`);
       }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(successMsg || `Disalin: ${text}`);
     }
 
     /* =========================================================================
@@ -1780,7 +1787,6 @@
         .map(
           (val, idx) => `
           <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full ${idx % 2 === 0 ? "bg-acid/60" : "bg-surface"} border border-ink text-xs sm:text-sm font-semibold text-ink">
-            
             ${val}
           </span>
         `
@@ -1837,8 +1843,8 @@
         )
         .join("");
 
-      renderSkills("All");
-      renderProjects("All");
+      renderSkills("All", false);
+      renderProjects("All", false);
 
       // Education & Certifications
       document.getElementById("education-list").innerHTML = education
@@ -1949,7 +1955,7 @@
         )
         .join("");
 
-      // Direct Contact List with Quick Copy Buttons
+      // Direct Contact List with Quick Copy Buttons (BUG FIXED: using item.iconClass instead of undefined item.key)
       document.getElementById("direct-contact-list").innerHTML = networkingCards
         .map(
           (item) => `
@@ -1958,7 +1964,7 @@
                ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
                class="flex items-center gap-3.5 min-w-0 flex-1">
               <span class="w-10 h-10 rounded-xl bg-canvas border border-borderline flex items-center justify-center text-ink group-hover:text-accent shrink-0 transition-colors">
-                <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
+                <i class="${item.icon} social-brand-icon ${item.iconClass}" aria-hidden="true"></i>
               </span>
               <div class="min-w-0">
                 <p class="font-mono text-[11px] uppercase tracking-wider text-muted">${item.name}</p>
@@ -1990,7 +1996,7 @@
              ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""}
              aria-label="${item.data.label}"
              class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
-            <i class="${item.icon} social-brand-icon ${item.iconClass}" aria-hidden="true"></i>
+            <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
           </a>
         `
         )
@@ -2004,7 +2010,7 @@
     /* =========================================================================
        INTERACTIVE SKILLS RENDERER
        ========================================================================= */
-    function renderSkills(activeCategory = "All") {
+    function renderSkills(activeCategory = "All", animate = true) {
       const categories = ["All", ...PORTFOLIO_CONFIG.skills.map((s) => s.category)];
       const tabsContainer = document.getElementById("skills-filter-tabs");
 
@@ -2014,7 +2020,7 @@
           return `
             <button
               type="button"
-              onclick="renderSkills('${cat}')"
+              onclick="renderSkills('${cat}', true)"
               class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 ${
                 isActive
                   ? "bg-ink text-canvas shadow-sm"
@@ -2042,7 +2048,6 @@
                   <i data-lucide="${group.icon}" class="w-5 h-5"></i>
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-ink/20 font-mono text-[11px] uppercase tracking-wider text-ink font-semibold">
-                  
                   ${group.items.length} Core Areas
                 </span>
               </div>
@@ -2072,12 +2077,20 @@
         .join("");
 
       if (window.lucide) window.lucide.createIcons();
+
+      if (animate && window.gsap) {
+        gsap.fromTo(
+          "#skills-grid .skill-card",
+          { y: 16, opacity: 0, scale: 0.98 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.06, ease: "power2.out", clearProps: "transform,opacity" }
+        );
+      }
     }
 
     /* =========================================================================
        INTERACTIVE PROJECTS RENDERER & DETAIL MODAL
        ========================================================================= */
-    function renderProjects(activeFilter = "All") {
+    function renderProjects(activeFilter = "All", animate = true) {
       const categories = ["All", ...new Set(PORTFOLIO_CONFIG.projects.map((p) => p.category))];
       const filterContainer = document.getElementById("project-filters");
 
@@ -2087,7 +2100,7 @@
           return `
             <button
               type="button"
-              onclick="renderProjects('${cat}')"
+              onclick="renderProjects('${cat}', true)"
               class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
                 isActive
                   ? "bg-accent text-white"
@@ -2166,6 +2179,14 @@
         .join("");
 
       if (window.lucide) window.lucide.createIcons();
+
+      if (animate && window.gsap) {
+        gsap.fromTo(
+          "#projects-grid .project-card",
+          { y: 18, opacity: 0, scale: 0.98 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.45, stagger: 0.08, ease: "power2.out", clearProps: "transform,opacity" }
+        );
+      }
     }
 
     function openProjectModal(projectId) {
@@ -2282,7 +2303,7 @@
         );
 
         if (filtered.length === 0) {
-          resultsList.innerHTML = `<p class="text-center font-mono text-xs text-muted py-6">Tidak ada hasil untuk "${query}"</p>`;
+          resultsList.innerHTML = `<p class="text-center font-mono text-xs text-muted py-6">Tidak ada hasil untuk "${escapeHtmlAttr(query)}"</p>`;
           return;
         }
 
@@ -2961,7 +2982,7 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast("File index.html terbaru berhasil diunduh!");
       });
     }
@@ -2975,7 +2996,6 @@
       const submitBtn = document.getElementById("contact-submit-btn");
       const submitText = document.getElementById("submit-btn-text");
       const fallbackBtn = document.getElementById("fallback-mailto-btn");
-      const targetEmail = PORTFOLIO_CONFIG.social.email.address;
 
       function showFeedback(message, isSuccess) {
         feedback.textContent = message;
@@ -2988,6 +3008,7 @@
       }
 
       fallbackBtn.addEventListener("click", () => {
+        const targetEmail = PORTFOLIO_CONFIG.social.email.address;
         const name = document.getElementById("contact-name").value.trim();
         const subject = document.getElementById("contact-subject").value.trim() || "Portfolio Inquiry";
         const message = document.getElementById("contact-message").value.trim();
@@ -2998,6 +3019,7 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
+        const targetEmail = PORTFOLIO_CONFIG.social.email.address;
         const name = document.getElementById("contact-name").value.trim();
         const email = document.getElementById("contact-email").value.trim();
         const subject = document.getElementById("contact-subject").value.trim();
@@ -3207,6 +3229,7 @@
         gsap.from(cards, {
           x: (i) => i % 2 === 0 ? -24 : 24, y: 16, opacity: 0, scale: 0.97,
           duration: 0.75, stagger: 0.10, ease: "power3.out",
+          clearProps: "transform,opacity",
           scrollTrigger: { trigger: grid, start: "top 86%", once: true },
         });
       });
@@ -3217,6 +3240,7 @@
           x: index % 2 ? 34 : -34,
           clipPath: "inset(0 18% 0 18%)", opacity: 0, duration: 0.9,
           ease: "power3.out",
+          clearProps: "transform,opacity,clipPath",
           scrollTrigger: { trigger: heading, start: "top 88%", once: true },
         });
       });
@@ -3250,8 +3274,6 @@
       }
 
       // Organization timeline: use one dedicated animation per item.
-      // Do not animate these cards in the generic grid animation above;
-      // duplicate GSAP "from" tweens can leave the cards transparent.
       gsap.utils.toArray("#experience-timeline-list .timeline-item").forEach((item, index) => {
         const dot = item.querySelector(".timeline-dot");
 
