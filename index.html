@@ -3201,7 +3201,7 @@
       });
 
       // Cards enter from alternating sides with a soft stagger.
-      gsap.utils.toArray("#experience-timeline-list, #skills-grid, #projects-grid, #education-list, #certifications-list, #networking-cards-grid").forEach((grid) => {
+      gsap.utils.toArray("#skills-grid, #projects-grid, #education-list, #certifications-list, #networking-cards-grid").forEach((grid) => {
         const cards = grid.children;
         if (!cards.length) return;
         gsap.from(cards, {
@@ -3249,23 +3249,38 @@
         });
       }
 
-      gsap.utils.toArray(".timeline-item").forEach((item) => {
+      // Organization timeline: use one dedicated animation per item.
+      // Do not animate these cards in the generic grid animation above;
+      // duplicate GSAP "from" tweens can leave the cards transparent.
+      gsap.utils.toArray("#experience-timeline-list .timeline-item").forEach((item, index) => {
         const dot = item.querySelector(".timeline-dot");
-        gsap.from(item, {
-          x: -20,
-          opacity: 0,
-          duration: 0.7,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: item,
-            start: "top 82%",
-            once: true,
-            onEnter: () => {
-              if (dot) dot.classList.add("bg-accent", "border-accent");
+
+        gsap.fromTo(
+          item,
+          { x: index % 2 === 0 ? -28 : 28, y: 18, opacity: 0, scale: 0.985 },
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.8,
+            delay: index * 0.04,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 88%",
+              once: true,
+              onEnter: () => {
+                if (dot) dot.classList.add("bg-accent", "border-accent");
+              },
             },
-          },
-        });
+          }
+        );
       });
+
+      // Recalculate trigger positions after dynamic content has been rendered.
+      requestAnimationFrame(() => ScrollTrigger.refresh());
 
       // Scroll Progress Bar & Active Section Highlight
       const navContainer = document.getElementById("nav-container");
