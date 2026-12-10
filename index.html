@@ -306,6 +306,7 @@
         <ul class="hidden lg:flex items-center gap-1 bg-surface/85 backdrop-blur-md px-2 py-1.5 rounded-full border border-borderline/90">
           <li><a href="#about" data-nav="about" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">About</a></li>
           <li><a href="#experience" data-nav="experience" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Experience</a></li>
+          <li><a href="#volunteer-gallery" data-nav="volunteer-gallery" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Moments</a></li>
           <li><a href="#skills" data-nav="skills" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Skills</a></li>
           <li><a href="#projects" data-nav="projects" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Projects</a></li>
           <li><a href="#education" data-nav="education" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Education</a></li>
@@ -349,8 +350,24 @@
           <span>02. Experience</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
+        <a href="#volunteer-gallery" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+          <span>03. Moments &amp; Volunteer</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+        </a>
         <a href="#skills" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
-          <span>03. Skills</span>
+          <span>04. Skills</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+        </a>
+        <a href="#projects" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+          <span>05. Projects</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+        </a>
+        <a href="#education" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+          <span>06. Education</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+        </a>
+        <a href="#networking" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+          <span>07. Social</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
         <a href="#projects" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
@@ -672,13 +689,38 @@
     </section>
 
     <!-- =====================================================================
+         C2. GALERI FOTO & PENGALAMAN VOLUNTEER (Polaroid & Editorial Scrapbook)
+         ===================================================================== -->
+    <section id="volunteer-gallery" class="py-20 md:py-28 border-t border-borderline relative overflow-hidden">
+      <span class="section-doodle star left-[6%] top-20" aria-hidden="true">✳</span>
+      <span class="section-doodle spark right-[7%] bottom-16" aria-hidden="true">✦</span>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-acid/80 border border-ink/30 font-mono text-xs uppercase tracking-[0.18em] text-ink font-bold mb-2">
+              03 // MOMENTS &amp; VOLUNTEER
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+              Volunteer <span class="font-serif italic font-normal lowercase text-accent">&amp;</span> Gallery.
+            </h2>
+          </div>
+          <div id="gallery-filter-tabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Grid Kartu Polaroid Foto & Cerita Volunteer -->
+        <div id="volunteer-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          D. SKILLS & EXPERTISE
          ===================================================================== -->
     <section id="skills" class="py-20 md:py-28 border-t border-borderline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">03 // SKILLS</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">04 // SKILLS</span>
             <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
               Capabilities.
             </h2>
@@ -700,7 +742,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">04 // PROJECTS</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">05 // PROJECTS</span>
             <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
               Selected Works.
             </h2>
@@ -719,7 +761,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
           <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">05 // EDUCATION</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">06 // EDUCATION</span>
             <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
               Academic &amp; Growth.
             </h2>
@@ -759,7 +801,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink mb-2">06 // SOCIAL</span>
+            <span class="inline-block px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink mb-2">07 // SOCIAL</span>
             <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
               Digital <span class="font-serif italic font-normal lowercase text-accent">Presence.</span>
             </h2>
@@ -781,7 +823,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5 space-y-6 reveal-up">
             <div>
-              <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">07 // CONTACT</span>
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent block mb-2">08 // CONTACT</span>
               <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase leading-[1.05]">
                 Let's Collaborate.
               </h2>
@@ -1136,6 +1178,26 @@
           <input type="text" id="edit-studio-pin" maxlength="8" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-xs" />
         </div>
       </div>
+
+      <!-- 4. Kelola Galeri Foto & Pengalaman Volunteer -->
+      <div class="space-y-3 p-4 rounded-2xl bg-surface border border-borderline">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase font-bold text-ink">4. Galeri Foto &amp; Volunteer</p>
+            <p class="text-[11px] text-muted">Tambah atau ganti foto momen volunteer Anda.</p>
+          </div>
+          <button
+            type="button"
+            onclick="addStudioGalleryItem()"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-acid text-ink border border-ink font-mono text-[11px] font-bold hover:bg-accent hover:text-white transition-colors"
+          >
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Tambah Foto</span>
+          </button>
+        </div>
+
+        <div id="studio-gallery-list" class="space-y-3 pt-1"></div>
+      </div>
     </div>
 
     <!-- Footer Studio Actions -->
@@ -1271,6 +1333,53 @@
           type: "Community",
           description:
             "Fasilitator pengembangan diri mahasiswa serta relawan festival budaya di Surakarta.",
+        },
+        {
+          period: "2026",
+          role: "Volunteer Festival Budaya & Acara Kota",
+          organization: "Solo Menari 2026, FESTARA 2026, FESPIN XIII 2026 & Pendhapi Balai Kota",
+          type: "Volunteering",
+          description:
+            "Relawan operasional lapangan festival seni nasional serta koordinasi administrasi sertifikat peserta sarasehan.",
+        },
+      ],
+
+      gallery: [
+        {
+          id: "gal-1",
+          title: "Volunteer Solo Menari 2026",
+          category: "Volunteer",
+          year: "2026",
+          location: "Surakarta",
+          image: "https://placehold.co/800x600/EFECE6/0E0E10?text=SOLO+MENARI+2026",
+          caption: "Bertugas di tim operasional lapangan dan koordinasi peserta pada perhelatan seni Solo Menari 2026.",
+        },
+        {
+          id: "gal-2",
+          title: "FESTARA & FESPIN XIII 2026",
+          category: "Volunteer",
+          year: "2026",
+          location: "Surakarta",
+          image: "https://placehold.co/800x600/C7B8FF/0E0E10?text=FESTARA+%26+FESPIN+2026",
+          caption: "Mendukung kelancaran acara festival budaya mahasiswa bersama panitia lintas kampus.",
+        },
+        {
+          id: "gal-3",
+          title: "Sarasehan Pendhapi Balai Kota",
+          category: "Volunteer",
+          year: "2026",
+          location: "Balai Kota Surakarta",
+          image: "https://placehold.co/800x600/D4FF33/0E0E10?text=BALAI+KOTA+SURAKARTA",
+          caption: "Membantu koordinasi registrasi dan pendataan sertifikat peserta sarasehan tingkat kota.",
+        },
+        {
+          id: "gal-4",
+          title: "Kepemimpinan HIMAPSI",
+          category: "Campus Moments",
+          year: "2026",
+          location: "Universitas Tiga Serangkai",
+          image: "https://placehold.co/800x600/18181B/F5F4EE?text=HIMAPSI+MOMENTS",
+          caption: "Momen kebersamaan pengurus Himpunan Mahasiswa Psikologi dalam menjalankan program kerja.",
         },
       ],
 
@@ -1421,6 +1530,7 @@
         const parsed = JSON.parse(saved);
         if (parsed.personal) Object.assign(PORTFOLIO_CONFIG.personal, parsed.personal);
         if (parsed.security) Object.assign(PORTFOLIO_CONFIG.security, parsed.security);
+        if (Array.isArray(parsed.gallery)) PORTFOLIO_CONFIG.gallery = parsed.gallery;
       } catch (e) {
         console.warn("Gagal memuat konfigurasi tersimpan:", e);
       }
@@ -1433,6 +1543,7 @@
           JSON.stringify({
             personal: PORTFOLIO_CONFIG.personal,
             security: PORTFOLIO_CONFIG.security,
+            gallery: PORTFOLIO_CONFIG.gallery,
           })
         );
       } catch (e) {
@@ -1576,14 +1687,385 @@
           heroImg.src = "https://placehold.co/800x1000/EFECE6/111111?text=RYAAS+RASYID";
         };
       }
+
+      // Hero Social Icons (LinkedIn, Instagram, Email, WhatsApp)
+      const socialPlatforms = [
+        { key: "linkedin", icon: "fa-brands fa-linkedin-in", data: social.linkedin },
+        { key: "instagram", icon: "fa-brands fa-instagram", data: social.instagram },
+        { key: "email", icon: "fa-solid fa-envelope", data: social.email },
+        { key: "whatsapp", icon: "fa-brands fa-whatsapp", data: social.whatsapp },
+      ];
+
+      const heroSocialEl = document.getElementById("hero-social-links");
+      if (heroSocialEl) {
+        heroSocialEl.innerHTML = socialPlatforms
+          .map(
+            (item) => `
+            <a href="${item.data.url}"
+               ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""}
+               aria-label="${item.data.label}"
+               title="${item.data.label}"
+               class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] flex items-center justify-center transition-all duration-200 cursor-trigger">
+              <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
+            </a>
+          `
+          )
+          .join("");
+      }
+
+      // About Section
+      const aboutImg = document.getElementById("about-secondary-img");
+      if (aboutImg) {
+        aboutImg.src = personal.secondaryImage;
+        aboutImg.onerror = () => {
+          aboutImg.src = "https://placehold.co/900x620/111111/F7F6F2?text=FOTO+KEGIATAN";
+        };
+      }
+      setTextSafe("about-statement", `"${personal.personalStatement}"`);
+      setTextSafe("about-intro-text", personal.aboutNarrative);
+      setTextSafe("about-education-summary", personal.educationSummary);
+      setTextSafe("about-interests-summary", personal.interestsSummary);
+
+      // Experience Timeline
+      const expListEl = document.getElementById("experience-timeline-list");
+      if (expListEl) {
+        expListEl.innerHTML = experiences
+          .map(
+            (exp) => `
+            <article class="timeline-item relative pl-12 md:pl-20">
+              <span class="timeline-dot absolute left-[9px] md:left-[25px] top-6 w-4 h-4 rounded-full bg-canvas border-[3px] border-ink transition-colors duration-300"></span>
+              <div class="p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:shadow-neo transition-all duration-300">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs text-ink font-bold">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                    ${exp.period}
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-surface border border-ink/20 font-mono text-[11px] uppercase tracking-wider text-ink font-semibold">
+                    ${exp.type}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-ink mb-1">${exp.role}</h3>
+                <p class="font-bold text-sm text-accent mb-3">${exp.organization}</p>
+                <p class="text-sm text-muted leading-relaxed">${exp.description}</p>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+      }
+      renderGallery("All", false);
+      renderSkills("All", false);
+      renderProjects("All", false);
+
+      // Education & Certifications
+      const eduListEl = document.getElementById("education-list");
+      if (eduListEl) {
+        eduListEl.innerHTML = education
+          .map(
+            (edu) => `
+            <div class="p-5 rounded-3xl bg-surface/70 border-2 border-ink/15 hover:border-ink transition-colors">
+              <span class="font-mono text-xs text-accent font-bold block mb-1.5">${edu.period}</span>
+              <h4 class="font-display font-bold text-lg text-ink mb-1">${edu.institution}</h4>
+              <p class="font-semibold text-sm text-ink/85 mb-2">${edu.degree}</p>
+              <p class="text-xs text-muted leading-relaxed">${edu.notes}</p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const certListEl = document.getElementById("certifications-list");
+      if (certListEl) {
+        certListEl.innerHTML = certifications
+          .map(
+            (cert) => `
+            <div class="p-5 rounded-2xl bg-canvas border-2 border-ink/15 hover:border-ink hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface border border-ink/10 font-mono text-[10px] text-muted uppercase">
+                    ${cert.type}
+                  </span>
+                  <span class="font-mono text-xs text-ink font-bold">${cert.year}</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-ink leading-snug mb-2">
+                  ${cert.title}
+                </h4>
+              </div>
+              <p class="font-mono text-xs text-muted pt-2.5 border-t border-borderline/60">
+                ${cert.issuer}
+              </p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      // Social Media & Networking Cards (LinkedIn, Instagram, WhatsApp, Email)
+      const networkingCards = [
+        {
+          name: social.linkedin.label,
+          handle: social.linkedin.handle,
+          url: social.linkedin.url,
+          desc: social.linkedin.description,
+          icon: "fa-brands fa-linkedin-in",
+          iconClass: "linkedin",
+          cta: "Connect on LinkedIn",
+          external: true,
+        },
+        {
+          name: social.instagram.label,
+          handle: social.instagram.handle,
+          url: social.instagram.url,
+          desc: social.instagram.description,
+          icon: "fa-brands fa-instagram",
+          iconClass: "instagram",
+          cta: "Follow on Instagram",
+          external: true,
+        },
+        {
+          name: social.whatsapp.label,
+          handle: social.whatsapp.displayNumber,
+          url: social.whatsapp.url,
+          desc: social.whatsapp.description,
+          icon: "fa-brands fa-whatsapp",
+          iconClass: "whatsapp",
+          cta: "Chat via WhatsApp",
+          external: true,
+        },
+        {
+          name: social.email.label,
+          handle: social.email.address,
+          url: social.email.url,
+          desc: social.email.description,
+          icon: "fa-solid fa-envelope",
+          iconClass: "email",
+          cta: "Send an Email",
+          external: false,
+        },
+      ];
+
+      const netGridEl = document.getElementById("networking-cards-grid");
+      if (netGridEl) {
+        netGridEl.innerHTML = networkingCards
+          .map(
+            (net) => `
+            <a href="${net.url}"
+               ${net.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
+               class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas hover:shadow-neo-accent hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[230px] cursor-trigger">
+              <div class="flex items-start justify-between">
+                <span class="w-12 h-12 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border border-ink flex items-center justify-center transition-colors duration-300">
+                  <i class="${net.icon} social-brand-icon ${net.iconClass}" aria-hidden="true"></i>
+                </span>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-ink group-hover:text-acid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+
+              <div class="mt-6">
+                <h3 class="font-display font-bold text-xl mb-1">${net.name}</h3>
+                <p class="font-mono text-xs text-accent group-hover:text-acid mb-2 break-all">${net.handle}</p>
+                <p class="text-xs text-muted group-hover:text-canvas/80 leading-relaxed mb-4">
+                  ${net.desc}
+                </p>
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-bold">
+                  ${net.cta} ↗
+                </span>
+              </div>
+            </a>
+          `
+          )
+          .join("");
+      }
+
+      // Direct Contact List
+      const directListEl = document.getElementById("direct-contact-list");
+      if (directListEl) {
+        directListEl.innerHTML = networkingCards
+          .map(
+            (item) => `
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-surface/70 hover:bg-surface border border-borderline hover:border-ink/40 transition-all group">
+              <a href="${item.url}"
+                 ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                 class="flex items-center gap-3.5 min-w-0 flex-1">
+                <span class="w-10 h-10 rounded-xl bg-canvas border border-borderline flex items-center justify-center text-ink group-hover:text-accent shrink-0 transition-colors">
+                  <i class="${item.icon} social-brand-icon ${item.iconClass}" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-muted">${item.name}</p>
+                  <p class="font-semibold text-sm text-ink truncate">${item.handle}</p>
+                </div>
+              </a>
+              <button
+                type="button"
+                onclick="copyToClipboard('${item.handle}', '${item.name} berhasil disalin!')"
+                title="Salin ${item.name}"
+                class="p-2 rounded-xl bg-canvas hover:bg-acid border border-borderline hover:border-ink text-muted hover:text-ink transition-colors shrink-0 ml-2"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      // Footer Hydration
+      setTextSafe("footer-name", personal.fullName.toUpperCase());
+      setTextSafe("footer-tagline", personal.tagline);
+      setTextSafe("footer-copyright", `© ${new Date().getFullYear()} ${personal.fullName}. All rights reserved.`);
+
+      const footerSocialEl = document.getElementById("footer-social-links");
+      if (footerSocialEl) {
+        footerSocialEl.innerHTML = socialPlatforms
+          .map(
+            (item) => `
+            <a href="${item.data.url}"
+               ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""}
+               aria-label="${item.data.label}"
+               class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
+              <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
+            </a>
+          `
+          )
+          .join("");
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
     }
 
     /* =========================================================================
-       SKILLS & PROJECTS RENDERERS
+       INTERACTIVE VOLUNTEER & PHOTO GALLERY RENDERER
+       ========================================================================= */
+    function renderGallery(activeFilter = "All", animate = true) {
+      const categories = ["All", ...new Set(PORTFOLIO_CONFIG.gallery.map((g) => g.category))];
+      const tabsContainer = document.getElementById("gallery-filter-tabs");
+      const gridContainer = document.getElementById("volunteer-gallery-grid");
+      if (!tabsContainer || !gridContainer) return;
+
+      tabsContainer.innerHTML = categories
+        .map((cat) => {
+          const isActive = cat === activeFilter;
+          return `
+            <button
+              type="button"
+              onclick="renderGallery('${cat}', true)"
+              class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 ${
+                isActive
+                  ? "bg-ink text-canvas shadow-sm"
+                  : "bg-surface text-muted hover:text-ink border border-borderline"
+              }"
+            >
+              ${cat}
+            </button>
+          `;
+        })
+        .join("");
+
+      const filtered =
+        activeFilter === "All"
+          ? PORTFOLIO_CONFIG.gallery
+          : PORTFOLIO_CONFIG.gallery.filter((g) => g.category === activeFilter);
+
+      gridContainer.innerHTML = filtered
+        .map(
+          (item, index) => `
+          <article
+            onclick="openGalleryLightbox('${item.id}')"
+            class="gallery-card group bg-white p-3.5 pb-5 rounded-[1.75rem] border-2 border-ink shadow-neo-sm hover:shadow-neo hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+              index % 2 === 0 ? "rotate-[-0.5deg] hover:rotate-0" : "rotate-[0.5deg] hover:rotate-0"
+            }"
+          >
+            <div>
+              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/15 mb-4">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  onerror="this.src='https://placehold.co/800x600/EFECE6/0E0E10?text=MOMENT+PHOTO'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-ink/85 backdrop-blur-sm text-acid font-mono text-[10px] font-bold uppercase">
+                    ${item.category}
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-canvas/90 border border-ink flex items-center justify-center text-ink opacity-0 group-hover:opacity-100 transition-opacity">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+              </div>
+
+              <div class="px-1.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[11px] text-accent font-bold">${item.location}</span>
+                  <span class="font-mono text-[11px] text-muted">${item.year}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-ink group-hover:text-accent transition-colors mb-1.5">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-muted leading-relaxed">
+                  ${item.caption}
+                </p>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      if (window.lucide) window.lucide.createIcons();
+
+      if (animate && window.gsap) {
+        gsap.fromTo(
+          "#volunteer-gallery-grid .gallery-card",
+          { y: 18, opacity: 0, scale: 0.97 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.45, stagger: 0.07, ease: "power2.out", clearProps: "transform,opacity" }
+        );
+      }
+    }
+
+    function openGalleryLightbox(galleryId) {
+      const item = PORTFOLIO_CONFIG.gallery.find((g) => g.id === galleryId);
+      if (!item) return;
+
+      const modal = document.getElementById("project-modal");
+      const body = document.getElementById("modal-content-body");
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full bg-acid text-ink border border-ink font-mono text-xs font-bold uppercase">${item.category}</span>
+          <span class="px-3 py-1 rounded-full bg-surface border border-borderline font-mono text-xs text-ink">${item.location} • ${item.year}</span>
+        </div>
+
+        <h3 id="modal-project-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
+          ${item.title}
+        </h3>
+
+        <div class="rounded-2xl overflow-hidden border-2 border-ink bg-surface">
+          <img
+            src="${item.image}"
+            alt="${item.title}"
+            onerror="this.src='https://placehold.co/800x600/EFECE6/0E0E10?text=MOMENT+PHOTO'"
+            class="w-full max-h-[60vh] object-contain mx-auto bg-ink/5"
+          />
+        </div>
+
+        <p class="text-muted text-sm sm:text-base leading-relaxed">
+          ${item.caption}
+        </p>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* =========================================================================
+       INTERACTIVE SKILLS RENDERER
        ========================================================================= */
     function renderSkills(activeCategory = "All", animate = true) {
       const categories = ["All", ...PORTFOLIO_CONFIG.skills.map((s) => s.category)];
       const tabsContainer = document.getElementById("skills-filter-tabs");
+      if (!tabsContainer) return;
 
       tabsContainer.innerHTML = categories
         .map((cat) => {
@@ -1609,33 +2091,36 @@
           ? PORTFOLIO_CONFIG.skills
           : PORTFOLIO_CONFIG.skills.filter((s) => s.category === activeCategory);
 
-      document.getElementById("skills-grid").innerHTML = filtered
+      const skillsGrid = document.getElementById("skills-grid");
+      if (!skillsGrid) return;
+
+      skillsGrid.innerHTML = filtered
         .map(
           (group) => `
           <div class="skill-card group p-6 rounded-3xl bg-canvas hover:bg-surface/80 border-2 border-ink shadow-neo-sm hover:shadow-neo transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center justify-between mb-5">
                 <span class="w-11 h-11 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border border-ink flex items-center justify-center transition-colors duration-300">
                   <i data-lucide="${group.icon}" class="w-5 h-5"></i>
                 </span>
-                <span class="px-2.5 py-0.5 rounded-full bg-surface border border-ink/20 font-mono text-[10px] uppercase tracking-wider text-ink font-semibold">
-                  ${group.items.length} Skills
+                <span class="px-3 py-1 rounded-full bg-surface border border-ink/20 font-mono text-[11px] uppercase tracking-wider text-ink font-semibold">
+                  ${group.items.length} Core
                 </span>
               </div>
 
               <h3 class="font-display font-bold text-xl text-ink mb-1.5">
                 ${group.category}
               </h3>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-muted leading-relaxed mb-5">
                 ${group.summary}
               </p>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 pt-3.5 border-t border-ink/15">
+            <div class="flex flex-wrap gap-2 pt-3.5 border-t border-ink/15">
               ${group.items
                 .map(
                   (skill) => `
-                  <span class="px-2.5 py-1 rounded-xl bg-surface group-hover:bg-canvas border border-ink/20 text-xs font-semibold text-ink transition-colors">
+                  <span class="px-3 py-1 rounded-xl bg-surface group-hover:bg-canvas border border-ink/20 text-xs font-semibold text-ink transition-colors">
                     ${skill}
                   </span>
                 `
@@ -1838,11 +2323,12 @@
       const commands = [
         { label: "01. About", category: "Section", icon: "user", action: () => navigateCallback("#about", "ABOUT") },
         { label: "02. Experience", category: "Section", icon: "briefcase", action: () => navigateCallback("#experience", "EXPERIENCE") },
-        { label: "03. Skills", category: "Section", icon: "cpu", action: () => navigateCallback("#skills", "SKILLS") },
-        { label: "04. Projects", category: "Section", icon: "folder-git-2", action: () => navigateCallback("#projects", "PROJECTS") },
-        { label: "05. Education", category: "Section", icon: "graduation-cap", action: () => navigateCallback("#education", "EDUCATION") },
-        { label: "06. Social", category: "Section", icon: "share-2", action: () => navigateCallback("#networking", "SOCIAL") },
-        { label: "07. Contact", category: "Section", icon: "send", action: () => navigateCallback("#contact", "CONTACT") },
+        { label: "03. Moments & Volunteer", category: "Section", icon: "camera", action: () => navigateCallback("#volunteer-gallery", "MOMENTS") },
+        { label: "04. Skills", category: "Section", icon: "cpu", action: () => navigateCallback("#skills", "SKILLS") },
+        { label: "05. Projects", category: "Section", icon: "folder-git-2", action: () => navigateCallback("#projects", "PROJECTS") },
+        { label: "06. Education", category: "Section", icon: "graduation-cap", action: () => navigateCallback("#education", "EDUCATION") },
+        { label: "07. Social", category: "Section", icon: "share-2", action: () => navigateCallback("#networking", "SOCIAL") },
+        { label: "08. Contact", category: "Section", icon: "send", action: () => navigateCallback("#contact", "CONTACT") },
         { label: "Salin Alamat Email", category: "Action", icon: "copy", action: () => copyToClipboard(PORTFOLIO_CONFIG.social.email.address, "Email disalin!") },
       ];
 
@@ -1966,8 +2452,111 @@
       document.getElementById("edit-about-narrative").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
       document.getElementById("edit-studio-pin").value = PORTFOLIO_CONFIG.security.studioPin;
 
+      renderStudioGalleryList();
+
       drawer.classList.remove("translate-x-full");
       if (window.lucide) window.lucide.createIcons();
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderStudioGalleryList() {
+      const container = document.getElementById("studio-gallery-list");
+      if (!container) return;
+
+      container.innerHTML = PORTFOLIO_CONFIG.gallery
+        .map(
+          (item, idx) => `
+          <div class="p-3 rounded-2xl bg-canvas border border-borderline space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold text-accent">FOTO #${idx + 1}</span>
+              <button type="button" onclick="removeStudioGalleryItem(${idx})" class="text-[11px] font-mono text-red-600 hover:underline">
+                Hapus
+              </button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <img id="studio-gal-prev-${idx}" src="${item.image}" alt="" class="w-14 h-12 rounded-xl object-cover border border-ink/20 bg-surface shrink-0" />
+              <div class="flex-1 space-y-1.5">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-ink text-canvas hover:bg-accent text-[11px] font-semibold cursor-pointer transition-colors">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  <span>Pilih Foto dari Galeri</span>
+                  <input type="file" accept="image/*" onchange="uploadStudioGalleryPhoto(event, ${idx})" class="hidden" />
+                </label>
+                <input type="text" id="studio-gal-url-${idx}" data-gal-idx="${idx}" data-gal-field="image" value="${escapeHtmlAttr(item.image)}" placeholder="Link URL foto..." class="studio-gal-input w-full px-2.5 py-1 rounded-lg bg-surface border border-borderline text-[10px]" />
+              </div>
+            </div>
+            <input type="text" data-gal-idx="${idx}" data-gal-field="title" value="${escapeHtmlAttr(item.title)}" placeholder="Judul Momen / Kegiatan" class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs font-semibold" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" data-gal-idx="${idx}" data-gal-field="category" value="${escapeHtmlAttr(item.category)}" placeholder="Kategori (mis. Volunteer)" class="studio-gal-input w-full px-2.5 py-1 rounded-xl bg-surface border border-borderline text-[11px]" />
+              <input type="text" data-gal-idx="${idx}" data-gal-field="location" value="${escapeHtmlAttr(item.location)}" placeholder="Lokasi" class="studio-gal-input w-full px-2.5 py-1 rounded-xl bg-surface border border-borderline text-[11px]" />
+            </div>
+            <textarea rows="2" data-gal-idx="${idx}" data-gal-field="caption" placeholder="Cerita singkat pengalaman..." class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs">${escapeHtmlAttr(item.caption)}</textarea>
+          </div>
+        `
+        )
+        .join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function syncStudioGalleryInputs() {
+      document.querySelectorAll(".studio-gal-input").forEach((el) => {
+        const idx = Number(el.getAttribute("data-gal-idx"));
+        const field = el.getAttribute("data-gal-field");
+        if (PORTFOLIO_CONFIG.gallery[idx]) {
+          PORTFOLIO_CONFIG.gallery[idx][field] = el.value.trim();
+        }
+      });
+    }
+
+    async function uploadStudioGalleryPhoto(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await processAndCompressImage(file, 900, 0.82);
+        PORTFOLIO_CONFIG.gallery[idx].image = compressed;
+        const urlInput = document.getElementById(`studio-gal-url-${idx}`);
+        const prevImg = document.getElementById(`studio-gal-prev-${idx}`);
+        if (urlInput) urlInput.value = compressed;
+        if (prevImg) prevImg.src = compressed;
+        savePortfolioLocally();
+        renderGallery("All", false);
+        showToast("Foto galeri berhasil diperbarui!");
+      } catch (err) {
+        showToast("Gagal memproses foto.");
+      }
+    }
+
+    function addStudioGalleryItem() {
+      syncStudioGalleryInputs();
+      PORTFOLIO_CONFIG.gallery.unshift({
+        id: `gal-${Date.now()}`,
+        title: "Momen Volunteer Baru",
+        category: "Volunteer",
+        year: "2026",
+        location: "Surakarta",
+        image: "https://placehold.co/800x600/EFECE6/0E0E10?text=NEW+VOLUNTEER+PHOTO",
+        caption: "Cerita singkat mengenai pengalaman Anda saat mengikuti kegiatan ini.",
+      });
+      renderStudioGalleryList();
+      savePortfolioLocally();
+      renderGallery("All", false);
+      showToast("Kartu foto baru ditambahkan!");
+    }
+
+    function removeStudioGalleryItem(idx) {
+      syncStudioGalleryInputs();
+      PORTFOLIO_CONFIG.gallery.splice(idx, 1);
+      renderStudioGalleryList();
+      savePortfolioLocally();
+      renderGallery("All", false);
+      showToast("Foto dihapus dari galeri.");
     }
 
     function closeStudioEditor() {
@@ -2068,6 +2657,8 @@
         if (newPin.length >= 4) {
           PORTFOLIO_CONFIG.security.studioPin = newPin;
         }
+
+        syncStudioGalleryInputs();
 
         savePortfolioLocally();
         hydrateContent();
@@ -2419,7 +3010,7 @@
         });
       });
 
-      gsap.utils.toArray("#skills-grid, #projects-grid, #education-list, #certifications-list, #networking-cards-grid").forEach((grid) => {
+      gsap.utils.toArray("#volunteer-gallery-grid, #skills-grid, #projects-grid, #education-list, #certifications-list, #networking-cards-grid").forEach((grid) => {
         const cards = grid.children;
         if (!cards.length) return;
         gsap.from(cards, {
@@ -2478,7 +3069,7 @@
       const navContainer = document.getElementById("nav-container");
       const progressBar = document.getElementById("scroll-progress-bar");
       const navLinks = document.querySelectorAll(".nav-link");
-      const sections = ["about", "experience", "skills", "projects", "education", "networking", "contact"];
+      const sections = ["about", "experience", "volunteer-gallery", "skills", "projects", "education", "networking", "contact"];
 
       window.addEventListener("scroll", () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
