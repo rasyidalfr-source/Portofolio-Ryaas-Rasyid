@@ -1224,7 +1224,11 @@
   <!-- =====================================================================
        CENTRALIZED CONFIGURATION & APPLICATION LOGIC
        ===================================================================== -->
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     const PORTFOLIO_CONFIG = {
       security: {
         studioPin: "202603", // PIN Rahasia Pemilik (Default: 202603)
@@ -1232,7 +1236,7 @@
       personal: {
         fullName: "Ryaas Rasyid Al-Fara",
         brandInitials: "RYAAS RASYID",
-        profession: "Psychology & Student Leader",
+        profession: "Psychology Student & Student Leader",
         location: "Surakarta, ID",
         shortDescription:
           "Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, riset kompetisi ilmiah, serta eksplorasi pasar modal.",
@@ -1241,7 +1245,7 @@
         personalStatement:
           "Kepemimpinan sejati lahir saat kita berani memikul tanggung jawab, memahami manusia dengan empati, dan mengeksekusi amanah dengan tulus.",
         tagline:
-          "Psychology Undergraduate, Student Leader & Market Enthusiast",
+          "Psychology Undergraduate, Student Leader & Market Enthusiast — Surakarta.",
         profileImage:
           "https://placehold.co/800x1000/EFECE6/111111?text=RYAAS+RASYID",
         secondaryImage:
@@ -1257,11 +1261,11 @@
           },
           leadership: {
             title: "Kepemimpinan Kolaboratif",
-            desc: "Menyelaraskan visi pengurus dan mengeksekusi program kerja secara terukur.",
+            desc: "Menyelaraskan visi pengurus organisasi dan mengeksekusi program kerja secara terukur.",
           },
           market: {
-            title: "Disiplin & Psikologi Trading",
-            desc: "Menggabungkan analisis teknikal pasar modal dengan kontrol emosi yang objektif.",
+            title: "Disiplin Risiko & Pasar Modal",
+            desc: "Menggabungkan analisis teknikal pasar modal dengan kontrol emosi agar keputusan tetap objektif.",
           },
         },
       },
@@ -1271,25 +1275,25 @@
           label: "LinkedIn",
           handle: "ryaas-rasyid-al-fara",
           url: "https://www.linkedin.com/in/ryaas-rasyid-al-fara-a0099238a",
-          description: "Profil profesional & jejaring akademik.",
+          description: "Koneksi profesional & rekam jejak organisasi.",
         },
         instagram: {
           label: "Instagram",
           handle: "@rrasyiddalfr",
           url: "https://www.instagram.com/rrasyiddalfr?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==",
-          description: "Dokumentasi aktivitas & keseharian.",
+          description: "Dokumentasi aktivitas organisasi & keseharian.",
         },
         email: {
           label: "Email",
           address: "rasyidalfr@gmail.com",
           url: "mailto:rasyidalfr@gmail.com",
-          description: "Korespondensi & kolaborasi resmi.",
+          description: "Komunikasi formal & kolaborasi kegiatan.",
         },
         whatsapp: {
           label: "WhatsApp",
           displayNumber: "+62 851-7531-1380",
           url: "https://wa.me/6285175311380",
-          description: "Diskusi cepat via chat langsung.",
+          description: "Diskusi cepat & koordinasi langsung.",
         },
       },
 
@@ -1300,12 +1304,12 @@
           organization: "Universitas Tiga Serangkai",
           type: "Leadership",
           description:
-            "Memimpin arah strategis organisasi, mengoordinasikan pengurus, dan menjembatani aspirasi mahasiswa Psikologi.",
+            "Memimpin arah strategis himpunan mahasiswa Psikologi dan mengoordinasikan program kerja akademik maupun kemahasiswaan.",
         },
         {
           period: "2026 – Sekarang",
           role: "Anggota Divisi PSDM",
-          organization: "BEM Universitas Tiga Serangkai",
+          organization: "Badan Eksekutif Mahasiswa (BEM) Universitas Tiga Serangkai",
           type: "Organization",
           description:
             "Merancang program kaderisasi dan pengembangan kapasitas soft skill mahasiswa tingkat universitas.",
@@ -1313,46 +1317,38 @@
         {
           period: "2026 – Sekarang",
           role: "Divisi Bendahara",
-          organization: "Kewirausahaan & KSPM",
+          organization: "Kewirausahaan & Kelompok Studi Pasar Modal (KSPM)",
           type: "Finance",
           description:
-            "Mengelola arus kas program kewirausahaan serta mendukung literasi investasi pasar modal kampus.",
+            "Mengelola pencatatan arus kas dan mendukung kegiatan literasi investasi pasar modal di kampus.",
         },
         {
           period: "2026 – Sekarang",
-          role: "Tim Riset & Divisi Sponsorship",
+          role: "Tim Riset Kampus & Divisi Sponsorship",
           organization: "Kompetisi Nasional (PKM, P2MW, PPK ORMAWA)",
           type: "Research",
           description:
-            "Menyusun proposal riset & pengabdian masyarakat serta menjalin kemitraan sponsorship kegiatan.",
+            "Menyusun riset kompetisi ilmiah nasional dan menjalin kemitraan sponsorship kegiatan mahasiswa.",
         },
         {
-          period: "2026",
-          role: "Trainer & Volunteer Event Kota",
-          organization: "Mumpung Jadi Mahasiswa & Solo Menari 2026",
+          period: "2026 – Sekarang",
+          role: "Trainer Komunitas",
+          organization: "Komunitas Mumpung Jadi Mahasiswa",
           type: "Community",
           description:
-            "Fasilitator pengembangan diri mahasiswa serta relawan festival budaya di Surakarta.",
-        },
-        {
-          period: "2026",
-          role: "Volunteer Festival Budaya & Acara Kota",
-          organization: "Solo Menari 2026, FESTARA 2026, FESPIN XIII 2026 & Pendhapi Balai Kota",
-          type: "Volunteering",
-          description:
-            "Relawan operasional lapangan festival seni nasional serta koordinasi administrasi sertifikat peserta sarasehan.",
+            "Fasilitator sesi pengembangan diri dan manajemen perkuliahan bagi mahasiswa.",
         },
       ],
 
       gallery: [
         {
           id: "gal-1",
-          title: "Volunteer Solo Menari 2026",
+          title: "Solo Menari 2026",
           category: "Volunteer",
           year: "2026",
           location: "Surakarta",
           image: "https://placehold.co/800x600/EFECE6/0E0E10?text=SOLO+MENARI+2026",
-          caption: "Bertugas di tim operasional lapangan dan koordinasi peserta pada perhelatan seni Solo Menari 2026.",
+          caption: "Bertugas sebagai relawan lapangan dalam perhelatan budaya tahunan Solo Menari 2026.",
         },
         {
           id: "gal-2",
@@ -1360,8 +1356,8 @@
           category: "Volunteer",
           year: "2026",
           location: "Surakarta",
-          image: "https://placehold.co/800x600/C7B8FF/0E0E10?text=FESTARA+%26+FESPIN+2026",
-          caption: "Mendukung kelancaran acara festival budaya mahasiswa bersama panitia lintas kampus.",
+          image: "https://placehold.co/800x600/ECEAE1/0E0E10?text=FESTARA+%26+FESPIN+2026",
+          caption: "Mendukung koordinasi peserta dan kelancaran operasional acara festival tingkat nasional.",
         },
         {
           id: "gal-3",
@@ -1369,109 +1365,58 @@
           category: "Volunteer",
           year: "2026",
           location: "Balai Kota Surakarta",
-          image: "https://placehold.co/800x600/D4FF33/0E0E10?text=BALAI+KOTA+SURAKARTA",
-          caption: "Membantu koordinasi registrasi dan pendataan sertifikat peserta sarasehan tingkat kota.",
-        },
-        {
-          id: "gal-4",
-          title: "Kepemimpinan HIMAPSI",
-          category: "Campus Moments",
-          year: "2026",
-          location: "Universitas Tiga Serangkai",
-          image: "https://placehold.co/800x600/18181B/F5F4EE?text=HIMAPSI+MOMENTS",
-          caption: "Momen kebersamaan pengurus Himpunan Mahasiswa Psikologi dalam menjalankan program kerja.",
+          image: "https://placehold.co/800x600/C7B8FF/0E0E10?text=SARASEHAN+BALAI+KOTA",
+          caption: "Mengelola registrasi dan distribusi sertifikat peserta sarasehan di Pendhapi Balai Kota.",
         },
       ],
 
       skills: [
         {
-          category: "Leadership",
+          category: "Leadership & Organization",
           icon: "users",
-          summary: "Koordinasi tim lintas divisi dan manajemen program kerja.",
-          items: ["Team Leadership", "Event Management", "Sponsorship", "Treasury"],
+          summary: "Memimpin himpunan mahasiswa, mengelola tim lintas divisi, dan merancang kaderisasi.",
+          items: ["Organizational Leadership", "Team Coordination", "Event Management", "Treasury & Budgeting"],
         },
         {
           category: "Psychology & Research",
           icon: "brain",
-          summary: "Observasi perilaku dan penyusunan proposal ilmiah.",
-          items: ["Behavioral Observation", "PKM & PPK Proposal", "Active Listening"],
+          summary: "Observasi perilaku manusia dan penyusunan proposal riset kompetisi mahasiswa.",
+          items: ["Behavioral Observation", "Qualitative Interview", "PKM & PPK ORMAWA", "Active Listening"],
         },
         {
-          category: "Capital Market",
+          category: "Finance & Capital Market",
           icon: "trending-up",
-          summary: "Analisis instrumen saham dan manajemen risiko transaksi.",
-          items: ["Equity Investing", "Technical Analysis", "Risk Management"],
-        },
-        {
-          category: "Public Speaking",
-          icon: "mic",
-          summary: "Presentasi akademik, fasilitator kelas, dan komunikasi publik.",
-          items: ["Training Facilitation", "Pitching & Defense", "Collaboration"],
-        },
-        {
-          category: "Creative & Sports",
-          icon: "palette",
-          summary: "Ilustrasi manual, konsep video, dan kedisiplinan olahraga.",
-          items: ["Hand Illustration", "Video Concept", "Basketball & Cycling"],
+          summary: "Analisis instrumen investasi saham serta manajemen risiko transaksi pasar modal.",
+          items: ["Equity Investing", "Technical Observation", "Risk Management", "MSME Operations"],
         },
       ],
 
       projects: [
         {
           id: "proj-1",
-          title: "PKM-VGK (Video Gagasan Konstruktif)",
+          title: "Proyek PKM-VGK (Video Gagasan Konstruktif)",
           category: "Research",
           year: "2026",
           thumbnail: "https://placehold.co/960x640/1F1F1F/F7F6F2?text=PKM-VGK+PROJECT",
-          shortDescription:
-            "Perancangan konsep gagasan futuristik konstruktif dan produksi video hingga sidang PKP2.",
+          shortDescription: "Perancangan konsep gagasan futuristik konstruktif dan produksi video hingga sidang PKP2.",
           fullDescription:
-            "Mengelola produksi proyek PKM-VGK mulai dari penyusunan naskah, koordinasi pengambilan gambar bersama 8 talent, wawancara narasumber, hingga sidang PKP2.",
-          role: "Tim Pelaksana & Koordinator Produksi",
-          tools: ["Riset Konsep", "Produksi Video", "Sidang PKP2"],
+            "Mengelola tahapan produksi proyek Program Kreativitas Mahasiswa bidang Video Gagasan Konstruktif (PKM-VGK) mulai dari penyusunan naskah gagasan, koordinasi pengambilan gambar, wawancara narasumber, hingga sidang PKP2.",
+          role: "Koordinator Produksi & Tim Riset",
+          tools: ["Riset Konsep", "Produksi Video", "Presentasi PKP2"],
           deliverables: ["Video Karya PKM-VGK", "Laporan Kemajuan & Akhir"],
         },
         {
           id: "proj-2",
           title: "Kompetisi Trading — Tim Cacing Kremi",
-          category: "Finance",
+          category: "Capital Market",
           year: "2026",
           thumbnail: "https://placehold.co/960x640/2B2623/FF4D29?text=TRADING+COMPETITION",
-          shortDescription:
-            "Eksekusi 53+ transaksi pasar modal terukur dengan manajemen risiko disiplin.",
+          shortDescription: "Partisipasi aktif dalam kompetisi pasar modal dengan mengeksekusi lebih dari 53 transaksi terukur.",
           fullDescription:
-            "Berpartisipasi dalam kompetisi trading pasar modal bersama tim Cacing Kremi dengan menerapkan analisis teknikal dan kontrol psikologi transaksi.",
-          role: "Trader & Analis",
-          tools: ["TradingView", "Stockbit", "IPOT"],
-          deliverables: ["53+ Eksekusi Transaksi", "Evaluasi Portofolio"],
-        },
-        {
-          id: "proj-3",
-          title: "Program Kerja & Kaderisasi HIMAPSI",
-          category: "Leadership",
-          year: "2026",
-          thumbnail: "https://placehold.co/960x640/EFECE6/111111?text=HIMAPSI+INITIATIVES",
-          shortDescription:
-            "Pengelolaan program pengembangan akademik dan solidaritas mahasiswa Psikologi.",
-          fullDescription:
-            "Mengoordinasikan jajaran pengurus HIMAPSI dalam mengeksekusi program kerja akademik, pengabdian masyarakat, dan jejaring antar-ormawa.",
-          role: "Ketua HIMAPSI",
-          tools: ["Manajemen Organisasi", "Koordinasi Tim", "Public Relations"],
-          deliverables: ["Program Kerja Tahunan", "Kolaborasi Fakultas"],
-        },
-        {
-          id: "proj-4",
-          title: "Proposal Pengabdian PPK ORMAWA",
-          category: "Research",
-          year: "2026",
-          thumbnail: "https://placehold.co/960x640/18181B/E4E4E7?text=PPK+ORMAWA+PROPOSAL",
-          shortDescription:
-            "Perumusan program pemberdayaan masyarakat berbasis organisasi mahasiswa.",
-          fullDescription:
-            "Menyusun pemetaan kebutuhan masyarakat sasaran, rancangan intervensi, dan kerangka keberlanjutan program bersama tim riset.",
-          role: "Tim Penyusun Proposal",
-          tools: ["Analisis Sosial", "Penyusunan Proposal", "Perencanaan Anggaran"],
-          deliverables: ["Dokumen Proposal PPK ORMAWA", "Pemetaan Mitra"],
+            "Melakukan analisis pergerakan harga, penentuan titik masuk dan keluar, serta pengelolaan psikologi trading dan manajemen risiko dalam 53 transaksi aktif selama periode kompetisi.",
+          role: "Trader & Analis Tim",
+          tools: ["TradingView", "Stockbit", "IPOT", "Risk Management"],
+          deliverables: ["53 Eksekusi Transaksi", "Evaluasi Portofolio"],
         },
       ],
 
@@ -1480,13 +1425,13 @@
           period: "2025 – Sekarang",
           institution: "Universitas Tiga Serangkai, Surakarta",
           degree: "S1 Program Studi Psikologi",
-          notes: "Ketua HIMAPSI, Anggota PSDM BEM, Bendahara KSPM, & Tim Riset Kampus.",
+          notes: "Aktif sebagai Ketua HIMAPSI, anggota PSDM BEM, bendahara KSPM, dan anggota Tim Riset Kampus.",
         },
         {
           period: "Pendidikan Menengah",
           institution: "Sekolah Menengah Atas (SMA)",
           degree: "Peminatan IPA & Olahraga",
-          notes: "Koordinator Bidang Jasmani & Kesehatan OSIS serta tim basket sekolah.",
+          notes: "Koordinator Bidang Kualitas Jasmani, Kesehatan & Gizi OSIS serta aktif di tim basket.",
         },
       ],
 
@@ -1494,20 +1439,20 @@
         {
           year: "2026",
           title: "Sekolah Pasar Modal (SPM)",
-          issuer: "Bursa Efek Indonesia (KP BEI Jateng 2)",
+          issuer: "KP BEI Jawa Tengah 2 & Madiun Raya",
           type: "Capital Market",
         },
         {
           year: "2026",
-          title: "Sofdohian Academy Batch #3",
-          issuer: "Tiga Serangkai Smart Office",
+          title: "Kuliah Umum Sofdohian Academy #3",
+          issuer: "Tiga Serangkai Smart Office, Surakarta",
           type: "Workshop",
         },
         {
           year: "2026",
           title: "Smart Money On Tour — Solo",
           issuer: "Praktisi Pasar Modal Surakarta",
-          type: "Seminar",
+          type: "Gathering",
         },
         {
           year: "2026",
@@ -1519,39 +1464,73 @@
     };
 
     /* =========================================================================
-       STORAGE & IMAGE COMPRESSION HELPERS
+       CLOUD STORAGE & IMAGE COMPRESSION HELPERS
        ========================================================================= */
-    const STORAGE_KEY = "ryaas_portfolio_saved_config_v1";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
 
-    function loadSavedPortfolio() {
+    async function initCloudStorage() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return;
-        const parsed = JSON.parse(saved);
-        if (parsed.personal) Object.assign(PORTFOLIO_CONFIG.personal, parsed.personal);
-        if (parsed.security) Object.assign(PORTFOLIO_CONFIG.security, parsed.security);
-        if (Array.isArray(parsed.gallery)) PORTFOLIO_CONFIG.gallery = parsed.gallery;
-      } catch (e) {
-        console.warn("Gagal memuat konfigurasi tersimpan:", e);
+        if (typeof __firebase_config === "undefined") return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        const configDocRef = doc(db, "artifacts", appId, "public", "data", "portfolio_state", "main_config");
+        onSnapshot(
+          configDocRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.data();
+              if (data.personal) Object.assign(PORTFOLIO_CONFIG.personal, data.personal);
+              if (data.security) Object.assign(PORTFOLIO_CONFIG.security, data.security);
+              if (Array.isArray(data.gallery)) PORTFOLIO_CONFIG.gallery = data.gallery;
+              hydrateContent();
+            }
+          },
+          (error) => {
+            console.error("Gagal menyinkronkan data cloud:", error);
+          }
+        );
+      } catch (err) {
+        console.error("Inisialisasi penyimpanan cloud terkendala:", err);
       }
     }
 
-    function savePortfolioLocally() {
+    async function savePortfolioToCloud() {
+      if (!db || !currentUser) return;
       try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
+        const configDocRef = doc(db, "artifacts", appId, "public", "data", "portfolio_state", "main_config");
+        await setDoc(
+          configDocRef,
+          {
             personal: PORTFOLIO_CONFIG.personal,
             security: PORTFOLIO_CONFIG.security,
             gallery: PORTFOLIO_CONFIG.gallery,
-          })
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
         );
       } catch (e) {
-        console.warn("Penyimpanan browser penuh, foto tetap aktif selama sesi berjalan.", e);
+        console.error("Gagal menyimpan perubahan ke cloud:", e);
+        showToast("Ukuran foto terlalu besar. Coba pilih foto dengan ukuran lebih kecil.");
       }
     }
 
-    function processAndCompressImage(file, maxWidth = 1000, quality = 0.85) {
+    function processAndCompressImage(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("Gagal membaca file"));
@@ -1592,6 +1571,20 @@
     }
 
     function copyToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg || `Disalin: ${text}`);
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (err) {
+        showToast(`Kontak: ${text}`);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
       const tempInput = document.createElement("textarea");
       tempInput.value = text;
       tempInput.setAttribute("readonly", "");
@@ -1604,23 +1597,34 @@
       showToast(successMsg || `Disalin: ${text}`);
     }
 
+    function setTextSafe(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     /* =========================================================================
-       LIVE SURAKARTA CLOCK
+       LIVE SURAKARTA TIME & MINDSET LENS
        ========================================================================= */
     function startSurakartaClock() {
       const clockEl = document.getElementById("surakarta-live-clock");
       if (!clockEl) return;
-
       function updateTime() {
         try {
-          const now = new Date();
           const formatter = new Intl.DateTimeFormat("id-ID", {
             timeZone: "Asia/Jakarta",
             hour: "2-digit",
             minute: "2-digit",
             hour12: false,
           });
-          clockEl.textContent = `${formatter.format(now)} WIB`;
+          clockEl.textContent = `${formatter.format(new Date())} WIB`;
         } catch (e) {
           clockEl.textContent = "WIB";
         }
@@ -1629,20 +1633,15 @@
       setInterval(updateTime, 15000);
     }
 
-    /* =========================================================================
-       INTERACTIVE MINDSET LENS SWITCHER
-       ========================================================================= */
     function initMindsetLens() {
       const tabs = document.querySelectorAll(".lens-tab");
       const titleEl = document.getElementById("mindset-title");
       const descEl = document.getElementById("mindset-desc");
-      const lenses = PORTFOLIO_CONFIG.personal.mindsetLenses;
-
       tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.getAttribute("data-lens");
-          const data = lenses[key];
-          if (!data) return;
+          const data = PORTFOLIO_CONFIG.personal.mindsetLenses[key];
+          if (!data || !titleEl || !descEl) return;
 
           tabs.forEach((t) => {
             t.classList.remove("bg-ink", "text-canvas");
@@ -1660,19 +1659,12 @@
     /* =========================================================================
        DOM HYDRATION
        ========================================================================= */
-    function setTextSafe(id, value) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = value;
-    }
-
     function hydrateContent() {
       const { personal, social, experiences, education, certifications } = PORTFOLIO_CONFIG;
 
       document.title = `${personal.fullName} — Portfolio`;
       setTextSafe("shutter-label", personal.fullName.toUpperCase());
       setTextSafe("nav-brand-name", personal.brandInitials);
-
-      // Hero Section
       setTextSafe("hero-positioning-pill", personal.profession);
       setTextSafe("hero-location-label", personal.location);
       setTextSafe("hero-full-name", personal.fullName);
@@ -1682,38 +1674,11 @@
       const heroImg = document.getElementById("hero-profile-img");
       if (heroImg) {
         heroImg.src = personal.profileImage;
-        heroImg.alt = `Foto Profil ${personal.fullName}`;
         heroImg.onerror = () => {
           heroImg.src = "https://placehold.co/800x1000/EFECE6/111111?text=RYAAS+RASYID";
         };
       }
 
-      // Hero Social Icons (LinkedIn, Instagram, Email, WhatsApp)
-      const socialPlatforms = [
-        { key: "linkedin", icon: "fa-brands fa-linkedin-in", data: social.linkedin },
-        { key: "instagram", icon: "fa-brands fa-instagram", data: social.instagram },
-        { key: "email", icon: "fa-solid fa-envelope", data: social.email },
-        { key: "whatsapp", icon: "fa-brands fa-whatsapp", data: social.whatsapp },
-      ];
-
-      const heroSocialEl = document.getElementById("hero-social-links");
-      if (heroSocialEl) {
-        heroSocialEl.innerHTML = socialPlatforms
-          .map(
-            (item) => `
-            <a href="${item.data.url}"
-               ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""}
-               aria-label="${item.data.label}"
-               title="${item.data.label}"
-               class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] flex items-center justify-center transition-all duration-200 cursor-trigger">
-              <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
-            </a>
-          `
-          )
-          .join("");
-      }
-
-      // About Section
       const aboutImg = document.getElementById("about-secondary-img");
       if (aboutImg) {
         aboutImg.src = personal.secondaryImage;
@@ -1721,28 +1686,46 @@
           aboutImg.src = "https://placehold.co/900x620/111111/F7F6F2?text=FOTO+KEGIATAN";
         };
       }
-      setTextSafe("about-statement", `"${personal.personalStatement}"`);
+
       setTextSafe("about-intro-text", personal.aboutNarrative);
       setTextSafe("about-education-summary", personal.educationSummary);
       setTextSafe("about-interests-summary", personal.interestsSummary);
+      setTextSafe("about-statement", `"${personal.personalStatement}"`);
 
-      // Experience Timeline
-      const expListEl = document.getElementById("experience-timeline-list");
-      if (expListEl) {
-        expListEl.innerHTML = experiences
+      const socialPlatforms = [
+        { key: "linkedin", icon: "fa-brands fa-linkedin-in", data: social.linkedin },
+        { key: "instagram", icon: "fa-brands fa-instagram", data: social.instagram },
+        { key: "email", icon: "fa-solid fa-envelope", data: social.email },
+        { key: "whatsapp", icon: "fa-brands fa-whatsapp", data: social.whatsapp },
+      ];
+
+      const heroSocialContainer = document.getElementById("hero-social-links");
+      if (heroSocialContainer) {
+        heroSocialContainer.innerHTML = socialPlatforms
+          .map(
+            (item) => `
+            <a href="${item.data.url}"
+               ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""}
+               aria-label="${item.data.label}"
+               class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm hover:shadow-none flex items-center justify-center transition-all duration-200 cursor-trigger">
+              <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
+            </a>
+          `
+          )
+          .join("");
+      }
+
+      const expContainer = document.getElementById("experience-timeline-list");
+      if (expContainer) {
+        expContainer.innerHTML = experiences
           .map(
             (exp) => `
             <article class="timeline-item relative pl-12 md:pl-20">
               <span class="timeline-dot absolute left-[9px] md:left-[25px] top-6 w-4 h-4 rounded-full bg-canvas border-[3px] border-ink transition-colors duration-300"></span>
-              <div class="p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:shadow-neo transition-all duration-300">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs text-ink font-bold">
-                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                    ${exp.period}
-                  </span>
-                  <span class="px-3 py-1 rounded-full bg-surface border border-ink/20 font-mono text-[11px] uppercase tracking-wider text-ink font-semibold">
-                    ${exp.type}
-                  </span>
+              <div class="p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs text-ink font-bold">${exp.period}</span>
+                  <span class="px-3 py-1 rounded-full bg-surface border border-ink/20 font-mono text-xs uppercase text-ink">${exp.type}</span>
                 </div>
                 <h3 class="font-display font-bold text-xl text-ink mb-1">${exp.role}</h3>
                 <p class="font-bold text-sm text-accent mb-3">${exp.organization}</p>
@@ -1753,18 +1736,18 @@
           )
           .join("");
       }
+
       renderGallery("All", false);
       renderSkills("All", false);
       renderProjects("All", false);
 
-      // Education & Certifications
-      const eduListEl = document.getElementById("education-list");
-      if (eduListEl) {
-        eduListEl.innerHTML = education
+      const eduContainer = document.getElementById("education-list");
+      if (eduContainer) {
+        eduContainer.innerHTML = education
           .map(
             (edu) => `
-            <div class="p-5 rounded-3xl bg-surface/70 border-2 border-ink/15 hover:border-ink transition-colors">
-              <span class="font-mono text-xs text-accent font-bold block mb-1.5">${edu.period}</span>
+            <div class="p-5 rounded-3xl bg-surface/70 border-2 border-ink/15">
+              <span class="font-mono text-xs text-accent font-bold block mb-1">${edu.period}</span>
               <h4 class="font-display font-bold text-lg text-ink mb-1">${edu.institution}</h4>
               <p class="font-semibold text-sm text-ink/85 mb-2">${edu.degree}</p>
               <p class="text-xs text-muted leading-relaxed">${edu.notes}</p>
@@ -1774,33 +1757,26 @@
           .join("");
       }
 
-      const certListEl = document.getElementById("certifications-list");
-      if (certListEl) {
-        certListEl.innerHTML = certifications
+      const certContainer = document.getElementById("certifications-list");
+      if (certContainer) {
+        certContainer.innerHTML = certifications
           .map(
             (cert) => `
-            <div class="p-5 rounded-2xl bg-canvas border-2 border-ink/15 hover:border-ink hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div class="p-5 rounded-2xl bg-canvas border-2 border-ink/15 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-full bg-surface border border-ink/10 font-mono text-[10px] text-muted uppercase">
-                    ${cert.type}
-                  </span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface font-mono text-[10px] text-muted uppercase">${cert.type}</span>
                   <span class="font-mono text-xs text-ink font-bold">${cert.year}</span>
                 </div>
-                <h4 class="font-display font-bold text-base text-ink leading-snug mb-2">
-                  ${cert.title}
-                </h4>
+                <h4 class="font-display font-bold text-base text-ink mb-2">${cert.title}</h4>
               </div>
-              <p class="font-mono text-xs text-muted pt-2.5 border-t border-borderline/60">
-                ${cert.issuer}
-              </p>
+              <p class="font-mono text-xs text-muted pt-2 border-t border-borderline/60">${cert.issuer}</p>
             </div>
           `
           )
           .join("");
       }
 
-      // Social Media & Networking Cards (LinkedIn, Instagram, WhatsApp, Email)
       const networkingCards = [
         {
           name: social.linkedin.label,
@@ -1809,7 +1785,7 @@
           desc: social.linkedin.description,
           icon: "fa-brands fa-linkedin-in",
           iconClass: "linkedin",
-          cta: "Connect on LinkedIn",
+          cta: "Connect",
           external: true,
         },
         {
@@ -1819,7 +1795,7 @@
           desc: social.instagram.description,
           icon: "fa-brands fa-instagram",
           iconClass: "instagram",
-          cta: "Follow on Instagram",
+          cta: "Follow",
           external: true,
         },
         {
@@ -1829,7 +1805,7 @@
           desc: social.whatsapp.description,
           icon: "fa-brands fa-whatsapp",
           iconClass: "whatsapp",
-          cta: "Chat via WhatsApp",
+          cta: "Chat",
           external: true,
         },
         {
@@ -1839,35 +1815,29 @@
           desc: social.email.description,
           icon: "fa-solid fa-envelope",
           iconClass: "email",
-          cta: "Send an Email",
+          cta: "Email",
           external: false,
         },
       ];
 
-      const netGridEl = document.getElementById("networking-cards-grid");
-      if (netGridEl) {
-        netGridEl.innerHTML = networkingCards
+      const netContainer = document.getElementById("networking-cards-grid");
+      if (netContainer) {
+        netContainer.innerHTML = networkingCards
           .map(
             (net) => `
             <a href="${net.url}"
                ${net.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
-               class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas hover:shadow-neo-accent hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[230px] cursor-trigger">
+               class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas transition-all duration-300 flex flex-col justify-between min-h-[210px] cursor-trigger">
               <div class="flex items-start justify-between">
-                <span class="w-12 h-12 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border border-ink flex items-center justify-center transition-colors duration-300">
+                <span class="w-11 h-11 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border border-ink flex items-center justify-center transition-colors">
                   <i class="${net.icon} social-brand-icon ${net.iconClass}" aria-hidden="true"></i>
                 </span>
-                <i data-lucide="arrow-up-right" class="w-5 h-5 text-ink group-hover:text-acid group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-ink group-hover:text-acid"></i>
               </div>
-
-              <div class="mt-6">
-                <h3 class="font-display font-bold text-xl mb-1">${net.name}</h3>
+              <div class="mt-5">
+                <h3 class="font-display font-bold text-lg mb-0.5">${net.name}</h3>
                 <p class="font-mono text-xs text-accent group-hover:text-acid mb-2 break-all">${net.handle}</p>
-                <p class="text-xs text-muted group-hover:text-canvas/80 leading-relaxed mb-4">
-                  ${net.desc}
-                </p>
-                <span class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-bold">
-                  ${net.cta} ↗
-                </span>
+                <p class="text-xs text-muted group-hover:text-canvas/80 leading-relaxed">${net.desc}</p>
               </div>
             </a>
           `
@@ -1875,30 +1845,22 @@
           .join("");
       }
 
-      // Direct Contact List
-      const directListEl = document.getElementById("direct-contact-list");
-      if (directListEl) {
-        directListEl.innerHTML = networkingCards
+      const directContactContainer = document.getElementById("direct-contact-list");
+      if (directContactContainer) {
+        directContactContainer.innerHTML = networkingCards
           .map(
             (item) => `
-            <div class="flex items-center justify-between p-4 rounded-2xl bg-surface/70 hover:bg-surface border border-borderline hover:border-ink/40 transition-all group">
-              <a href="${item.url}"
-                 ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
-                 class="flex items-center gap-3.5 min-w-0 flex-1">
-                <span class="w-10 h-10 rounded-xl bg-canvas border border-borderline flex items-center justify-center text-ink group-hover:text-accent shrink-0 transition-colors">
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-surface/70 border border-borderline">
+              <a href="${item.url}" ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""} class="flex items-center gap-3 min-w-0 flex-1">
+                <span class="w-9 h-9 rounded-xl bg-canvas border border-borderline flex items-center justify-center shrink-0">
                   <i class="${item.icon} social-brand-icon ${item.iconClass}" aria-hidden="true"></i>
                 </span>
                 <div class="min-w-0">
-                  <p class="font-mono text-[11px] uppercase tracking-wider text-muted">${item.name}</p>
+                  <p class="font-mono text-[10px] uppercase text-muted">${item.name}</p>
                   <p class="font-semibold text-sm text-ink truncate">${item.handle}</p>
                 </div>
               </a>
-              <button
-                type="button"
-                onclick="copyToClipboard('${item.handle}', '${item.name} berhasil disalin!')"
-                title="Salin ${item.name}"
-                class="p-2 rounded-xl bg-canvas hover:bg-acid border border-borderline hover:border-ink text-muted hover:text-ink transition-colors shrink-0 ml-2"
-              >
+              <button type="button" onclick="copyToClipboard('${item.handle}', '${item.name} disalin!')" class="p-2 rounded-xl bg-canvas hover:bg-acid border border-borderline text-muted hover:text-ink shrink-0 ml-2">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -1907,20 +1869,16 @@
           .join("");
       }
 
-      // Footer Hydration
       setTextSafe("footer-name", personal.fullName.toUpperCase());
       setTextSafe("footer-tagline", personal.tagline);
       setTextSafe("footer-copyright", `© ${new Date().getFullYear()} ${personal.fullName}. All rights reserved.`);
 
-      const footerSocialEl = document.getElementById("footer-social-links");
-      if (footerSocialEl) {
-        footerSocialEl.innerHTML = socialPlatforms
+      const footerSocial = document.getElementById("footer-social-links");
+      if (footerSocial) {
+        footerSocial.innerHTML = socialPlatforms
           .map(
             (item) => `
-            <a href="${item.data.url}"
-               ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""}
-               aria-label="${item.data.label}"
-               class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
+            <a href="${item.data.url}" ${item.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${item.data.label}" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
               <i class="${item.icon} social-brand-icon ${item.key}" aria-hidden="true"></i>
             </a>
           `
@@ -1928,204 +1886,126 @@
           .join("");
       }
 
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) window.lucide.createIcons();
     }
 
     /* =========================================================================
-       INTERACTIVE VOLUNTEER & PHOTO GALLERY RENDERER
+       VOLUNTEER & MOMENTS GALLERY RENDERER + LIGHTBOX
        ========================================================================= */
-    function renderGallery(activeFilter = "All", animate = true) {
-      const categories = ["All", ...new Set(PORTFOLIO_CONFIG.gallery.map((g) => g.category))];
-      const tabsContainer = document.getElementById("gallery-filter-tabs");
-      const gridContainer = document.getElementById("volunteer-gallery-grid");
-      if (!tabsContainer || !gridContainer) return;
+    function renderGallery(activeCategory = "All", animate = true) {
+      const items = PORTFOLIO_CONFIG.gallery || [];
+      const categories = ["All", ...new Set(items.map((g) => g.category))];
+      const tabsEl = document.getElementById("gallery-filter-tabs");
+      const gridEl = document.getElementById("volunteer-gallery-grid");
+      if (!tabsEl || !gridEl) return;
 
-      tabsContainer.innerHTML = categories
+      tabsEl.innerHTML = categories
         .map((cat) => {
-          const isActive = cat === activeFilter;
+          const isActive = cat === activeCategory;
           return `
-            <button
-              type="button"
-              onclick="renderGallery('${cat}', true)"
-              class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 ${
-                isActive
-                  ? "bg-ink text-canvas shadow-sm"
-                  : "bg-surface text-muted hover:text-ink border border-borderline"
-              }"
-            >
+            <button type="button" onclick="renderGallery('${cat}', true)" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
+              isActive ? "bg-ink text-canvas" : "bg-surface text-muted hover:text-ink border border-borderline"
+            }">
               ${cat}
             </button>
           `;
         })
         .join("");
 
-      const filtered =
-        activeFilter === "All"
-          ? PORTFOLIO_CONFIG.gallery
-          : PORTFOLIO_CONFIG.gallery.filter((g) => g.category === activeFilter);
+      const filtered = activeCategory === "All" ? items : items.filter((g) => g.category === activeCategory);
 
-      gridContainer.innerHTML = filtered
+      gridEl.innerHTML = filtered
         .map(
-          (item, index) => `
-          <article
-            onclick="openGalleryLightbox('${item.id}')"
-            class="gallery-card group bg-white p-3.5 pb-5 rounded-[1.75rem] border-2 border-ink shadow-neo-sm hover:shadow-neo hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between ${
-              index % 2 === 0 ? "rotate-[-0.5deg] hover:rotate-0" : "rotate-[0.5deg] hover:rotate-0"
-            }"
-          >
-            <div>
-              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/15 mb-4">
-                <img
-                  src="${item.image}"
-                  alt="${item.title}"
-                  onerror="this.src='https://placehold.co/800x600/EFECE6/0E0E10?text=MOMENT+PHOTO'"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
-                  <span class="px-2.5 py-0.5 rounded-full bg-ink/85 backdrop-blur-sm text-acid font-mono text-[10px] font-bold uppercase">
-                    ${item.category}
-                  </span>
-                  <span class="w-8 h-8 rounded-full bg-canvas/90 border border-ink flex items-center justify-center text-ink opacity-0 group-hover:opacity-100 transition-opacity">
-                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  </span>
-                </div>
-              </div>
-
-              <div class="px-1.5">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-mono text-[11px] text-accent font-bold">${item.location}</span>
-                  <span class="font-mono text-[11px] text-muted">${item.year}</span>
-                </div>
-                <h3 class="font-display font-bold text-lg text-ink group-hover:text-accent transition-colors mb-1.5">
-                  ${item.title}
-                </h3>
-                <p class="text-xs text-muted leading-relaxed">
-                  ${item.caption}
-                </p>
-              </div>
+          (item, i) => `
+          <article onclick="openGalleryLightbox('${item.id}')" class="gallery-card group cursor-pointer bg-white p-3.5 pb-6 rounded-3xl border-2 border-ink shadow-neo-sm hover:shadow-neo transition-all duration-300 ${
+            i % 2 === 0 ? "-rotate-1 hover:rotate-0" : "rotate-1 hover:rotate-0"
+          }">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/20 mb-4">
+              <img src="${item.image}" alt="${escapeHtmlAttr(item.title)}" onerror="this.src='https://placehold.co/800x600/EFECE6/0E0E10?text=VOLUNTEER+MOMENT'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-acid text-ink border border-ink font-mono text-[10px] font-bold uppercase">
+                ${item.category} • ${item.year}
+              </span>
+            </div>
+            <div class="px-1">
+              <p class="font-mono text-[11px] text-accent font-semibold mb-0.5">${item.location}</p>
+              <h3 class="font-display font-bold text-lg text-ink mb-1.5">${item.title}</h3>
+              <p class="text-xs text-muted leading-relaxed">${item.caption}</p>
             </div>
           </article>
         `
         )
         .join("");
 
-      if (window.lucide) window.lucide.createIcons();
-
       if (animate && window.gsap) {
         gsap.fromTo(
           "#volunteer-gallery-grid .gallery-card",
-          { y: 18, opacity: 0, scale: 0.97 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.45, stagger: 0.07, ease: "power2.out", clearProps: "transform,opacity" }
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" }
         );
       }
     }
 
-    function openGalleryLightbox(galleryId) {
-      const item = PORTFOLIO_CONFIG.gallery.find((g) => g.id === galleryId);
+    function openGalleryLightbox(id) {
+      const item = (PORTFOLIO_CONFIG.gallery || []).find((g) => g.id === id);
       if (!item) return;
-
       const modal = document.getElementById("project-modal");
       const body = document.getElementById("modal-content-body");
-
       body.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-full bg-acid text-ink border border-ink font-mono text-xs font-bold uppercase">${item.category}</span>
-          <span class="px-3 py-1 rounded-full bg-surface border border-borderline font-mono text-xs text-ink">${item.location} • ${item.year}</span>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold uppercase">${item.category}</span>
+          <span class="font-mono text-xs text-muted">${item.location} • ${item.year}</span>
         </div>
-
-        <h3 id="modal-project-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
-          ${item.title}
-        </h3>
-
+        <h3 id="modal-project-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">${item.title}</h3>
         <div class="rounded-2xl overflow-hidden border-2 border-ink bg-surface">
-          <img
-            src="${item.image}"
-            alt="${item.title}"
-            onerror="this.src='https://placehold.co/800x600/EFECE6/0E0E10?text=MOMENT+PHOTO'"
-            class="w-full max-h-[60vh] object-contain mx-auto bg-ink/5"
-          />
+          <img src="${item.image}" alt="${escapeHtmlAttr(item.title)}" class="w-full max-h-[60vh] object-contain mx-auto" />
         </div>
-
-        <p class="text-muted text-sm sm:text-base leading-relaxed">
-          ${item.caption}
-        </p>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">${item.caption}</p>
       `;
-
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
-      if (window.lucide) window.lucide.createIcons();
     }
 
     /* =========================================================================
-       INTERACTIVE SKILLS RENDERER
+       SKILLS & PROJECTS RENDERERS
        ========================================================================= */
     function renderSkills(activeCategory = "All", animate = true) {
       const categories = ["All", ...PORTFOLIO_CONFIG.skills.map((s) => s.category)];
       const tabsContainer = document.getElementById("skills-filter-tabs");
-      if (!tabsContainer) return;
+      const gridContainer = document.getElementById("skills-grid");
+      if (!tabsContainer || !gridContainer) return;
 
       tabsContainer.innerHTML = categories
         .map((cat) => {
           const isActive = cat === activeCategory;
           return `
-            <button
-              type="button"
-              onclick="renderSkills('${cat}', true)"
-              class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 ${
-                isActive
-                  ? "bg-ink text-canvas shadow-sm"
-                  : "bg-surface text-muted hover:text-ink border border-borderline"
-              }"
-            >
+            <button type="button" onclick="renderSkills('${cat}', true)" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
+              isActive ? "bg-ink text-canvas" : "bg-surface text-muted hover:text-ink border border-borderline"
+            }">
               ${cat}
             </button>
           `;
         })
         .join("");
 
-      const filtered =
-        activeCategory === "All"
-          ? PORTFOLIO_CONFIG.skills
-          : PORTFOLIO_CONFIG.skills.filter((s) => s.category === activeCategory);
+      const filtered = activeCategory === "All" ? PORTFOLIO_CONFIG.skills : PORTFOLIO_CONFIG.skills.filter((s) => s.category === activeCategory);
 
-      const skillsGrid = document.getElementById("skills-grid");
-      if (!skillsGrid) return;
-
-      skillsGrid.innerHTML = filtered
+      gridContainer.innerHTML = filtered
         .map(
           (group) => `
-          <div class="skill-card group p-6 rounded-3xl bg-canvas hover:bg-surface/80 border-2 border-ink shadow-neo-sm hover:shadow-neo transition-all duration-300 flex flex-col justify-between">
+          <div class="skill-card p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
-                <span class="w-11 h-11 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border border-ink flex items-center justify-center transition-colors duration-300">
+                <span class="w-11 h-11 rounded-2xl bg-acid border border-ink flex items-center justify-center text-ink">
                   <i data-lucide="${group.icon}" class="w-5 h-5"></i>
                 </span>
-                <span class="px-3 py-1 rounded-full bg-surface border border-ink/20 font-mono text-[11px] uppercase tracking-wider text-ink font-semibold">
-                  ${group.items.length} Core
-                </span>
+                <span class="px-3 py-1 rounded-full bg-surface font-mono text-[11px] font-semibold text-ink">${group.items.length} Skills</span>
               </div>
-
-              <h3 class="font-display font-bold text-xl text-ink mb-1.5">
-                ${group.category}
-              </h3>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed mb-5">
-                ${group.summary}
-              </p>
+              <h3 class="font-display font-bold text-xl text-ink mb-2">${group.category}</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">${group.summary}</p>
             </div>
-
-            <div class="flex flex-wrap gap-2 pt-3.5 border-t border-ink/15">
-              ${group.items
-                .map(
-                  (skill) => `
-                  <span class="px-3 py-1 rounded-xl bg-surface group-hover:bg-canvas border border-ink/20 text-xs font-semibold text-ink transition-colors">
-                    ${skill}
-                  </span>
-                `
-                )
-                .join("")}
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-ink/15">
+              ${group.items.map((sk) => `<span class="px-3 py-1 rounded-xl bg-surface border border-ink/20 text-xs font-semibold text-ink">${sk}</span>`).join("")}
             </div>
           </div>
         `
@@ -2133,97 +2013,53 @@
         .join("");
 
       if (window.lucide) window.lucide.createIcons();
-
-      if (animate && window.gsap) {
-        gsap.fromTo(
-          "#skills-grid .skill-card",
-          { y: 16, opacity: 0, scale: 0.98 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.06, ease: "power2.out", clearProps: "transform,opacity" }
-        );
-      }
     }
 
     function renderProjects(activeFilter = "All", animate = true) {
       const categories = ["All", ...new Set(PORTFOLIO_CONFIG.projects.map((p) => p.category))];
       const filterContainer = document.getElementById("project-filters");
+      const gridContainer = document.getElementById("projects-grid");
+      if (!filterContainer || !gridContainer) return;
 
       filterContainer.innerHTML = categories
         .map((cat) => {
           const isActive = cat === activeFilter;
           return `
-            <button
-              type="button"
-              onclick="renderProjects('${cat}', true)"
-              class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
-                isActive
-                  ? "bg-accent text-white"
-                  : "bg-white/10 text-canvas/70 hover:text-canvas hover:bg-white/20"
-              }"
-            >
+            <button type="button" onclick="renderProjects('${cat}', true)" class="px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
+              isActive ? "bg-accent text-white" : "bg-white/10 text-canvas/75 hover:bg-white/20"
+            }">
               ${cat}
             </button>
           `;
         })
         .join("");
 
-      const filtered =
-        activeFilter === "All"
-          ? PORTFOLIO_CONFIG.projects
-          : PORTFOLIO_CONFIG.projects.filter((p) => p.category === activeFilter);
+      const filtered = activeFilter === "All" ? PORTFOLIO_CONFIG.projects : PORTFOLIO_CONFIG.projects.filter((p) => p.category === activeFilter);
 
-      document.getElementById("projects-grid").innerHTML = filtered
+      gridContainer.innerHTML = filtered
         .map(
           (proj) => `
-          <article class="project-card group rounded-3xl bg-white/[0.05] border-2 border-white/15 hover:border-acid overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <article class="project-card group rounded-3xl bg-white/[0.05] border-2 border-white/15 hover:border-acid overflow-hidden flex flex-col justify-between transition-all">
             <div>
-              <div class="relative aspect-[16/9] overflow-hidden bg-white/5 border-b border-white/10">
-                <img
-                  src="${proj.thumbnail}"
-                  alt="${proj.title}"
-                  onerror="this.src='https://placehold.co/960x640/1F1F1F/F7F6F2?text=PROJECT+PREVIEW'"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                  <span class="px-3 py-1 rounded-full bg-ink/90 backdrop-blur-md text-acid font-mono text-xs font-bold border border-acid/40">
-                    ${proj.category}
-                  </span>
-                  <span class="px-3 py-1 rounded-full bg-acid text-ink border border-ink font-mono text-xs font-extrabold">
-                    ${proj.year}
-                  </span>
+              <div class="relative aspect-[16/10] overflow-hidden bg-white/5 border-b border-white/10">
+                <img src="${proj.thumbnail}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-ink/90 text-acid font-mono text-xs font-bold">${proj.category}</span>
+                  <span class="px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-extrabold">${proj.year}</span>
                 </div>
               </div>
-
               <div class="p-6">
-                <h3 class="font-display font-bold text-xl sm:text-2xl text-canvas group-hover:text-acid transition-colors mb-2">
-                  ${proj.title}
-                </h3>
-                <p class="text-xs sm:text-sm text-canvas/75 leading-relaxed">
-                  ${proj.shortDescription}
-                </p>
+                <h3 class="font-display font-bold text-2xl text-canvas group-hover:text-acid mb-2">${proj.title}</h3>
+                <p class="text-sm text-canvas/75 leading-relaxed">${proj.shortDescription}</p>
               </div>
             </div>
-
-            <div class="px-6 pb-6 pt-3.5 border-t border-white/10 flex items-center justify-between gap-4">
+            <div class="px-6 pb-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
               <div class="flex flex-wrap gap-1.5">
-                ${proj.tools
-                  .slice(0, 2)
-                  .map(
-                    (tool) => `
-                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/10 text-canvas/85">
-                      ${tool}
-                    </span>
-                  `
-                  )
-                  .join("")}
+                ${proj.tools.slice(0, 2).map((t) => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/10 text-canvas/85">${t}</span>`).join("")}
               </div>
-
-              <button
-                type="button"
-                onclick="openProjectModal('${proj.id}')"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-acid text-ink hover:bg-accent hover:text-white font-bold text-xs transition-colors shrink-0 cursor-trigger"
-              >
+              <button type="button" onclick="openProjectModal('${proj.id}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-acid text-ink hover:bg-accent hover:text-white font-bold text-xs transition-colors">
                 <span>Detail</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </button>
             </div>
           </article>
@@ -2232,186 +2068,132 @@
         .join("");
 
       if (window.lucide) window.lucide.createIcons();
-
-      if (animate && window.gsap) {
-        gsap.fromTo(
-          "#projects-grid .project-card",
-          { y: 18, opacity: 0, scale: 0.98 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.45, stagger: 0.08, ease: "power2.out", clearProps: "transform,opacity" }
-        );
-      }
     }
 
     function openProjectModal(projectId) {
       const proj = PORTFOLIO_CONFIG.projects.find((p) => p.id === projectId);
       if (!proj) return;
-
       const modal = document.getElementById("project-modal");
       const body = document.getElementById("modal-content-body");
-
       body.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <span class="px-3 py-1 rounded-full bg-accent text-white font-mono text-xs uppercase">${proj.category}</span>
-          <span class="px-3 py-1 rounded-full bg-surface border border-borderline font-mono text-xs text-ink">${proj.year}</span>
+          <span class="px-3 py-1 rounded-full bg-surface font-mono text-xs text-ink">${proj.year}</span>
         </div>
-
-        <h3 id="modal-project-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
-          ${proj.title}
-        </h3>
-
+        <h3 id="modal-project-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">${proj.title}</h3>
         <div class="rounded-2xl overflow-hidden border border-borderline aspect-[16/9] bg-surface">
-          <img
-            src="${proj.thumbnail}"
-            alt="${proj.title}"
-            onerror="this.src='https://placehold.co/960x640/EFECE6/111111?text=PROJECT+CASE+STUDY'"
-            class="w-full h-full object-cover"
-          />
+          <img src="${proj.thumbnail}" alt="${proj.title}" class="w-full h-full object-cover" />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-surface border border-borderline">
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-muted mb-0.5">Peran</p>
-            <p class="font-semibold text-sm text-ink">${proj.role}</p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-muted mb-0.5">Fokus</p>
-            <p class="font-semibold text-sm text-ink">${proj.tools.join(" • ")}</p>
-          </div>
-        </div>
-
-        <p class="text-muted text-sm leading-relaxed">
-          ${proj.fullDescription}
-        </p>
-
+        <p class="text-sm sm:text-base text-muted leading-relaxed">${proj.fullDescription}</p>
         <div class="flex flex-wrap gap-2">
-          ${proj.deliverables
-            .map(
-              (del) => `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-borderline text-xs font-medium">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>
-                ${del}
-              </span>
-            `
-            )
-            .join("")}
+          ${proj.deliverables.map((d) => `<span class="px-3 py-1.5 rounded-full bg-surface border border-borderline text-xs font-medium">✓ ${d}</span>`).join("")}
         </div>
       `;
-
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
-      if (window.lucide) window.lucide.createIcons();
     }
 
     function closeProjectModal() {
       const modal = document.getElementById("project-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.style.overflow = "";
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
     }
 
     /* =========================================================================
-       COMMAND PALETTE (Ctrl+K)
+       STUDIO EDITOR GALLERY & PIN PROTECTION
        ========================================================================= */
-    function initCommandPalette(navigateCallback) {
-      const modal = document.getElementById("command-palette-modal");
-      const trigger = document.getElementById("cmd-palette-trigger");
-      const closeBtn = document.getElementById("close-cmd-btn");
-      const searchInput = document.getElementById("cmd-search-input");
-      const resultsList = document.getElementById("cmd-results-list");
+    let isStudioUnlocked = false;
 
-      const commands = [
-        { label: "01. About", category: "Section", icon: "user", action: () => navigateCallback("#about", "ABOUT") },
-        { label: "02. Experience", category: "Section", icon: "briefcase", action: () => navigateCallback("#experience", "EXPERIENCE") },
-        { label: "03. Moments & Volunteer", category: "Section", icon: "camera", action: () => navigateCallback("#volunteer-gallery", "MOMENTS") },
-        { label: "04. Skills", category: "Section", icon: "cpu", action: () => navigateCallback("#skills", "SKILLS") },
-        { label: "05. Projects", category: "Section", icon: "folder-git-2", action: () => navigateCallback("#projects", "PROJECTS") },
-        { label: "06. Education", category: "Section", icon: "graduation-cap", action: () => navigateCallback("#education", "EDUCATION") },
-        { label: "07. Social", category: "Section", icon: "share-2", action: () => navigateCallback("#networking", "SOCIAL") },
-        { label: "08. Contact", category: "Section", icon: "send", action: () => navigateCallback("#contact", "CONTACT") },
-        { label: "Salin Alamat Email", category: "Action", icon: "copy", action: () => copyToClipboard(PORTFOLIO_CONFIG.social.email.address, "Email disalin!") },
-      ];
+    function renderStudioGalleryList() {
+      const container = document.getElementById("studio-gallery-list");
+      if (!container) return;
+      container.innerHTML = (PORTFOLIO_CONFIG.gallery || [])
+        .map(
+          (item, idx) => `
+          <div class="p-3 rounded-2xl bg-canvas border border-borderline space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold text-accent">FOTO #${idx + 1}</span>
+              <button type="button" onclick="removeStudioGalleryItem(${idx})" class="text-[11px] font-mono text-red-600 hover:underline">Hapus</button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <img id="studio-gal-prev-${idx}" src="${escapeHtmlAttr(item.image)}" class="w-14 h-12 rounded-xl object-cover border border-ink bg-surface shrink-0" />
+              <label class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-ink text-canvas hover:bg-accent text-[11px] font-semibold cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Pilih Foto Galeri</span>
+                <input type="file" accept="image/*" onchange="uploadStudioGalleryPhoto(event, ${idx})" class="hidden" />
+              </label>
+            </div>
+            <input type="hidden" id="studio-gal-url-${idx}" data-gal-idx="${idx}" data-gal-field="image" value="${escapeHtmlAttr(item.image)}" class="studio-gal-input" />
+            <input type="text" data-gal-idx="${idx}" data-gal-field="title" value="${escapeHtmlAttr(item.title)}" placeholder="Judul Kegiatan" class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs font-semibold" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" data-gal-idx="${idx}" data-gal-field="location" value="${escapeHtmlAttr(item.location)}" placeholder="Lokasi" class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs" />
+              <input type="text" data-gal-idx="${idx}" data-gal-field="year" value="${escapeHtmlAttr(item.year)}" placeholder="Tahun" class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs" />
+            </div>
+            <textarea rows="2" data-gal-idx="${idx}" data-gal-field="caption" placeholder="Cerita singkat" class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs">${escapeHtmlAttr(item.caption)}</textarea>
+          </div>
+        `
+        )
+        .join("");
+      if (window.lucide) window.lucide.createIcons();
+    }
 
-      function renderCommands(query = "") {
-        const filtered = commands.filter(
-          (c) =>
-            c.label.toLowerCase().includes(query.toLowerCase()) ||
-            c.category.toLowerCase().includes(query.toLowerCase())
-        );
-
-        resultsList.innerHTML = filtered
-          .map(
-            (item, idx) => `
-            <button
-              type="button"
-              data-cmd-idx="${idx}"
-              class="cmd-item w-full flex items-center justify-between px-4 py-2.5 rounded-2xl hover:bg-acid text-left transition-colors group"
-            >
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-surface group-hover:bg-canvas border border-ink/15 flex items-center justify-center text-ink">
-                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                </span>
-                <span class="font-medium text-sm text-ink">${item.label}</span>
-              </div>
-              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-surface border border-ink/15 text-muted">
-                ${item.category}
-              </span>
-            </button>
-          `
-          )
-          .join("");
-
-        resultsList.querySelectorAll(".cmd-item").forEach((btn, i) => {
-          btn.addEventListener("click", () => {
-            closePalette();
-            filtered[i].action();
-          });
-        });
-
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      function openPalette() {
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-        searchInput.value = "";
-        renderCommands("");
-        setTimeout(() => searchInput.focus(), 50);
-      }
-
-      function closePalette() {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
-
-      trigger.addEventListener("click", openPalette);
-      closeBtn.addEventListener("click", closePalette);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closePalette();
-      });
-      searchInput.addEventListener("input", (e) => renderCommands(e.target.value));
-
-      document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          if (modal.classList.contains("hidden")) openPalette();
-          else closePalette();
-        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
-          e.preventDefault();
-          requestStudioAccess();
-        } else if (e.key === "Escape") {
-          closePalette();
-          closeProjectModal();
-          closePinModal();
-          closeStudioEditor();
+    function syncStudioGalleryInputs() {
+      document.querySelectorAll(".studio-gal-input").forEach((el) => {
+        const idx = Number(el.getAttribute("data-gal-idx"));
+        const field = el.getAttribute("data-gal-field");
+        if (PORTFOLIO_CONFIG.gallery[idx]) {
+          PORTFOLIO_CONFIG.gallery[idx][field] = el.value.trim();
         }
       });
     }
 
-    /* =========================================================================
-       HIDDEN PRIVATE STUDIO EDITOR (Terkunci PIN — Tekan Ctrl+E atau Klik Logo 5x)
-       ========================================================================= */
-    let isStudioUnlocked = false;
+    async function uploadStudioGalleryPhoto(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await processAndCompressImage(file, 750, 0.7);
+        PORTFOLIO_CONFIG.gallery[idx].image = compressed;
+        const urlInput = document.getElementById(`studio-gal-url-${idx}`);
+        const prevImg = document.getElementById(`studio-gal-prev-${idx}`);
+        if (urlInput) urlInput.value = compressed;
+        if (prevImg) prevImg.src = compressed;
+        await savePortfolioToCloud();
+        renderGallery("All", false);
+        showToast("Foto galeri tersimpan di cloud!");
+      } catch (err) {
+        showToast("Gagal memproses foto.");
+      }
+    }
+
+    async function addStudioGalleryItem() {
+      syncStudioGalleryInputs();
+      PORTFOLIO_CONFIG.gallery.unshift({
+        id: `gal-${Date.now()}`,
+        title: "Momen Volunteer Baru",
+        category: "Volunteer",
+        year: "2026",
+        location: "Surakarta",
+        image: "https://placehold.co/800x600/EFECE6/0E0E10?text=NEW+VOLUNTEER+PHOTO",
+        caption: "Cerita singkat mengenai pengalaman Anda saat mengikuti kegiatan ini.",
+      });
+      renderStudioGalleryList();
+      await savePortfolioToCloud();
+      renderGallery("All", false);
+      showToast("Kartu foto baru ditambahkan!");
+    }
+
+    async function removeStudioGalleryItem(idx) {
+      syncStudioGalleryInputs();
+      PORTFOLIO_CONFIG.gallery.splice(idx, 1);
+      renderStudioGalleryList();
+      await savePortfolioToCloud();
+      renderGallery("All", false);
+      showToast("Foto dihapus dari galeri.");
+    }
 
     function requestStudioAccess() {
       if (isStudioUnlocked) {
@@ -2422,7 +2204,6 @@
       const pinInput = document.getElementById("studio-pin-input");
       const pinError = document.getElementById("studio-pin-error");
       if (!pinModal) return;
-
       pinInput.value = "";
       pinError.classList.add("hidden");
       pinModal.classList.remove("hidden");
@@ -2441,7 +2222,6 @@
     function openStudioEditor() {
       const drawer = document.getElementById("studio-editor-drawer");
       if (!drawer) return;
-
       document.getElementById("edit-hero-img-url").value = PORTFOLIO_CONFIG.personal.profileImage;
       document.getElementById("edit-about-img-url").value = PORTFOLIO_CONFIG.personal.secondaryImage;
       document.getElementById("preview-studio-hero").src = PORTFOLIO_CONFIG.personal.profileImage;
@@ -2451,112 +2231,9 @@
       document.getElementById("edit-short-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
       document.getElementById("edit-about-narrative").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
       document.getElementById("edit-studio-pin").value = PORTFOLIO_CONFIG.security.studioPin;
-
       renderStudioGalleryList();
-
       drawer.classList.remove("translate-x-full");
       if (window.lucide) window.lucide.createIcons();
-    }
-
-    function escapeHtmlAttr(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function renderStudioGalleryList() {
-      const container = document.getElementById("studio-gallery-list");
-      if (!container) return;
-
-      container.innerHTML = PORTFOLIO_CONFIG.gallery
-        .map(
-          (item, idx) => `
-          <div class="p-3 rounded-2xl bg-canvas border border-borderline space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] font-bold text-accent">FOTO #${idx + 1}</span>
-              <button type="button" onclick="removeStudioGalleryItem(${idx})" class="text-[11px] font-mono text-red-600 hover:underline">
-                Hapus
-              </button>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <img id="studio-gal-prev-${idx}" src="${item.image}" alt="" class="w-14 h-12 rounded-xl object-cover border border-ink/20 bg-surface shrink-0" />
-              <div class="flex-1 space-y-1.5">
-                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-ink text-canvas hover:bg-accent text-[11px] font-semibold cursor-pointer transition-colors">
-                  <i data-lucide="upload" class="w-3 h-3"></i>
-                  <span>Pilih Foto dari Galeri</span>
-                  <input type="file" accept="image/*" onchange="uploadStudioGalleryPhoto(event, ${idx})" class="hidden" />
-                </label>
-                <input type="text" id="studio-gal-url-${idx}" data-gal-idx="${idx}" data-gal-field="image" value="${escapeHtmlAttr(item.image)}" placeholder="Link URL foto..." class="studio-gal-input w-full px-2.5 py-1 rounded-lg bg-surface border border-borderline text-[10px]" />
-              </div>
-            </div>
-            <input type="text" data-gal-idx="${idx}" data-gal-field="title" value="${escapeHtmlAttr(item.title)}" placeholder="Judul Momen / Kegiatan" class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs font-semibold" />
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" data-gal-idx="${idx}" data-gal-field="category" value="${escapeHtmlAttr(item.category)}" placeholder="Kategori (mis. Volunteer)" class="studio-gal-input w-full px-2.5 py-1 rounded-xl bg-surface border border-borderline text-[11px]" />
-              <input type="text" data-gal-idx="${idx}" data-gal-field="location" value="${escapeHtmlAttr(item.location)}" placeholder="Lokasi" class="studio-gal-input w-full px-2.5 py-1 rounded-xl bg-surface border border-borderline text-[11px]" />
-            </div>
-            <textarea rows="2" data-gal-idx="${idx}" data-gal-field="caption" placeholder="Cerita singkat pengalaman..." class="studio-gal-input w-full px-2.5 py-1.5 rounded-xl bg-surface border border-borderline text-xs">${escapeHtmlAttr(item.caption)}</textarea>
-          </div>
-        `
-        )
-        .join("");
-
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function syncStudioGalleryInputs() {
-      document.querySelectorAll(".studio-gal-input").forEach((el) => {
-        const idx = Number(el.getAttribute("data-gal-idx"));
-        const field = el.getAttribute("data-gal-field");
-        if (PORTFOLIO_CONFIG.gallery[idx]) {
-          PORTFOLIO_CONFIG.gallery[idx][field] = el.value.trim();
-        }
-      });
-    }
-
-    async function uploadStudioGalleryPhoto(event, idx) {
-      const file = event.target.files[0];
-      if (!file) return;
-      try {
-        const compressed = await processAndCompressImage(file, 900, 0.82);
-        PORTFOLIO_CONFIG.gallery[idx].image = compressed;
-        const urlInput = document.getElementById(`studio-gal-url-${idx}`);
-        const prevImg = document.getElementById(`studio-gal-prev-${idx}`);
-        if (urlInput) urlInput.value = compressed;
-        if (prevImg) prevImg.src = compressed;
-        savePortfolioLocally();
-        renderGallery("All", false);
-        showToast("Foto galeri berhasil diperbarui!");
-      } catch (err) {
-        showToast("Gagal memproses foto.");
-      }
-    }
-
-    function addStudioGalleryItem() {
-      syncStudioGalleryInputs();
-      PORTFOLIO_CONFIG.gallery.unshift({
-        id: `gal-${Date.now()}`,
-        title: "Momen Volunteer Baru",
-        category: "Volunteer",
-        year: "2026",
-        location: "Surakarta",
-        image: "https://placehold.co/800x600/EFECE6/0E0E10?text=NEW+VOLUNTEER+PHOTO",
-        caption: "Cerita singkat mengenai pengalaman Anda saat mengikuti kegiatan ini.",
-      });
-      renderStudioGalleryList();
-      savePortfolioLocally();
-      renderGallery("All", false);
-      showToast("Kartu foto baru ditambahkan!");
-    }
-
-    function removeStudioGalleryItem(idx) {
-      syncStudioGalleryInputs();
-      PORTFOLIO_CONFIG.gallery.splice(idx, 1);
-      renderStudioGalleryList();
-      savePortfolioLocally();
-      renderGallery("All", false);
-      showToast("Foto dihapus dari galeri.");
     }
 
     function closeStudioEditor() {
@@ -2565,60 +2242,60 @@
     }
 
     function initPhotoAndStudioHandlers() {
-      const secretLogoTrigger = document.getElementById("secret-studio-trigger");
-      const pinModal = document.getElementById("studio-pin-modal");
-      const closePinBtn = document.getElementById("close-pin-modal-btn");
-      const pinForm = document.getElementById("studio-pin-form");
-
       const closeBtn = document.getElementById("close-studio-btn");
       const applyBtn = document.getElementById("apply-studio-btn");
       const downloadBtn = document.getElementById("download-updated-html-btn");
       const studioHeroFile = document.getElementById("upload-hero-img");
       const studioAboutFile = document.getElementById("upload-about-img");
+      const pinForm = document.getElementById("studio-pin-form");
+      const closePinBtn = document.getElementById("close-pin-modal-btn");
+      const pinModal = document.getElementById("studio-pin-modal");
+      const secretTrigger = document.getElementById("secret-studio-trigger");
 
-      // Pemicu rahasia: klik nama di pojok kiri atas 5 kali berturut-turut (untuk akses dari HP/Tablet)
-      let secretTapCount = 0;
-      let secretTapTimer = null;
-      if (secretLogoTrigger) {
-        secretLogoTrigger.addEventListener("click", () => {
-          secretTapCount++;
-          clearTimeout(secretTapTimer);
-          secretTapTimer = setTimeout(() => {
-            secretTapCount = 0;
-          }, 1500);
-          if (secretTapCount >= 5) {
-            secretTapCount = 0;
+      let tapCount = 0;
+      let tapTimer = null;
+      if (secretTrigger) {
+        secretTrigger.addEventListener("click", () => {
+          tapCount++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
+          if (tapCount >= 5) {
+            tapCount = 0;
             requestStudioAccess();
           }
         });
       }
 
-      closePinBtn.addEventListener("click", closePinModal);
-      pinModal.addEventListener("click", (e) => {
-        if (e.target === pinModal) closePinModal();
-      });
+      if (closePinBtn) closePinBtn.addEventListener("click", closePinModal);
+      if (pinModal) {
+        pinModal.addEventListener("click", (e) => {
+          if (e.target === pinModal) closePinModal();
+        });
+      }
 
-      pinForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const enteredPin = document.getElementById("studio-pin-input").value.trim();
-        const pinError = document.getElementById("studio-pin-error");
-        if (enteredPin === PORTFOLIO_CONFIG.security.studioPin) {
-          isStudioUnlocked = true;
-          closePinModal();
-          openStudioEditor();
-        } else {
-          pinError.classList.remove("hidden");
-          document.getElementById("studio-pin-input").value = "";
-          document.getElementById("studio-pin-input").focus();
-        }
-      });
+      if (pinForm) {
+        pinForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const entered = document.getElementById("studio-pin-input").value.trim();
+          const errEl = document.getElementById("studio-pin-error");
+          if (entered === PORTFOLIO_CONFIG.security.studioPin) {
+            isStudioUnlocked = true;
+            closePinModal();
+            openStudioEditor();
+            showToast("Akses Studio Pemilik terbuka!");
+          } else {
+            errEl.classList.remove("hidden");
+            document.getElementById("studio-pin-input").value = "";
+          }
+        });
+      }
 
-      closeBtn.addEventListener("click", closeStudioEditor);
+      if (closeBtn) closeBtn.addEventListener("click", closeStudioEditor);
 
       async function applyNewImage(file, configKey, urlInputId, previewImgId, successText) {
         if (!file) return;
         try {
-          const compressedDataUrl = await processAndCompressImage(file, 1000, 0.85);
+          const compressedDataUrl = await processAndCompressImage(file, 800, 0.72);
           PORTFOLIO_CONFIG.personal[configKey] = compressedDataUrl;
           if (urlInputId && document.getElementById(urlInputId)) {
             document.getElementById(urlInputId).value = compressedDataUrl;
@@ -2626,7 +2303,7 @@
           if (previewImgId && document.getElementById(previewImgId)) {
             document.getElementById(previewImgId).src = compressedDataUrl;
           }
-          savePortfolioLocally();
+          await savePortfolioToCloud();
           hydrateContent();
           showToast(successText);
         } catch (err) {
@@ -2634,136 +2311,60 @@
         }
       }
 
-      studioHeroFile.addEventListener("change", (e) => {
-        applyNewImage(e.target.files[0], "profileImage", "edit-hero-img-url", "preview-studio-hero", "Foto profil diperbarui!");
-      });
-
-      studioAboutFile.addEventListener("change", (e) => {
-        applyNewImage(e.target.files[0], "secondaryImage", "edit-about-img-url", "preview-studio-about", "Foto kedua diperbarui!");
-      });
-
-      applyBtn.addEventListener("click", () => {
-        const heroUrl = document.getElementById("edit-hero-img-url").value.trim();
-        const aboutUrl = document.getElementById("edit-about-img-url").value.trim();
-        if (heroUrl) PORTFOLIO_CONFIG.personal.profileImage = heroUrl;
-        if (aboutUrl) PORTFOLIO_CONFIG.personal.secondaryImage = aboutUrl;
-
-        PORTFOLIO_CONFIG.personal.fullName = document.getElementById("edit-full-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
-        PORTFOLIO_CONFIG.personal.tagline = document.getElementById("edit-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
-        PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("edit-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
-        PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("edit-about-narrative").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
-
-        const newPin = document.getElementById("edit-studio-pin").value.trim();
-        if (newPin.length >= 4) {
-          PORTFOLIO_CONFIG.security.studioPin = newPin;
-        }
-
-        syncStudioGalleryInputs();
-
-        savePortfolioLocally();
-        hydrateContent();
-        showToast("Perubahan berhasil diterapkan!");
-      });
-
-      downloadBtn.addEventListener("click", () => {
-        applyBtn.click();
-        const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const updatedConfigString = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
-        const finalHtml = rawHtml.replace(
-          /const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/,
-          updatedConfigString
-        );
-
-        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("File index.html dengan foto baru diunduh!");
-      });
-    }
-
-    /* =========================================================================
-       CONTACT FORM
-       ========================================================================= */
-    function initContactForm() {
-      const form = document.getElementById("portfolio-contact-form");
-      const feedback = document.getElementById("form-feedback");
-      const submitBtn = document.getElementById("contact-submit-btn");
-      const submitText = document.getElementById("submit-btn-text");
-      const fallbackBtn = document.getElementById("fallback-mailto-btn");
-
-      function showFeedback(message, isSuccess) {
-        feedback.textContent = message;
-        feedback.classList.remove("hidden", "bg-emerald-500/15", "text-emerald-900", "border-emerald-500/30", "bg-red-500/15", "text-red-900", "border-red-500/30");
-        if (isSuccess) {
-          feedback.classList.add("bg-emerald-500/15", "text-emerald-900", "border", "border-emerald-500/30");
-        } else {
-          feedback.classList.add("bg-red-500/15", "text-red-900", "border", "border-red-500/30");
-        }
+      if (studioHeroFile) {
+        studioHeroFile.addEventListener("change", (e) => {
+          applyNewImage(e.target.files[0], "profileImage", "edit-hero-img-url", "preview-studio-hero", "Foto profil tersimpan di cloud!");
+        });
       }
 
-      fallbackBtn.addEventListener("click", () => {
-        const targetEmail = PORTFOLIO_CONFIG.social.email.address;
-        const name = document.getElementById("contact-name").value.trim();
-        const subject = document.getElementById("contact-subject").value.trim() || "Portfolio Inquiry";
-        const message = document.getElementById("contact-message").value.trim();
-        const composedBody = name ? `Halo Ryaas, saya ${name}.\n\n${message}` : message;
-        window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composedBody)}`;
-      });
+      if (studioAboutFile) {
+        studioAboutFile.addEventListener("change", (e) => {
+          applyNewImage(e.target.files[0], "secondaryImage", "edit-about-img-url", "preview-studio-about", "Foto kedua tersimpan di cloud!");
+        });
+      }
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
+      if (applyBtn) {
+        applyBtn.addEventListener("click", async () => {
+          const heroUrl = document.getElementById("edit-hero-img-url").value.trim();
+          const aboutUrl = document.getElementById("edit-about-img-url").value.trim();
+          if (heroUrl) PORTFOLIO_CONFIG.personal.profileImage = heroUrl;
+          if (aboutUrl) PORTFOLIO_CONFIG.personal.secondaryImage = aboutUrl;
 
-        const targetEmail = PORTFOLIO_CONFIG.social.email.address;
-        const name = document.getElementById("contact-name").value.trim();
-        const email = document.getElementById("contact-email").value.trim();
-        const subject = document.getElementById("contact-subject").value.trim();
-        const message = document.getElementById("contact-message").value.trim();
+          PORTFOLIO_CONFIG.personal.fullName = document.getElementById("edit-full-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
+          PORTFOLIO_CONFIG.personal.tagline = document.getElementById("edit-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
+          PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("edit-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
+          PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("edit-about-narrative").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
 
-        if (!name || !email || !subject || !message) {
-          showFeedback("Mohon isi semua kolom yang wajib (*).", false);
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitText.textContent = "Sending...";
-
-        try {
-          const response = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify({
-              name,
-              email,
-              _subject: `[Portfolio] ${subject}`,
-              message,
-            }),
-          });
-
-          if (response.ok) {
-            showFeedback("Terima kasih! Pesan Anda berhasil terkirim.", true);
-            form.reset();
-          } else {
-            throw new Error("Response not OK");
+          const newPin = document.getElementById("edit-studio-pin").value.trim();
+          if (newPin.length >= 4) {
+            PORTFOLIO_CONFIG.security.studioPin = newPin;
           }
-        } catch (error) {
-          showFeedback("Membuka aplikasi email Anda...", true);
-          setTimeout(() => {
-            window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Dari: ${name} (${email})\n\n${message}`)}`;
-          }, 800);
-        } finally {
-          submitBtn.disabled = false;
-          submitText.textContent = "Send Message";
-        }
-      });
+
+          syncStudioGalleryInputs();
+          await savePortfolioToCloud();
+          hydrateContent();
+          showToast("Semua perubahan tersimpan permanen!");
+        });
+      }
+
+      if (downloadBtn) {
+        downloadBtn.addEventListener("click", () => {
+          if (applyBtn) applyBtn.click();
+          const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          const updatedConfigString = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
+          const finalHtml = rawHtml.replace(/const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/, updatedConfigString);
+          const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("File index.html terbaru berhasil diunduh!");
+        });
+      }
     }
 
     /* =========================================================================
@@ -2771,124 +2372,206 @@
        ========================================================================= */
     function startPassingCuteIcons() {
       const stage = document.getElementById("passing-icons-stage");
-      if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!stage || !window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const stickerCatalog = [
-        { type: "badge", label: "Psychology", icon: "brain", bg: "#C7B8FF", color: "#0E0E10" },
-        { type: "badge", label: "Market", icon: "trending-up", bg: "#D4FF33", color: "#0E0E10" },
-        { type: "badge", label: "Leader", icon: "sparkles", bg: "#FF4522", color: "#FFFFFF" },
-        { type: "badge", label: "Research", icon: "lightbulb", bg: "#F5F4EE", color: "#0E0E10" },
-        { type: "polaroid", caption: "Ryaas ✦" },
-        { type: "star", char: "✦", color: "#8B78D6" },
-        { type: "star", char: "✳", color: "#FF4522" }
+      const stickers = [
+        { type: "badge", text: "Psychology ✦", bg: "#C7B8FF" },
+        { type: "badge", text: "Market 📈", bg: "#D4FF33" },
+        { type: "badge", text: "HIMAPSI ✦", bg: "#FF4522", color: "#FFFFFF" },
+        { type: "polaroid" },
       ];
 
-      let spawnCounter = 0;
-
-      function spawnPassingElement() {
-        if (document.hidden || stage.childElementCount > 4) return;
-
-        // Setiap item ke-3 menampilkan mini polaroid foto profil Anda
-        const item =
-          spawnCounter % 3 === 2
-            ? stickerCatalog.find((s) => s.type === "polaroid")
-            : stickerCatalog[Math.floor(Math.random() * stickerCatalog.length)];
-        spawnCounter++;
+      let idx = 0;
+      function spawnSticker() {
+        const item = stickers[idx % stickers.length];
+        idx++;
 
         const el = document.createElement("div");
         el.className = "floating-sticker";
 
         if (item.type === "polaroid") {
           el.classList.add("passing-polaroid");
-          const currentPhoto =
-            PORTFOLIO_CONFIG.personal.profileImage ||
-            "https://placehold.co/200x240/EFECE6/111111?text=RYAAS";
-          el.innerHTML = `
-            <img src="${currentPhoto}" alt="Mini Polaroid" class="w-12 h-14 object-cover rounded-lg border border-ink/20" />
-            <p class="font-mono text-[9px] font-bold text-center text-ink mt-1 tracking-tight">${item.caption}</p>
-          `;
-        } else if (item.type === "badge") {
-          el.style.backgroundColor = item.bg;
-          el.style.color = item.color;
-          el.style.border = "1.5px solid #0E0E10";
-          el.style.borderRadius = "9999px";
-          el.style.padding = "6px 12px";
-          el.innerHTML = `
-            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-tight">
-              <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
-              <span>${item.label}</span>
-            </span>
-          `;
+          el.innerHTML = `<img src="${PORTFOLIO_CONFIG.personal.profileImage}" alt="" class="w-11 h-12 object-cover rounded-lg" />`;
         } else {
-          el.style.boxShadow = "none";
-          el.style.color = item.color;
-          el.style.fontFamily = "'Instrument Serif', serif";
-          el.style.fontSize = "1.8rem";
-          el.textContent = item.char;
+          el.style.backgroundColor = item.bg;
+          el.style.color = item.color || "#0E0E10";
+          el.style.border = "1.5px solid #0E0E10";
+          el.style.borderRadius = "999px";
+          el.style.padding = "5px 12px";
+          el.style.fontFamily = "'JetBrains Mono', monospace";
+          el.style.fontSize = "11px";
+          el.style.fontWeight = "700";
+          el.textContent = item.text;
         }
+
+        const fromLeft = idx % 2 === 0;
+        const startY = 140 + Math.random() * (window.innerHeight - 280);
+        el.style.top = `${startY}px`;
+        el.style.left = fromLeft ? "-140px" : `${window.innerWidth + 140}px`;
 
         stage.appendChild(el);
-        if (window.lucide) window.lucide.createIcons();
 
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const pattern = Math.floor(Math.random() * 3); // 3 variasi lintasan: kiri->kanan, kanan->kiri, diagonal
-        const startY = Math.round(vh * (0.16 + Math.random() * 0.62));
-        const endY = startY + (pattern === 2 ? -110 : (Math.random() - 0.5) * 90);
-        const fromLeft = pattern !== 1;
-        const startX = fromLeft ? -140 : vw + 140;
-        const endX = fromLeft ? vw + 140 : -140;
-        const duration = 9 + Math.random() * 4;
-
-        if (window.gsap) {
-          gsap.fromTo(
-            el,
-            {
-              x: startX,
-              y: startY,
-              rotation: fromLeft ? -12 : 12,
-              opacity: 0,
-              scale: 0.85,
-            },
-            {
-              x: endX,
-              y: endY,
-              rotation: fromLeft ? 14 : -14,
-              opacity: 0.92,
-              scale: 1,
-              duration,
-              ease: "none",
-              onComplete: () => el.remove(),
-            }
-          );
-        } else {
-          el.remove();
-        }
+        gsap.to(el, {
+          x: fromLeft ? window.innerWidth + 320 : -(window.innerWidth + 320),
+          y: (Math.random() - 0.5) * 90,
+          rotation: fromLeft ? 10 : -10,
+          duration: 11 + Math.random() * 4,
+          ease: "none",
+          onComplete: () => el.remove(),
+        });
       }
 
-      // Munculkan stiker pertama 1.5 detik setelah halaman dimuat, lalu berkala
-      setTimeout(spawnPassingElement, 1500);
-      setInterval(spawnPassingElement, 4500);
+      setTimeout(spawnSticker, 1800);
+      setInterval(spawnSticker, 6500);
     }
+
+    /* =========================================================================
+       COMMAND PALETTE & CONTACT FORM
+       ========================================================================= */
+    function initCommandPalette(navigateCallback) {
+      const modal = document.getElementById("command-palette-modal");
+      const trigger = document.getElementById("cmd-palette-trigger");
+      const closeBtn = document.getElementById("close-cmd-btn");
+      const searchInput = document.getElementById("cmd-search-input");
+      const resultsList = document.getElementById("cmd-results-list");
+      if (!modal || !trigger) return;
+
+      const commands = [
+        { label: "01. About & Profile", icon: "user", action: () => navigateCallback("#about", "ABOUT") },
+        { label: "02. Experience & Leadership", icon: "briefcase", action: () => navigateCallback("#experience", "EXPERIENCE") },
+        { label: "03. Moments & Volunteer", icon: "camera", action: () => navigateCallback("#volunteer-gallery", "MOMENTS") },
+        { label: "04. Skills & Capabilities", icon: "cpu", action: () => navigateCallback("#skills", "SKILLS") },
+        { label: "05. Selected Projects", icon: "folder-git-2", action: () => navigateCallback("#projects", "PROJECTS") },
+        { label: "06. Education", icon: "graduation-cap", action: () => navigateCallback("#education", "EDUCATION") },
+        { label: "07. Social & Networking", icon: "share-2", action: () => navigateCallback("#networking", "SOCIAL") },
+        { label: "08. Contact", icon: "send", action: () => navigateCallback("#contact", "CONTACT") },
+      ];
+
+      function renderCommands(q = "") {
+        const filtered = commands.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
+        resultsList.innerHTML = filtered
+          .map(
+            (c) => `
+            <button type="button" class="cmd-item w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl hover:bg-acid text-left transition-colors">
+              <i data-lucide="${c.icon}" class="w-4 h-4 text-accent"></i>
+              <span class="font-medium text-sm text-ink">${c.label}</span>
+            </button>
+          `
+          )
+          .join("");
+        resultsList.querySelectorAll(".cmd-item").forEach((btn, i) => {
+          btn.addEventListener("click", () => {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            filtered[i].action();
+          });
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      trigger.addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        searchInput.value = "";
+        renderCommands("");
+        setTimeout(() => searchInput.focus(), 50);
+      });
+      if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+      searchInput.addEventListener("input", (e) => renderCommands(e.target.value));
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          modal.classList.toggle("hidden");
+          modal.classList.toggle("flex");
+          if (!modal.classList.contains("hidden")) renderCommands("");
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
+          e.preventDefault();
+          requestStudioAccess();
+        } else if (e.key === "Escape") {
+          modal.classList.add("hidden");
+          closeProjectModal();
+          closePinModal();
+          closeStudioEditor();
+        }
+      });
+    }
+
+    function initContactForm() {
+      const form = document.getElementById("portfolio-contact-form");
+      const feedback = document.getElementById("form-feedback");
+      const fallbackBtn = document.getElementById("fallback-mailto-btn");
+      if (!form) return;
+
+      if (fallbackBtn) {
+        fallbackBtn.addEventListener("click", () => {
+          const email = PORTFOLIO_CONFIG.social.email.address;
+          const subj = document.getElementById("contact-subject").value.trim() || "Portfolio Inquiry";
+          const msg = document.getElementById("contact-message").value.trim();
+          window.location.href = `mailto:${email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+        });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const emailTarget = PORTFOLIO_CONFIG.social.email.address;
+        const name = document.getElementById("contact-name").value.trim();
+        const email = document.getElementById("contact-email").value.trim();
+        const subject = document.getElementById("contact-subject").value.trim();
+        const message = document.getElementById("contact-message").value.trim();
+
+        if (!name || !email || !subject || !message) {
+          feedback.textContent = "Mohon lengkapi semua kolom yang wajib diisi.";
+          feedback.classList.remove("hidden");
+          return;
+        }
+
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${emailTarget}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name, email, _subject: subject, message }),
+          });
+          if (res.ok) {
+            feedback.textContent = "Pesan berhasil dikirim! Terima kasih telah menghubungi.";
+            feedback.classList.remove("hidden");
+            form.reset();
+          } else {
+            throw new Error("Fallback");
+          }
+        } catch (err) {
+          window.location.href = `mailto:${emailTarget}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Dari: ${name} (${email})\n\n${message}`)}`;
+        }
+      });
+    }
+
+    /* =========================================================================
+       EXPOSE GLOBAL HANDLERS FOR INLINE ONCLICK ATTRIBUTES
+       ========================================================================= */
+    window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
+    window.copyToClipboard = copyToClipboard;
+    window.renderGallery = renderGallery;
+    window.openGalleryLightbox = openGalleryLightbox;
+    window.renderSkills = renderSkills;
+    window.renderProjects = renderProjects;
+    window.openProjectModal = openProjectModal;
+    window.uploadStudioGalleryPhoto = uploadStudioGalleryPhoto;
+    window.addStudioGalleryItem = addStudioGalleryItem;
+    window.removeStudioGalleryItem = removeStudioGalleryItem;
 
     /* =========================================================================
        MAIN INITIALIZATION & GSAP ANIMATIONS
        ========================================================================= */
-    window.addEventListener("load", () => {
-      loadSavedPortfolio();
+    window.addEventListener("load", async () => {
       hydrateContent();
+      await initCloudStorage();
       startSurakartaClock();
       initMindsetLens();
       initPhotoAndStudioHandlers();
       initContactForm();
       startPassingCuteIcons();
 
-      const lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      });
-
+      const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
       function raf(time) {
         lenis.raf(time);
         requestAnimationFrame(raf);
@@ -2900,259 +2583,60 @@
 
       const shutterSlices = document.querySelectorAll(".shutter-slice");
       const shutterLabel = document.getElementById("shutter-label");
-      let isTransitioning = false;
 
-      // Intro Shutter Animation
-      const introTl = gsap.timeline();
-      introTl
-        .fromTo(
-          shutterLabel,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-        )
-        .to(shutterLabel, {
-          opacity: 0,
-          y: -12,
-          duration: 0.25,
-          delay: 0.18,
-          ease: "power2.in",
-        })
-        .to(
-          shutterSlices,
-          {
-            scaleY: 0,
-            transformOrigin: "top",
-            duration: 0.7,
-            stagger: { each: 0.05, from: "center" },
-            ease: "expo.inOut",
-          },
-          "-=0.1"
-        )
-        .from(
-          ".hero-stagger",
-          {
-            y: 26,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.08,
-            ease: "power3.out",
-          },
-          "-=0.4"
-        );
+      gsap.timeline()
+        .to(shutterLabel, { opacity: 0, y: -10, duration: 0.25, delay: 0.2 })
+        .to(shutterSlices, {
+          scaleY: 0,
+          transformOrigin: "top",
+          duration: 0.65,
+          stagger: { each: 0.05, from: "center" },
+          ease: "expo.inOut",
+        }, "-=0.1");
 
-      function triggerSectionTransition(targetSelector, sectionTitle) {
-        const targetEl = typeof targetSelector === "string" ? document.querySelector(targetSelector) : targetSelector;
-        if (!targetEl || isTransitioning) return;
-        isTransitioning = true;
-
-        shutterLabel.textContent = sectionTitle.toUpperCase();
-        gsap.set(shutterSlices, { transformOrigin: "bottom", scaleY: 0 });
-
-        const wipeTl = gsap.timeline({
-          onComplete: () => {
-            isTransitioning = false;
-          },
-        });
-
-        wipeTl
-          .to(shutterSlices, {
-            scaleY: 1,
-            duration: 0.38,
-            stagger: { each: 0.04, from: "start" },
-            ease: "power3.inOut",
-          })
-          .to(shutterLabel, { opacity: 1, y: 0, duration: 0.16 }, "-=0.1")
-          .add(() => {
-            lenis.scrollTo(targetEl, { offset: -70, immediate: true });
-          })
-          .to(shutterLabel, { opacity: 0, y: -10, duration: 0.15 })
-          .set(shutterSlices, { transformOrigin: "top" })
-          .to(shutterSlices, {
-            scaleY: 0,
-            duration: 0.45,
-            stagger: { each: 0.04, from: "end" },
-            ease: "expo.out",
-          });
+      function navigateToSection(targetSelector, labelText) {
+        const el = typeof targetSelector === "string" ? document.querySelector(targetSelector) : targetSelector;
+        if (!el) return;
+        shutterLabel.textContent = labelText;
+        lenis.scrollTo(el, { offset: -70 });
       }
 
-      initCommandPalette(triggerSectionTransition);
+      initCommandPalette(navigateToSection);
 
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
-          const targetId = anchor.getAttribute("href");
-          if (targetId && targetId.length > 1) {
-            const targetEl = document.querySelector(targetId);
-            if (targetEl) {
+          const href = anchor.getAttribute("href");
+          if (href && href.length > 1) {
+            const target = document.querySelector(href);
+            if (target) {
               e.preventDefault();
-              closeMobileDrawer();
-              const cleanName = targetId.replace("#", "").replace("-", " ");
-              triggerSectionTransition(targetEl, cleanName);
+              navigateToSection(target, href.replace("#", "").toUpperCase());
             }
           }
         });
       });
 
-      document.getElementById("back-to-top-btn").addEventListener("click", () => {
-        triggerSectionTransition("#hero", "TOP // HERO");
-      });
+      const backTopBtn = document.getElementById("back-to-top-btn");
+      if (backTopBtn) backTopBtn.addEventListener("click", () => navigateToSection("#hero", "TOP"));
 
-      gsap.utils.toArray("main section:not(#hero) .reveal-up").forEach((el, index) => {
-        const fromLeft = index % 2 === 0;
-        gsap.from(el, {
-          x: fromLeft ? -36 : 36,
-          y: 16,
-          scale: 0.98,
-          opacity: 0,
-          duration: 0.95,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-        });
-      });
-
-      gsap.utils.toArray("#volunteer-gallery-grid, #skills-grid, #projects-grid, #education-list, #certifications-list, #networking-cards-grid").forEach((grid) => {
-        const cards = grid.children;
-        if (!cards.length) return;
-        gsap.from(cards, {
-          y: 20,
-          opacity: 0,
-          scale: 0.97,
-          duration: 0.7,
-          stagger: 0.09,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: { trigger: grid, start: "top 86%", once: true },
-        });
-      });
-
-      const timelineLine = document.getElementById("timeline-progress-line");
-      if (timelineLine) {
-        gsap.to(timelineLine, {
-          height: "100%",
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#experience-timeline-list",
-            start: "top 75%",
-            end: "bottom 75%",
-            scrub: true,
-          },
-        });
-      }
-
-      gsap.utils.toArray("#experience-timeline-list .timeline-item").forEach((item, index) => {
-        const dot = item.querySelector(".timeline-dot");
-        gsap.fromTo(
-          item,
-          { x: index % 2 === 0 ? -24 : 24, y: 16, opacity: 0 },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 88%",
-              once: true,
-              onEnter: () => {
-                if (dot) dot.classList.add("bg-accent", "border-accent");
-              },
-            },
-          }
-        );
-      });
-
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-
-      // Scroll Progress Bar & Active Section Highlight
-      const navContainer = document.getElementById("nav-container");
-      const progressBar = document.getElementById("scroll-progress-bar");
-      const navLinks = document.querySelectorAll(".nav-link");
-      const sections = ["about", "experience", "volunteer-gallery", "skills", "projects", "education", "networking", "contact"];
-
-      window.addEventListener("scroll", () => {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrolledPct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-        if (progressBar) {
-          progressBar.style.width = `${Math.min(100, Math.max(0, scrolledPct))}%`;
-        }
-
-        if (navContainer) {
-          if (window.scrollY > 40) {
-            navContainer.classList.add("bg-canvas/90", "backdrop-blur-xl", "border-borderline", "shadow-sm");
-            navContainer.classList.remove("border-transparent");
-          } else {
-            navContainer.classList.remove("bg-canvas/90", "backdrop-blur-xl", "border-borderline", "shadow-sm");
-            navContainer.classList.add("border-transparent");
-          }
-        }
-
-        let currentSection = "";
-        sections.forEach((secId) => {
-          const secEl = document.getElementById(secId);
-          if (secEl && window.scrollY >= secEl.offsetTop - 180) {
-            currentSection = secId;
-          }
-        });
-
-        navLinks.forEach((link) => {
-          const target = link.getAttribute("data-nav");
-          if (target === currentSection) {
-            link.classList.add("bg-ink", "text-canvas");
-            link.classList.remove("text-muted");
-          } else {
-            link.classList.remove("bg-ink", "text-canvas");
-            link.classList.add("text-muted");
-          }
-        });
-      });
-
-      // Mobile Drawer Controls
-      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileBtn = document.getElementById("mobile-menu-btn");
       const mobileDrawer = document.getElementById("mobile-drawer");
-      const iconOpen = document.getElementById("menu-icon-open");
-      const iconClose = document.getElementById("menu-icon-close");
-      let isDrawerOpen = false;
-
-      function closeMobileDrawer() {
-        isDrawerOpen = false;
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-        mobileDrawer.classList.add("opacity-0", "pointer-events-none", "-translate-y-4");
-        iconOpen.classList.remove("hidden");
-        iconClose.classList.add("hidden");
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener("click", () => {
+          mobileDrawer.classList.toggle("opacity-0");
+          mobileDrawer.classList.toggle("pointer-events-none");
+          mobileDrawer.classList.toggle("-translate-y-4");
+        });
       }
 
-      mobileMenuBtn.addEventListener("click", () => {
-        isDrawerOpen = !isDrawerOpen;
-        mobileMenuBtn.setAttribute("aria-expanded", String(isDrawerOpen));
-        if (isDrawerOpen) {
-          mobileDrawer.classList.remove("opacity-0", "pointer-events-none", "-translate-y-4");
-          iconOpen.classList.add("hidden");
-          iconClose.classList.remove("hidden");
-        } else {
-          closeMobileDrawer();
-        }
-      });
-
-      // Magnetic Buttons
-      document.querySelectorAll(".magnetic-wrap").forEach((wrap) => {
-        wrap.addEventListener("mousemove", (e) => {
-          const rect = wrap.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          wrap.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
-        });
-        wrap.addEventListener("mouseleave", () => {
-          wrap.style.transform = "translate(0px, 0px)";
-        });
-      });
-
+      const closeModalBtn = document.getElementById("close-modal-btn");
       const projectModal = document.getElementById("project-modal");
-      document.getElementById("close-modal-btn").addEventListener("click", closeProjectModal);
-      projectModal.addEventListener("click", (e) => {
-        if (e.target === projectModal) closeProjectModal();
-      });
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeProjectModal);
+      if (projectModal) {
+        projectModal.addEventListener("click", (e) => {
+          if (e.target === projectModal) closeProjectModal();
+        });
+      }
     });
   </script>
 </body>
