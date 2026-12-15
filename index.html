@@ -85,22 +85,20 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle Tactile Paper Noise Overlay */
     .noise-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 90;
-      opacity: 0.03;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Architectural Grid Background */
     .bg-editorial-grid {
       background-size: 56px 56px;
       background-image:
-        linear-gradient(to right, rgba(14, 14, 16, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 14, 16, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(14, 14, 16, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 14, 16, 0.04) 1px, transparent 1px);
     }
 
     .reveal-mask { overflow: hidden; }
@@ -109,13 +107,11 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #F5F4EE; }
     ::-webkit-scrollbar-thumb { background: #0E0E10; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #FF4522; }
 
-    /* Marquee Keyframes */
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -123,128 +119,21 @@
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 26s linear infinite;
+      animation: marqueeScroll 28s linear infinite;
     }
     .animate-marquee:hover { animation-play-state: paused; }
 
-    /* Architectural Shutter Overlay */
     .shutter-slice {
       transform-origin: top;
       will-change: transform;
     }
 
-    /* Modal Backdrop */
     .modal-backdrop {
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
-    /* Playful Editorial Ornaments & Floating Stickers */
-    .section-doodle {
-      position: absolute;
-      pointer-events: none;
-      z-index: 0;
-      color: #8B78D6;
-      opacity: 0.45;
-      font-family: 'Instrument Serif', serif;
-      line-height: 1;
-      user-select: none;
-    }
-    .section-doodle.star { font-size: 2rem; transform: rotate(12deg); }
-    .section-doodle.spark { font-size: 1.4rem; color: #8B78D6; transform: rotate(-14deg); }
-    .section-doodle.scribble {
-      width: 64px;
-      height: 20px;
-      border-top: 1.5px solid currentColor;
-      border-radius: 50%;
-      transform: rotate(-10deg);
-    }
-    .section-doodle.scribble::after {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 5px;
-      width: 48px;
-      height: 14px;
-      border-top: 1.5px solid currentColor;
-      border-radius: 50%;
-    }
-    .ornament-frame { position: relative; isolation: isolate; }
-    .ornament-frame::after {
-      content: "✦";
-      position: absolute;
-      right: -10px;
-      top: -18px;
-      color: #8B78D6;
-      font-size: 1.85rem;
-      z-index: 2;
-      animation: ornamentFloat 4s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes ornamentFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(15deg); }
-    }
-
-    /* Floating Cute Passing Icons Layer */
-    .floating-sticker {
-      position: fixed;
-      pointer-events: none;
-      z-index: 35;
-      will-change: transform, opacity;
-      box-shadow: 0 8px 20px -4px rgba(14, 14, 16, 0.14);
-    }
-    .section-doodle.star { font-size: 2.4rem; transform: rotate(12deg); }
-    .section-doodle.spark { font-size: 1.5rem; color: #8B78D6; transform: rotate(-14deg); }
-    .section-doodle.scribble {
-      width: 76px;
-      height: 24px;
-      border-top: 2px solid currentColor;
-      border-radius: 50%;
-      transform: rotate(-12deg);
-    }
-    .section-doodle.scribble::after {
-      content: "";
-      position: absolute;
-      left: 10px;
-      top: 6px;
-      width: 58px;
-      height: 18px;
-      border-top: 2px solid currentColor;
-      border-radius: 50%;
-    }
-    .ornament-frame { position: relative; isolation: isolate; }
-    .ornament-frame::after {
-      content: "✳";
-      position: absolute;
-      right: -13px;
-      top: -22px;
-      color: #8B78D6;
-      font-size: 2.1rem;
-      z-index: 2;
-      animation: ornamentTurn 18s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes ornamentTurn { to { transform: rotate(360deg); } }
-
-    /* Floating Cute Passing Icons Layer */
-    .floating-sticker {
-      position: fixed;
-      pointer-events: none;
-      z-index: 35;
-      will-change: transform, opacity;
-      box-shadow: 0 10px 24px -6px rgba(14, 14, 16, 0.16);
-    }
-
-    .passing-polaroid {
-      background: #FFFFFF;
-      padding: 6px 6px 14px 6px;
-      border-radius: 14px;
-      border: 1.5px solid #0E0E10;
-      box-shadow: 4px 4px 0px #0E0E10;
-    }
-
-    .social-brand-icon { font-size: 1.2rem; line-height: 1; }
+    .social-brand-icon { font-size: 1.15rem; line-height: 1; }
     .social-brand-icon.linkedin { color: #0A66C2; }
     .social-brand-icon.instagram {
       background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
@@ -256,7 +145,7 @@
     .social-brand-icon.email { color: currentColor; }
 
     @media (prefers-reduced-motion: reduce) {
-      .section-doodle, .ornament-frame::after, .floating-sticker { animation: none !important; }
+      .animate-marquee { animation: none !important; }
     }
   </style>
 </head>
@@ -264,13 +153,6 @@
 
   <!-- Subtle Film Grain Texture -->
   <div class="noise-overlay" aria-hidden="true"></div>
-
-  <!-- Floating Cute Icons Container (Animasi Ikon Lucu Lewat Saat Mengunjungi Halaman) -->
-  <div id="passing-icons-stage" class="fixed inset-0 pointer-events-none z-30 overflow-hidden" aria-hidden="true"></div>
-
-  <!-- Hidden Direct File Pickers untuk Ganti Foto Langsung -->
-  <input type="file" id="quick-hero-file-input" accept="image/*" class="hidden" />
-  <input type="file" id="quick-about-file-input" accept="image/*" class="hidden" />
 
   <!-- 5-Column Architectural Shutter Transition -->
   <div id="page-shutter" class="fixed inset-0 z-[100] grid grid-cols-5 pointer-events-none" aria-hidden="true">
@@ -290,11 +172,11 @@
        ===================================================================== -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 md:py-4">
     <div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-[60] pointer-events-none">
-      <div id="scroll-progress-bar" class="h-full bg-accent w-0 transition-all duration-75"></div>
+      <div id="scroll-progress-bar" class="h-full bg-accent w-0 transition-[width] duration-75"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-      <nav id="nav-container" class="flex items-center justify-between rounded-full px-5 sm:px-7 py-3 transition-all duration-300 border border-transparent">
+      <nav id="nav-container" class="flex items-center justify-between rounded-full px-5 sm:px-7 py-2.5 transition-all duration-300 border border-transparent">
         <a href="#hero" id="secret-studio-trigger" class="flex items-center gap-2 group cursor-trigger" aria-label="Home">
           <span class="font-serif italic text-xl text-accent leading-none">✦</span>
           <span id="nav-brand-name" class="font-display font-bold text-base sm:text-lg tracking-tight uppercase">
@@ -303,7 +185,7 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <ul class="hidden lg:flex items-center gap-1 bg-surface/85 backdrop-blur-md px-2 py-1.5 rounded-full border border-borderline/90">
+        <ul class="hidden lg:flex items-center gap-1 bg-surface/90 backdrop-blur-md px-2 py-1.5 rounded-full border border-borderline">
           <li><a href="#about" data-nav="about" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">About</a></li>
           <li><a href="#experience" data-nav="experience" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Experience</a></li>
           <li><a href="#volunteer-gallery" data-nav="volunteer-gallery" class="nav-link px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-medium text-muted hover:text-ink transition-colors">Moments</a></li>
@@ -340,50 +222,38 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-drawer" class="lg:hidden fixed inset-x-4 top-20 bg-canvas/95 backdrop-blur-xl border-2 border-ink rounded-3xl p-6 shadow-neo opacity-0 pointer-events-none -translate-y-4 transition-all duration-300 z-40">
-      <div class="flex flex-col space-y-1.5">
-        <a href="#about" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+    <div id="mobile-drawer" class="lg:hidden fixed inset-x-4 top-20 bg-canvas/95 backdrop-blur-xl border-2 border-ink rounded-3xl p-5 shadow-neo opacity-0 pointer-events-none -translate-y-4 transition-all duration-300 z-40">
+      <div class="flex flex-col space-y-1">
+        <a href="#about" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>01. About</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#experience" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+        <a href="#experience" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>02. Experience</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#volunteer-gallery" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+        <a href="#volunteer-gallery" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>03. Moments &amp; Volunteer</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#skills" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+        <a href="#skills" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>04. Skills</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#projects" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+        <a href="#projects" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>05. Projects</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#education" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+        <a href="#education" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>06. Education</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#networking" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
+        <a href="#networking" class="mobile-nav-link flex items-center justify-between py-2.5 px-4 rounded-2xl hover:bg-surface font-display font-bold text-base">
           <span>07. Social</span>
           <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
         </a>
-        <a href="#projects" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
-          <span>04. Projects</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
-        </a>
-        <a href="#education" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
-          <span>05. Education</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
-        </a>
-        <a href="#networking" class="mobile-nav-link flex items-center justify-between py-3 px-4 rounded-2xl hover:bg-surface font-display font-bold text-lg">
-          <span>06. Social</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
-        </a>
-        <div class="pt-3 border-t border-borderline">
-          <a href="#contact" class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-accent text-white font-semibold py-3.5 rounded-2xl">
+        <div class="pt-3 mt-1 border-t border-borderline">
+          <a href="#contact" class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-accent text-white font-semibold py-3 rounded-2xl">
             <span>Let's Connect</span>
             <i data-lucide="send" class="w-4 h-4"></i>
           </a>
@@ -396,36 +266,13 @@
     <!-- =====================================================================
          A. HERO SECTION
          ===================================================================== -->
-    <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-24 pb-16 md:pt-28 md:pb-24 overflow-hidden">
-      <span class="section-doodle star right-[8%] top-36" aria-hidden="true">✳</span>
-      <span class="section-doodle scribble left-[5%] bottom-16" aria-hidden="true"></span>
-
-      <!-- Ambient Background Glow -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-center pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden">
       <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div data-parallax="-0.12" class="absolute -top-24 -right-24 w-[26rem] h-[26rem] rounded-full bg-gradient-to-tr from-accent/15 via-acid/20 to-lilac/20 blur-3xl"></div>
-        <div data-parallax="0.1" class="absolute bottom-24 -left-24 w-80 h-80 rounded-full bg-lilac/20 blur-3xl"></div>
+        <div class="absolute -top-28 -right-24 w-[24rem] h-[24rem] rounded-full bg-gradient-to-tr from-accent/10 via-acid/15 to-lilac/15 blur-3xl"></div>
+        <div class="absolute bottom-16 -left-24 w-72 h-72 rounded-full bg-lilac/15 blur-3xl"></div>
       </div>
 
-      <!-- Kinetic Marquee Ticker Strip (Dipindahkan di bagian atas Hero & disesuaikan ukurannya) -->
-      <div class="relative z-20 mb-8 md:mb-12 w-full bg-ink text-canvas border-y border-ink py-2.5 overflow-hidden select-none">
-        <div class="animate-marquee flex items-center gap-8 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em]">
-          <span class="flex items-center gap-2"><span class="text-acid">✦</span> APPLIED PSYCHOLOGY</span>
-          <span class="flex items-center gap-2"><span class="text-accent">✦</span> ORGANIZATIONAL LEADERSHIP</span>
-          <span class="flex items-center gap-2"><span class="text-acid">✦</span> RESEARCH &amp; PKM</span>
-          <span class="flex items-center gap-2"><span class="text-lilac">✦</span> CAPITAL MARKET</span>
-          <span class="flex items-center gap-2"><span class="text-acid">✦</span> ENTREPRENEURSHIP</span>
-          <span class="flex items-center gap-2"><span class="text-accent">✦</span> COMMUNITY TRAINING</span>
-          <!-- Duplicate for seamless loop -->
-          <span class="flex items-center gap-2"><span class="text-acid">✦</span> APPLIED PSYCHOLOGY</span>
-          <span class="flex items-center gap-2"><span class="text-accent">✦</span> ORGANIZATIONAL LEADERSHIP</span>
-          <span class="flex items-center gap-2"><span class="text-acid">✦</span> RESEARCH &amp; PKM</span>
-          <span class="flex items-center gap-2"><span class="text-lilac">✦</span> CAPITAL MARKET</span>
-          <span class="flex items-center gap-2"><span class="text-acid">✦</span> ENTREPRENEURSHIP</span>
-          <span class="flex items-center gap-2"><span class="text-accent">✦</span> COMMUNITY TRAINING</span>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full relative z-10 my-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full relative z-10">
         <!-- Top Editorial Meta Bar -->
         <div class="hero-stagger flex flex-wrap items-center justify-between gap-3 pb-5 mb-10 border-b border-ink/10">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -500,17 +347,17 @@
             </div>
           </div>
 
-          <!-- Right Column: Editorial Portrait Card -->
+          <!-- Right Column: Clean Editorial Portrait Card -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="hero-stagger relative w-full max-w-sm sm:max-w-md pr-3 pb-3 ornament-frame">
-              <div class="absolute top-3 left-3 right-0 bottom-0 rounded-[2.25rem] bg-lilac/80 border border-ink/80 pointer-events-none"></div>
+            <div class="hero-stagger relative w-full max-w-sm sm:max-w-md pr-3 pb-3">
+              <div class="absolute top-3 left-3 right-0 bottom-0 rounded-[2rem] bg-lilac/70 border-2 border-ink pointer-events-none"></div>
 
-              <div class="relative rounded-[2.25rem] overflow-hidden bg-surface border border-ink/80 aspect-[4/5] group shadow-sm">
+              <div class="relative rounded-[2rem] overflow-hidden bg-surface border-2 border-ink aspect-[4/5] group">
                 <img
                   id="hero-profile-img"
                   src="https://placehold.co/800x1000/EFECE6/111111?text=RYAAS+RASYID"
                   alt="Foto Profil Ryaas Rasyid Al-Fara"
-                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
                 />
 
                 <div class="absolute inset-x-4 bottom-4 p-4 rounded-2xl bg-canvas/95 backdrop-blur-md border border-ink/80 flex items-center justify-between gap-3">
@@ -531,15 +378,30 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         B. ABOUT ME (Lebih Ringkas, Visual, & Interaktif)
-         ===================================================================== -->
-    <section id="about" class="py-20 md:py-28 relative overflow-hidden">
-      <span class="section-doodle spark right-[7%] top-24" aria-hidden="true">✦</span>
-      <span class="section-doodle scribble right-[5%] bottom-20" aria-hidden="true"></span>
+    <!-- Kinetic Marquee Divider Strip -->
+    <div class="w-full bg-ink text-canvas border-y border-ink py-3 overflow-hidden select-none">
+      <div class="animate-marquee flex items-center gap-8 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em]">
+        <span class="flex items-center gap-2"><span class="text-acid">✦</span> APPLIED PSYCHOLOGY</span>
+        <span class="flex items-center gap-2"><span class="text-accent">✦</span> ORGANIZATIONAL LEADERSHIP</span>
+        <span class="flex items-center gap-2"><span class="text-acid">✦</span> RESEARCH &amp; PKM</span>
+        <span class="flex items-center gap-2"><span class="text-lilac">✦</span> CAPITAL MARKET</span>
+        <span class="flex items-center gap-2"><span class="text-acid">✦</span> ENTREPRENEURSHIP</span>
+        <span class="flex items-center gap-2"><span class="text-accent">✦</span> COMMUNITY TRAINING</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="flex items-center gap-2"><span class="text-acid">✦</span> APPLIED PSYCHOLOGY</span>
+        <span class="flex items-center gap-2"><span class="text-accent">✦</span> ORGANIZATIONAL LEADERSHIP</span>
+        <span class="flex items-center gap-2"><span class="text-acid">✦</span> RESEARCH &amp; PKM</span>
+        <span class="flex items-center gap-2"><span class="text-lilac">✦</span> CAPITAL MARKET</span>
+        <span class="flex items-center gap-2"><span class="text-acid">✦</span> ENTREPRENEURSHIP</span>
+        <span class="flex items-center gap-2"><span class="text-accent">✦</span> COMMUNITY TRAINING</span>
+      </div>
+    </div>
 
+    <!-- =====================================================================
+         B. ABOUT ME
+         ===================================================================== -->
+    <section id="about" class="py-20 md:py-28 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-lilac/40 border border-ink/20 font-mono text-xs uppercase tracking-[0.18em] text-ink font-bold mb-3">01 // ABOUT</span>
@@ -552,11 +414,9 @@
           </p>
         </div>
 
-        <!-- Editorial Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Visual & Interactive Lens -->
           <div class="lg:col-span-5 space-y-6 reveal-up">
-            <div class="rounded-3xl overflow-hidden border-2 border-ink shadow-neo bg-surface aspect-[16/10] relative group">
+            <div class="rounded-3xl overflow-hidden border-2 border-ink shadow-neo bg-surface aspect-[16/10] relative">
               <img
                 id="about-secondary-img"
                 src="https://placehold.co/900x620/111111/F7F6F2?text=FOTO+KEGIATAN"
@@ -565,7 +425,6 @@
               />
             </div>
 
-            <!-- Interactive 3-Pillar Lens Switcher -->
             <div class="p-5 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm space-y-3.5">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-[11px] uppercase tracking-wider font-bold text-accent flex items-center gap-1.5">
@@ -598,7 +457,6 @@
             </div>
           </div>
 
-          <!-- Right Concise Narrative & Bento Cards -->
           <div class="lg:col-span-7 space-y-6 reveal-up">
             <div class="p-6 sm:p-8 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm space-y-3">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold">
@@ -612,7 +470,6 @@
               </p>
             </div>
 
-            <!-- Key Highlights Strip -->
             <div class="grid grid-cols-3 gap-3 sm:gap-4">
               <div class="p-4 rounded-2xl bg-canvas border-2 border-ink text-center">
                 <span class="font-display font-extrabold text-2xl sm:text-3xl text-accent block">5+</span>
@@ -628,7 +485,6 @@
               </div>
             </div>
 
-            <!-- 2 Compact Pillar Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-5 rounded-3xl bg-surface border-2 border-ink shadow-neo-sm">
                 <div class="w-10 h-10 rounded-xl bg-acid border border-ink flex items-center justify-center mb-3 text-ink">
@@ -651,7 +507,6 @@
               </div>
             </div>
 
-            <!-- Personal Philosophy Quote (Ringkas) -->
             <blockquote class="p-6 rounded-3xl bg-ink text-canvas border-2 border-ink shadow-neo-accent">
               <p id="about-statement" class="font-serif italic text-xl sm:text-2xl leading-snug text-canvas">
                 "Kepemimpinan sejati lahir saat kita berani memikul tanggung jawab, memahami manusia dengan empati, dan mengeksekusi amanah dengan tulus."
@@ -663,7 +518,7 @@
     </section>
 
     <!-- =====================================================================
-         C. EXPERIENCE & ORGANIZATION (Ringkas & Scannable)
+         C. EXPERIENCE & ORGANIZATION
          ===================================================================== -->
     <section id="experience" class="py-20 md:py-28 border-t border-borderline bg-surface/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -689,12 +544,9 @@
     </section>
 
     <!-- =====================================================================
-         C2. GALERI FOTO & PENGALAMAN VOLUNTEER (Polaroid & Editorial Scrapbook)
+         C2. GALERI FOTO & PENGALAMAN VOLUNTEER
          ===================================================================== -->
-    <section id="volunteer-gallery" class="py-20 md:py-28 border-t border-borderline relative overflow-hidden">
-      <span class="section-doodle star left-[6%] top-20" aria-hidden="true">✳</span>
-      <span class="section-doodle spark right-[7%] bottom-16" aria-hidden="true">✦</span>
-
+    <section id="volunteer-gallery" class="py-20 md:py-28 border-t border-borderline relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
           <div>
@@ -708,8 +560,7 @@
           <div id="gallery-filter-tabs" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Grid Kartu Polaroid Foto & Cerita Volunteer -->
-        <div id="volunteer-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <div id="volunteer-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -794,10 +645,7 @@
     <!-- =====================================================================
          G. SOCIAL MEDIA & NETWORKING
          ===================================================================== -->
-    <section id="networking" class="py-20 md:py-24 border-t-2 border-ink bg-lilac/20 relative overflow-hidden">
-      <span class="section-doodle star right-[6%] top-16" aria-hidden="true">✳</span>
-      <span class="section-doodle spark left-[4%] bottom-14" aria-hidden="true">✦</span>
-
+    <section id="networking" class="py-20 md:py-24 border-t-2 border-ink bg-lilac/20 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
           <div>
@@ -818,7 +666,7 @@
     <!-- =====================================================================
          H. CONTACT SECTION
          ===================================================================== -->
-    <section id="contact" class="py-20 md:py-28 border-t border-borderline relative overflow-hidden">
+    <section id="contact" class="py-20 md:py-28 border-t border-borderline relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5 space-y-6 reveal-up">
@@ -902,7 +750,7 @@
                   ></textarea>
                 </div>
 
-                <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-sm font-medium"></div>
+                <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-sm font-medium border"></div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                   <button
@@ -965,7 +813,7 @@
   </footer>
 
   <!-- =====================================================================
-       PROJECT DETAIL MODAL
+       PROJECT / GALLERY DETAIL MODAL
        ===================================================================== -->
   <div
     id="project-modal"
@@ -1031,62 +879,81 @@
   </div>
 
   <!-- =====================================================================
-       HIDDEN PIN SECURITY MODAL (Tersembunyi — Tekan Ctrl+E atau Klik Logo 5x)
+       OWNER FIREBASE AUTH MODAL (Tekan Ctrl+E atau Klik Logo 5x)
        ===================================================================== -->
   <div
-    id="studio-pin-modal"
+    id="studio-auth-modal"
     role="dialog"
     aria-modal="true"
-    aria-label="Verifikasi PIN Studio Editor"
+    aria-label="Login Pemilik Studio"
     class="fixed inset-0 z-[99] hidden items-center justify-center px-4 bg-ink/80 modal-backdrop"
   >
     <div class="bg-canvas text-ink w-full max-w-sm rounded-3xl border-2 border-ink shadow-neo p-6 sm:p-8 space-y-5">
       <div class="flex items-center justify-between">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-acid border border-ink font-mono text-[10px] font-bold uppercase tracking-wider">
-          <i data-lucide="lock" class="w-3 h-3"></i>
-          PRIVATE STUDIO
+          <i data-lucide="shield-check" class="w-3 h-3"></i>
+          OWNER STUDIO
         </span>
-        <button type="button" id="close-pin-modal-btn" class="w-8 h-8 rounded-full bg-surface hover:bg-ink hover:text-canvas border border-ink/20 flex items-center justify-center transition-colors">
+        <button type="button" id="close-auth-modal-btn" class="w-8 h-8 rounded-full bg-surface hover:bg-ink hover:text-canvas border border-ink/20 flex items-center justify-center transition-colors">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div>
-        <h3 class="font-display font-bold text-2xl text-ink">Masukkan PIN Pemilik</h3>
+        <h3 class="font-display font-bold text-2xl text-ink">Masuk sebagai Pemilik</h3>
         <p class="text-xs text-muted mt-1 leading-relaxed">
-          Mode pengeditan foto dan konten terkunci dengan PIN agar aman dari pengunjung umum.
+          Login menggunakan akun Firebase resmi pemilik agar hanya Anda yang bisa mengubah foto &amp; konten.
         </p>
       </div>
 
-      <form id="studio-pin-form" class="space-y-4">
-        <div>
-          <input
-            type="password"
-            id="studio-pin-input"
-            inputmode="numeric"
-            maxlength="8"
-            placeholder="••••••"
-            autocomplete="off"
-            class="w-full px-4 py-3.5 rounded-2xl bg-surface border-2 border-ink text-center font-mono text-xl tracking-[0.4em] text-ink focus:outline-none focus:bg-canvas"
-          />
-          <p id="studio-pin-error" class="hidden text-xs font-mono text-accent mt-2 text-center">
-            PIN salah. Silakan coba lagi.
-          </p>
-        </div>
+      <!-- Google Sign-In -->
+      <button
+        type="button"
+        id="google-signin-btn"
+        class="w-full py-3 px-4 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2.5 shadow-neo-sm hover:shadow-none"
+      >
+        <i class="fa-brands fa-google text-sm"></i>
+        <span>Masuk dengan Google</span>
+      </button>
+
+      <div class="flex items-center gap-3 text-[11px] font-mono text-muted">
+        <span class="h-px bg-borderline flex-1"></span>
+        <span>ATAU EMAIL</span>
+        <span class="h-px bg-borderline flex-1"></span>
+      </div>
+
+      <form id="studio-auth-form" class="space-y-3">
+        <input
+          type="email"
+          id="studio-auth-email"
+          placeholder="Email pemilik"
+          autocomplete="email"
+          required
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-surface border border-borderline text-xs text-ink focus:outline-none focus:border-ink"
+        />
+        <input
+          type="password"
+          id="studio-auth-password"
+          placeholder="Password Firebase"
+          autocomplete="current-password"
+          required
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-surface border border-borderline text-xs text-ink focus:outline-none focus:border-ink"
+        />
+        <p id="studio-auth-error" class="hidden text-xs font-mono text-accent leading-relaxed"></p>
 
         <button
           type="submit"
-          class="w-full py-3.5 rounded-2xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+          class="w-full py-3 rounded-2xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
         >
           <i data-lucide="unlock" class="w-4 h-4"></i>
-          <span>Buka Editor</span>
+          <span>Masuk &amp; Buka Editor</span>
         </button>
       </form>
     </div>
   </div>
 
   <!-- =====================================================================
-       HIDDEN VISUAL STUDIO EDITOR DRAWER (Hanya Terbuka Setelah PIN Benar)
+       HIDDEN VISUAL STUDIO EDITOR DRAWER (Hanya Terbuka Setelah Login Pemilik)
        ===================================================================== -->
   <aside
     id="studio-editor-drawer"
@@ -1098,18 +965,29 @@
         <span class="font-mono text-[10px] uppercase tracking-widest text-acid block">PHOTO &amp; CONTENT STUDIO</span>
         <h2 class="font-display font-bold text-lg">Atur Foto &amp; Konten</h2>
       </div>
-      <button
-        type="button"
-        id="close-studio-btn"
-        class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors"
-      >
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="studio-logout-btn"
+          title="Logout Pemilik"
+          class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-accent text-canvas font-mono text-[10px] uppercase tracking-wider transition-colors"
+        >
+          Logout
+        </button>
+        <button
+          type="button"
+          id="close-studio-btn"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
 
     <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 text-sm">
-      <div class="p-3.5 rounded-2xl bg-acid/45 border border-ink text-xs leading-relaxed">
-        <strong>Cara Simpan Permanen:</strong> Pilih foto dari perangkat Anda, lalu klik <strong>Download File HTML</strong> untuk menyimpan website beserta foto baru Anda.
+      <!-- Live Cloud Sync Status Indicator -->
+      <div id="cloud-sync-status" class="p-3 rounded-2xl border border-ink bg-surface text-xs leading-relaxed font-medium">
+        Memeriksa koneksi cloud...
       </div>
 
       <!-- Foto Profil Utama -->
@@ -1173,10 +1051,6 @@
           <label class="block text-xs text-muted mb-1">Perkenalan Singkat (About)</label>
           <textarea id="edit-about-narrative" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs"></textarea>
         </div>
-        <div>
-          <label class="block text-xs text-muted mb-1">Ubah PIN Akses Studio (4-8 digit)</label>
-          <input type="text" id="edit-studio-pin" maxlength="8" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-xs" />
-        </div>
       </div>
 
       <!-- 4. Kelola Galeri Foto & Pengalaman Volunteer -->
@@ -1208,7 +1082,7 @@
         class="flex-1 py-3 px-3 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
       >
         <i data-lucide="check" class="w-4 h-4"></i>
-        <span>Terapkan</span>
+        <span>Terapkan &amp; Sync</span>
       </button>
       <button
         type="button"
@@ -1226,13 +1100,35 @@
        ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const OWNER_EMAIL = "rasyidalfr@gmail.com";
+
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAaIEf-iQhkOd4YfvXpwEz_WnyJCVYJPDM",
+      authDomain: "portofolio-1e8ad.firebaseapp.com",
+      projectId: "portofolio-1e8ad",
+      storageBucket: "portofolio-1e8ad.firebasestorage.app",
+      messagingSenderId: "1002737607294",
+      appId: "1:1002737607294:web:2e519a4ea71e1cab87ae2f"
+    };
 
     const PORTFOLIO_CONFIG = {
-      security: {
-        studioPin: "202603", // PIN Rahasia Pemilik (Default: 202603)
-      },
       personal: {
         fullName: "Ryaas Rasyid Al-Fara",
         brandInitials: "RYAAS RASYID",
@@ -1464,73 +1360,202 @@
     };
 
     /* =========================================================================
-       CLOUD STORAGE & IMAGE COMPRESSION HELPERS
+       CLOUD STORAGE (REAL-TIME CROSS-DEVICE SYNC) & FIREBASE AUTH
        ========================================================================= */
-    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "ryaas-portfolio-v1";
     let db = null;
     let auth = null;
-    let currentUser = null;
+    let isCloudReady = false;
+    let isOwnerAuthenticated = false;
+    let hasCloudGallery = false;
+    let currentGalleryFilter = "All";
+
+    function updateCloudStatusBadge(mode, text) {
+      const el = document.getElementById("cloud-sync-status");
+      if (!el) return;
+      el.className = "p-3 rounded-2xl border text-xs leading-relaxed font-medium";
+      if (mode === "connected") {
+        el.classList.add("bg-acid/45", "border-ink", "text-ink");
+      } else if (mode === "error") {
+        el.classList.add("bg-accent/15", "border-accent", "text-accent");
+      } else {
+        el.classList.add("bg-lilac/30", "border-ink", "text-ink");
+      }
+      el.innerHTML = text;
+    }
+
+    function getStateDocRef(docName) {
+      return doc(db, "artifacts", appId, "public", "data", "portfolio_state", docName);
+    }
+
+    function getGalleryColRef() {
+      return collection(db, "artifacts", appId, "public", "data", "portfolio_gallery");
+    }
+
+    function isAuthorizedOwner(user) {
+      return Boolean(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+    }
 
     async function initCloudStorage() {
       try {
-        if (typeof __firebase_config === "undefined") return;
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(CUSTOM_FIREBASE_CONFIG);
         auth = getAuth(app);
         db = getFirestore(app);
+        isCloudReady = true;
 
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        if (!currentUser) return;
-
-        const configDocRef = doc(db, "artifacts", appId, "public", "data", "portfolio_state", "main_config");
-        onSnapshot(
-          configDocRef,
-          (snapshot) => {
-            if (snapshot.exists()) {
-              const data = snapshot.data();
-              if (data.personal) Object.assign(PORTFOLIO_CONFIG.personal, data.personal);
-              if (data.security) Object.assign(PORTFOLIO_CONFIG.security, data.security);
-              if (Array.isArray(data.gallery)) PORTFOLIO_CONFIG.gallery = data.gallery;
-              hydrateContent();
+        onAuthStateChanged(auth, async (user) => {
+          if (isAuthorizedOwner(user)) {
+            isOwnerAuthenticated = true;
+            updateCloudStatusBadge(
+              "connected",
+              `<strong>Cloud Sync Aman Aktif (${user.email}):</strong> Perubahan foto &amp; teks langsung tersinkron ke semua perangkat.`
+            );
+          } else {
+            isOwnerAuthenticated = false;
+            if (user) {
+              await signOut(auth);
             }
+            updateCloudStatusBadge(
+              "local",
+              "<strong>Mode Baca Publik:</strong> Login sebagai pemilik untuk menyimpan perubahan ke Cloud."
+            );
+          }
+        });
+
+        // 1. Real-time listener teks (Publik Read-Only)
+        onSnapshot(
+          getStateDocRef("text_config"),
+          (snapshot) => {
+            if (!snapshot.exists()) return;
+            const data = snapshot.data();
+            if (data.personal) Object.assign(PORTFOLIO_CONFIG.personal, data.personal);
+            if (typeof data.galleryInitialized === "boolean") {
+              hasCloudGallery = data.galleryInitialized;
+            }
+            hydrateContent();
           },
-          (error) => {
-            console.error("Gagal menyinkronkan data cloud:", error);
+          (err) => {
+            console.error("Sync text_config error:", err);
           }
         );
-      } catch (err) {
-        console.error("Inisialisasi penyimpanan cloud terkendala:", err);
-      }
-    }
 
-    async function savePortfolioToCloud() {
-      if (!db || !currentUser) return;
-      try {
-        const configDocRef = doc(db, "artifacts", appId, "public", "data", "portfolio_state", "main_config");
-        await setDoc(
-          configDocRef,
-          {
-            personal: PORTFOLIO_CONFIG.personal,
-            security: PORTFOLIO_CONFIG.security,
-            gallery: PORTFOLIO_CONFIG.gallery,
-            updatedAt: new Date().toISOString(),
+        // 2. Real-time listener Foto Profil Utama (Hero)
+        onSnapshot(
+          getStateDocRef("hero_photo"),
+          (snapshot) => {
+            if (snapshot.exists() && snapshot.data().image) {
+              PORTFOLIO_CONFIG.personal.profileImage = snapshot.data().image;
+              const heroImg = document.getElementById("hero-profile-img");
+              if (heroImg) heroImg.src = normalizeImageUrl(snapshot.data().image);
+              const prev = document.getElementById("preview-studio-hero");
+              if (prev) prev.src = normalizeImageUrl(snapshot.data().image);
+            }
           },
-          { merge: true }
+          (err) => console.error("Sync hero_photo error:", err)
         );
-      } catch (e) {
-        console.error("Gagal menyimpan perubahan ke cloud:", e);
-        showToast("Ukuran foto terlalu besar. Coba pilih foto dengan ukuran lebih kecil.");
+
+        // 3. Real-time listener Foto Kedua (About)
+        onSnapshot(
+          getStateDocRef("about_photo"),
+          (snapshot) => {
+            if (snapshot.exists() && snapshot.data().image) {
+              PORTFOLIO_CONFIG.personal.secondaryImage = snapshot.data().image;
+              const aboutImg = document.getElementById("about-secondary-img");
+              if (aboutImg) aboutImg.src = normalizeImageUrl(snapshot.data().image);
+              const prev = document.getElementById("preview-studio-about");
+              if (prev) prev.src = normalizeImageUrl(snapshot.data().image);
+            }
+          },
+          (err) => console.error("Sync about_photo error:", err)
+        );
+
+        // 4. Real-time listener Galeri Volunteer
+        onSnapshot(
+          getGalleryColRef(),
+          (snapshot) => {
+            if (!snapshot.empty || hasCloudGallery) {
+              const items = snapshot.docs
+                .map((d) => d.data())
+                .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+              PORTFOLIO_CONFIG.gallery = items;
+              renderGallery(currentGalleryFilter, false);
+            }
+          },
+          (err) => console.error("Sync gallery error:", err)
+        );
+      } catch (err) {
+        console.error("Inisialisasi Firebase gagal:", err);
+        updateCloudStatusBadge("error", `<strong>Koneksi Firebase Gagal:</strong> ${err.message}`);
       }
     }
 
-    function processAndCompressImage(file, maxWidth = 800, quality = 0.72) {
+    function ensureOwnerReady() {
+      if (!db || !isCloudReady || !isOwnerAuthenticated) {
+        showToast("Harus login sebagai pemilik untuk menyimpan ke Cloud.");
+        return false;
+      }
+      return true;
+    }
+
+    async function saveTextConfigToCloud() {
+      if (!ensureOwnerReady()) return false;
+      const { profileImage, secondaryImage, ...textOnlyPersonal } = PORTFOLIO_CONFIG.personal;
+      await setDoc(
+        getStateDocRef("text_config"),
+        {
+          personal: textOnlyPersonal,
+          galleryInitialized: hasCloudGallery,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+      return true;
+    }
+
+    async function savePhotoDocToCloud(docName, imageData) {
+      if (!ensureOwnerReady()) return false;
+      await setDoc(
+        getStateDocRef(docName),
+        {
+          image: imageData,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+      return true;
+    }
+
+    async function saveAllGalleryToCloud() {
+      if (!ensureOwnerReady()) return false;
+      hasCloudGallery = true;
+      await saveTextConfigToCloud();
+      await Promise.all(
+        PORTFOLIO_CONFIG.gallery.map((item, idx) =>
+          setDoc(
+            doc(getGalleryColRef(), item.id),
+            {
+              ...item,
+              order: idx,
+              updatedAt: new Date().toISOString(),
+            },
+            { merge: true }
+          )
+        )
+      );
+      return true;
+    }
+
+    async function compressImageSafe(file) {
+      const renderCanvas = (img, maxWidth, quality) => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/jpeg", quality);
+      };
+
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("Gagal membaca file"));
@@ -1538,13 +1563,14 @@
           const img = new Image();
           img.onerror = () => reject(new Error("Format gambar tidak didukung"));
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            let result = renderCanvas(img, 760, 0.72);
+            if (result.length > 700000) {
+              result = renderCanvas(img, 580, 0.58);
+            }
+            if (result.length > 850000) {
+              result = renderCanvas(img, 460, 0.48);
+            }
+            resolve(result);
           };
           img.src = e.target.result;
         };
@@ -1567,7 +1593,7 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toast.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
-      }, 3000);
+      }, 3200);
     }
 
     function copyToClipboard(text, successMsg) {
@@ -1613,7 +1639,6 @@
     function normalizeImageUrl(url) {
       if (!url) return "";
       const clean = url.trim();
-      // Konversi otomatis link Google Drive menjadi URL gambar langsung
       const driveMatch =
         clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
         clean.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
@@ -1751,7 +1776,7 @@
           .join("");
       }
 
-      renderGallery("All", false);
+      renderGallery(currentGalleryFilter, false);
       renderSkills("All", false);
       renderProjects("All", false);
 
@@ -1799,7 +1824,6 @@
           desc: social.linkedin.description,
           icon: "fa-brands fa-linkedin-in",
           iconClass: "linkedin",
-          cta: "Connect",
           external: true,
         },
         {
@@ -1809,7 +1833,6 @@
           desc: social.instagram.description,
           icon: "fa-brands fa-instagram",
           iconClass: "instagram",
-          cta: "Follow",
           external: true,
         },
         {
@@ -1819,7 +1842,6 @@
           desc: social.whatsapp.description,
           icon: "fa-brands fa-whatsapp",
           iconClass: "whatsapp",
-          cta: "Chat",
           external: true,
         },
         {
@@ -1829,7 +1851,6 @@
           desc: social.email.description,
           icon: "fa-solid fa-envelope",
           iconClass: "email",
-          cta: "Email",
           external: false,
         },
       ];
@@ -1907,6 +1928,7 @@
        VOLUNTEER & MOMENTS GALLERY RENDERER + LIGHTBOX
        ========================================================================= */
     function renderGallery(activeCategory = "All", animate = true) {
+      currentGalleryFilter = activeCategory;
       const items = PORTFOLIO_CONFIG.gallery || [];
       const categories = ["All", ...new Set(items.map((g) => g.category))];
       const tabsEl = document.getElementById("gallery-filter-tabs");
@@ -1930,11 +1952,9 @@
 
       gridEl.innerHTML = filtered
         .map(
-          (item, i) => `
-          <article onclick="openGalleryLightbox('${item.id}')" class="gallery-card group cursor-pointer bg-white p-3.5 pb-6 rounded-3xl border-2 border-ink shadow-neo-sm hover:shadow-neo transition-all duration-300 ${
-            i % 2 === 0 ? "-rotate-1 hover:rotate-0" : "rotate-1 hover:rotate-0"
-          }">
-            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/20 mb-4">
+          (item) => `
+          <article onclick="openGalleryLightbox('${item.id}')" class="gallery-card group cursor-pointer bg-canvas p-3.5 pb-5 rounded-3xl border-2 border-ink shadow-neo-sm hover:shadow-neo hover:-translate-y-1 transition-all duration-300">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface border border-ink/15 mb-4">
               <img src="${normalizeImageUrl(item.image)}" alt="${escapeHtmlAttr(item.title)}" onerror="this.src='https://placehold.co/800x600/EFECE6/0E0E10?text=VOLUNTEER+MOMENT'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-acid text-ink border border-ink font-mono text-[10px] font-bold uppercase">
                 ${item.category} • ${item.year}
@@ -2026,6 +2046,14 @@
         )
         .join("");
 
+      if (animate && window.gsap) {
+        gsap.fromTo(
+          "#skills-grid .skill-card",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" }
+        );
+      }
+
       if (window.lucide) window.lucide.createIcons();
     }
 
@@ -2081,6 +2109,14 @@
         )
         .join("");
 
+      if (animate && window.gsap) {
+        gsap.fromTo(
+          "#projects-grid .project-card",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" }
+        );
+      }
+
       if (window.lucide) window.lucide.createIcons();
     }
 
@@ -2118,10 +2154,8 @@
     }
 
     /* =========================================================================
-       STUDIO EDITOR GALLERY & PIN PROTECTION
+       STUDIO EDITOR GALLERY & FIREBASE OWNER AUTH
        ========================================================================= */
-    let isStudioUnlocked = false;
-
     function renderStudioGalleryList() {
       const container = document.getElementById("studio-gallery-list");
       if (!container) return;
@@ -2134,7 +2168,7 @@
               <button type="button" onclick="removeStudioGalleryItem(${idx})" class="text-[11px] font-mono text-red-600 hover:underline">Hapus</button>
             </div>
             <div class="flex items-center gap-2.5">
-              <img id="studio-gal-prev-${idx}" src="${escapeHtmlAttr(item.image)}" class="w-14 h-12 rounded-xl object-cover border border-ink bg-surface shrink-0" />
+              <img id="studio-gal-prev-${idx}" src="${escapeHtmlAttr(normalizeImageUrl(item.image))}" class="w-14 h-12 rounded-xl object-cover border border-ink bg-surface shrink-0" />
               <label class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-ink text-canvas hover:bg-accent text-[11px] font-semibold cursor-pointer">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Pilih Foto Galeri</span>
@@ -2169,17 +2203,19 @@
       const file = event.target.files[0];
       if (!file) return;
       try {
-        const compressed = await processAndCompressImage(file, 750, 0.7);
+        const compressed = await compressImageSafe(file);
         PORTFOLIO_CONFIG.gallery[idx].image = compressed;
         const urlInput = document.getElementById(`studio-gal-url-${idx}`);
         const prevImg = document.getElementById(`studio-gal-prev-${idx}`);
         if (urlInput) urlInput.value = compressed;
         if (prevImg) prevImg.src = compressed;
-        await savePortfolioToCloud();
-        renderGallery("All", false);
-        showToast("Foto galeri tersimpan di cloud!");
+
+        renderGallery(currentGalleryFilter, false);
+        const synced = await saveAllGalleryToCloud();
+        if (synced) showToast("Foto galeri tersinkron ke semua device!");
       } catch (err) {
-        showToast("Gagal memproses foto.");
+        console.error(err);
+        showToast(`Gagal simpan ke Cloud: ${err.message}`);
       }
     }
 
@@ -2195,41 +2231,54 @@
         caption: "Cerita singkat mengenai pengalaman Anda saat mengikuti kegiatan ini.",
       });
       renderStudioGalleryList();
-      await savePortfolioToCloud();
-      renderGallery("All", false);
-      showToast("Kartu foto baru ditambahkan!");
+      renderGallery(currentGalleryFilter, false);
+      try {
+        const synced = await saveAllGalleryToCloud();
+        if (synced) showToast("Kartu foto baru tersinkron ke semua device!");
+      } catch (err) {
+        showToast(`Gagal simpan ke Cloud: ${err.message}`);
+      }
     }
 
     async function removeStudioGalleryItem(idx) {
       syncStudioGalleryInputs();
-      PORTFOLIO_CONFIG.gallery.splice(idx, 1);
+      const [removed] = PORTFOLIO_CONFIG.gallery.splice(idx, 1);
       renderStudioGalleryList();
-      await savePortfolioToCloud();
-      renderGallery("All", false);
-      showToast("Foto dihapus dari galeri.");
+      renderGallery(currentGalleryFilter, false);
+      if (db && isCloudReady && isOwnerAuthenticated && removed) {
+        try {
+          await deleteDoc(doc(getGalleryColRef(), removed.id));
+          await saveAllGalleryToCloud();
+          showToast("Foto dihapus dari semua device.");
+        } catch (err) {
+          console.error(err);
+          showToast(`Gagal hapus di Cloud: ${err.message}`);
+        }
+      }
     }
 
     function requestStudioAccess() {
-      if (isStudioUnlocked) {
+      if (isOwnerAuthenticated) {
         openStudioEditor();
         return;
       }
-      const pinModal = document.getElementById("studio-pin-modal");
-      const pinInput = document.getElementById("studio-pin-input");
-      const pinError = document.getElementById("studio-pin-error");
-      if (!pinModal) return;
-      pinInput.value = "";
-      pinError.classList.add("hidden");
-      pinModal.classList.remove("hidden");
-      pinModal.classList.add("flex");
-      setTimeout(() => pinInput.focus(), 50);
+      const authModal = document.getElementById("studio-auth-modal");
+      const authError = document.getElementById("studio-auth-error");
+      const emailInput = document.getElementById("studio-auth-email");
+      const passInput = document.getElementById("studio-auth-password");
+      if (!authModal) return;
+      if (authError) authError.classList.add("hidden");
+      if (emailInput && !emailInput.value) emailInput.value = OWNER_EMAIL;
+      if (passInput) passInput.value = "";
+      authModal.classList.remove("hidden");
+      authModal.classList.add("flex");
     }
 
-    function closePinModal() {
-      const pinModal = document.getElementById("studio-pin-modal");
-      if (pinModal) {
-        pinModal.classList.add("hidden");
-        pinModal.classList.remove("flex");
+    function closeAuthModal() {
+      const authModal = document.getElementById("studio-auth-modal");
+      if (authModal) {
+        authModal.classList.add("hidden");
+        authModal.classList.remove("flex");
       }
     }
 
@@ -2238,13 +2287,12 @@
       if (!drawer) return;
       document.getElementById("edit-hero-img-url").value = PORTFOLIO_CONFIG.personal.profileImage;
       document.getElementById("edit-about-img-url").value = PORTFOLIO_CONFIG.personal.secondaryImage;
-      document.getElementById("preview-studio-hero").src = PORTFOLIO_CONFIG.personal.profileImage;
-      document.getElementById("preview-studio-about").src = PORTFOLIO_CONFIG.personal.secondaryImage;
+      document.getElementById("preview-studio-hero").src = normalizeImageUrl(PORTFOLIO_CONFIG.personal.profileImage);
+      document.getElementById("preview-studio-about").src = normalizeImageUrl(PORTFOLIO_CONFIG.personal.secondaryImage);
       document.getElementById("edit-full-name").value = PORTFOLIO_CONFIG.personal.fullName;
       document.getElementById("edit-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
       document.getElementById("edit-short-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
       document.getElementById("edit-about-narrative").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
-      document.getElementById("edit-studio-pin").value = PORTFOLIO_CONFIG.security.studioPin;
       renderStudioGalleryList();
       drawer.classList.remove("translate-x-full");
       if (window.lucide) window.lucide.createIcons();
@@ -2255,15 +2303,35 @@
       if (drawer) drawer.classList.add("translate-x-full");
     }
 
+    function formatFirebaseAuthError(err) {
+      const code = err?.code || "";
+      if (code === "auth/operation-not-allowed") {
+        return "Metode login ini belum diaktifkan di Firebase Console → Authentication → Sign-in method.";
+      }
+      if (code === "auth/unauthorized-domain") {
+        return "Domain website ini belum ditambahkan ke Firebase Console → Authentication → Settings → Authorized domains.";
+      }
+      if (code === "auth/popup-blocked") {
+        return "Popup Google diblokir browser. Izinkan popup atau login dengan Email & Password.";
+      }
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return "Email atau password salah.";
+      }
+      return err?.message || "Gagal login.";
+    }
+
     function initPhotoAndStudioHandlers() {
       const closeBtn = document.getElementById("close-studio-btn");
+      const logoutBtn = document.getElementById("studio-logout-btn");
       const applyBtn = document.getElementById("apply-studio-btn");
       const downloadBtn = document.getElementById("download-updated-html-btn");
       const studioHeroFile = document.getElementById("upload-hero-img");
       const studioAboutFile = document.getElementById("upload-about-img");
-      const pinForm = document.getElementById("studio-pin-form");
-      const closePinBtn = document.getElementById("close-pin-modal-btn");
-      const pinModal = document.getElementById("studio-pin-modal");
+      const authForm = document.getElementById("studio-auth-form");
+      const googleBtn = document.getElementById("google-signin-btn");
+      const closeAuthBtn = document.getElementById("close-auth-modal-btn");
+      const authModal = document.getElementById("studio-auth-modal");
+      const authErrorEl = document.getElementById("studio-auth-error");
       const secretTrigger = document.getElementById("secret-studio-trigger");
 
       let tapCount = 0;
@@ -2280,36 +2348,77 @@
         });
       }
 
-      if (closePinBtn) closePinBtn.addEventListener("click", closePinModal);
-      if (pinModal) {
-        pinModal.addEventListener("click", (e) => {
-          if (e.target === pinModal) closePinModal();
+      if (closeAuthBtn) closeAuthBtn.addEventListener("click", closeAuthModal);
+      if (authModal) {
+        authModal.addEventListener("click", (e) => {
+          if (e.target === authModal) closeAuthModal();
         });
       }
 
-      if (pinForm) {
-        pinForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const entered = document.getElementById("studio-pin-input").value.trim();
-          const errEl = document.getElementById("studio-pin-error");
-          if (entered === PORTFOLIO_CONFIG.security.studioPin) {
-            isStudioUnlocked = true;
-            closePinModal();
-            openStudioEditor();
-            showToast("Akses Studio Pemilik terbuka!");
-          } else {
-            errEl.classList.remove("hidden");
-            document.getElementById("studio-pin-input").value = "";
+      function showAuthError(msg) {
+        if (!authErrorEl) return;
+        authErrorEl.textContent = msg;
+        authErrorEl.classList.remove("hidden");
+      }
+
+      async function handleSuccessfulAuth(user) {
+        if (!isAuthorizedOwner(user)) {
+          await signOut(auth);
+          showAuthError(`Akun ${user?.email || ""} bukan pemilik (${OWNER_EMAIL}).`);
+          return;
+        }
+        isOwnerAuthenticated = true;
+        closeAuthModal();
+        openStudioEditor();
+        showToast("Login pemilik berhasil!");
+      }
+
+      if (googleBtn) {
+        googleBtn.addEventListener("click", async () => {
+          if (!auth) return showAuthError("Firebase belum siap.");
+          try {
+            if (authErrorEl) authErrorEl.classList.add("hidden");
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ login_hint: OWNER_EMAIL });
+            const cred = await signInWithPopup(auth, provider);
+            await handleSuccessfulAuth(cred.user);
+          } catch (err) {
+            showAuthError(formatFirebaseAuthError(err));
           }
+        });
+      }
+
+      if (authForm) {
+        authForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!auth) return showAuthError("Firebase belum siap.");
+          const email = document.getElementById("studio-auth-email").value.trim();
+          const password = document.getElementById("studio-auth-password").value;
+          try {
+            if (authErrorEl) authErrorEl.classList.add("hidden");
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            await handleSuccessfulAuth(cred.user);
+          } catch (err) {
+            showAuthError(formatFirebaseAuthError(err));
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+          if (auth) await signOut(auth);
+          isOwnerAuthenticated = false;
+          closeStudioEditor();
+          showToast("Anda telah logout dari Studio Pemilik.");
         });
       }
 
       if (closeBtn) closeBtn.addEventListener("click", closeStudioEditor);
 
-      async function applyNewImage(file, configKey, urlInputId, previewImgId, successText) {
+      async function applyNewImage(file, configKey, docName, urlInputId, previewImgId, labelText) {
         if (!file) return;
         try {
-          const compressedDataUrl = await processAndCompressImage(file, 800, 0.72);
+          const compressedDataUrl = await compressImageSafe(file);
           PORTFOLIO_CONFIG.personal[configKey] = compressedDataUrl;
           if (urlInputId && document.getElementById(urlInputId)) {
             document.getElementById(urlInputId).value = compressedDataUrl;
@@ -2317,53 +2426,72 @@
           if (previewImgId && document.getElementById(previewImgId)) {
             document.getElementById(previewImgId).src = compressedDataUrl;
           }
-          await savePortfolioToCloud();
           hydrateContent();
-          showToast(successText);
+          const synced = await savePhotoDocToCloud(docName, compressedDataUrl);
+          if (synced) showToast(`${labelText} tersinkron ke semua device!`);
         } catch (err) {
-          showToast("Gagal memproses gambar. Coba gambar lain.");
+          console.error(err);
+          showToast(`Gagal simpan ke Cloud: ${err.message}`);
         }
       }
 
       if (studioHeroFile) {
         studioHeroFile.addEventListener("change", (e) => {
-          applyNewImage(e.target.files[0], "profileImage", "edit-hero-img-url", "preview-studio-hero", "Foto profil tersimpan di cloud!");
+          applyNewImage(e.target.files[0], "profileImage", "hero_photo", "edit-hero-img-url", "preview-studio-hero", "Foto profil");
         });
       }
 
       if (studioAboutFile) {
         studioAboutFile.addEventListener("change", (e) => {
-          applyNewImage(e.target.files[0], "secondaryImage", "edit-about-img-url", "preview-studio-about", "Foto kedua tersimpan di cloud!");
+          applyNewImage(e.target.files[0], "secondaryImage", "about_photo", "edit-about-img-url", "preview-studio-about", "Foto kedua");
         });
+      }
+
+      function syncStudioChangesToState() {
+        const heroUrl = normalizeImageUrl(document.getElementById("edit-hero-img-url").value);
+        const aboutUrl = normalizeImageUrl(document.getElementById("edit-about-img-url").value);
+        if (heroUrl) PORTFOLIO_CONFIG.personal.profileImage = heroUrl;
+        if (aboutUrl) PORTFOLIO_CONFIG.personal.secondaryImage = aboutUrl;
+
+        PORTFOLIO_CONFIG.personal.fullName = document.getElementById("edit-full-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
+        PORTFOLIO_CONFIG.personal.tagline = document.getElementById("edit-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
+        PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("edit-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
+        PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("edit-about-narrative").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
+
+        syncStudioGalleryInputs();
+        hydrateContent();
+      }
+
+      async function pushAllChangesToCloud() {
+        if (!ensureOwnerReady()) return false;
+        await Promise.all([
+          saveTextConfigToCloud(),
+          savePhotoDocToCloud("hero_photo", PORTFOLIO_CONFIG.personal.profileImage),
+          savePhotoDocToCloud("about_photo", PORTFOLIO_CONFIG.personal.secondaryImage),
+          saveAllGalleryToCloud(),
+        ]);
+        return true;
       }
 
       if (applyBtn) {
         applyBtn.addEventListener("click", async () => {
-          const heroUrl = normalizeImageUrl(document.getElementById("edit-hero-img-url").value);
-          const aboutUrl = normalizeImageUrl(document.getElementById("edit-about-img-url").value);
-          if (heroUrl) PORTFOLIO_CONFIG.personal.profileImage = heroUrl;
-          if (aboutUrl) PORTFOLIO_CONFIG.personal.secondaryImage = aboutUrl;
-
-          PORTFOLIO_CONFIG.personal.fullName = document.getElementById("edit-full-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
-          PORTFOLIO_CONFIG.personal.tagline = document.getElementById("edit-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
-          PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("edit-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
-          PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("edit-about-narrative").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
-
-          const newPin = document.getElementById("edit-studio-pin").value.trim();
-          if (newPin.length >= 4) {
-            PORTFOLIO_CONFIG.security.studioPin = newPin;
+          syncStudioChangesToState();
+          try {
+            const synced = await pushAllChangesToCloud();
+            if (synced) showToast("Semua perubahan tersinkron ke semua device!");
+          } catch (err) {
+            console.error(err);
+            showToast(`Gagal kirim ke Cloud: ${err.message}`);
           }
-
-          syncStudioGalleryInputs();
-          await savePortfolioToCloud();
-          hydrateContent();
-          showToast("Semua perubahan tersimpan permanen!");
         });
       }
 
       if (downloadBtn) {
-        downloadBtn.addEventListener("click", () => {
-          if (applyBtn) applyBtn.click();
+        downloadBtn.addEventListener("click", async () => {
+          syncStudioChangesToState();
+          try {
+            if (isOwnerAuthenticated) await pushAllChangesToCloud();
+          } catch (_) {}
           const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
           const updatedConfigString = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
           const finalHtml = rawHtml.replace(/const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/, updatedConfigString);
@@ -2379,64 +2507,6 @@
           showToast("File index.html terbaru berhasil diunduh!");
         });
       }
-    }
-
-    /* =========================================================================
-       ANIMASI IKON LUCU & MINI POLAROID MELINTAS DI LAYAR
-       ========================================================================= */
-    function startPassingCuteIcons() {
-      const stage = document.getElementById("passing-icons-stage");
-      if (!stage || !window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const stickers = [
-        { type: "badge", text: "Psychology ✦", bg: "#C7B8FF" },
-        { type: "badge", text: "Market 📈", bg: "#D4FF33" },
-        { type: "badge", text: "HIMAPSI ✦", bg: "#FF4522", color: "#FFFFFF" },
-        { type: "polaroid" },
-      ];
-
-      let idx = 0;
-      function spawnSticker() {
-        const item = stickers[idx % stickers.length];
-        idx++;
-
-        const el = document.createElement("div");
-        el.className = "floating-sticker";
-
-        if (item.type === "polaroid") {
-          el.classList.add("passing-polaroid");
-          el.innerHTML = `<img src="${normalizeImageUrl(PORTFOLIO_CONFIG.personal.profileImage)}" alt="" class="w-11 h-12 object-cover rounded-lg" />`;
-        } else {
-          el.style.backgroundColor = item.bg;
-          el.style.color = item.color || "#0E0E10";
-          el.style.border = "1.5px solid #0E0E10";
-          el.style.borderRadius = "999px";
-          el.style.padding = "5px 12px";
-          el.style.fontFamily = "'JetBrains Mono', monospace";
-          el.style.fontSize = "11px";
-          el.style.fontWeight = "700";
-          el.textContent = item.text;
-        }
-
-        const fromLeft = idx % 2 === 0;
-        const startY = 140 + Math.random() * (window.innerHeight - 280);
-        el.style.top = `${startY}px`;
-        el.style.left = fromLeft ? "-140px" : `${window.innerWidth + 140}px`;
-
-        stage.appendChild(el);
-
-        gsap.to(el, {
-          x: fromLeft ? window.innerWidth + 320 : -(window.innerWidth + 320),
-          y: (Math.random() - 0.5) * 90,
-          rotation: fromLeft ? 10 : -10,
-          duration: 11 + Math.random() * 4,
-          ease: "none",
-          onComplete: () => el.remove(),
-        });
-      }
-
-      setTimeout(spawnSticker, 1800);
-      setInterval(spawnSticker, 6500);
     }
 
     /* =========================================================================
@@ -2461,6 +2531,11 @@
         { label: "08. Contact", icon: "send", action: () => navigateCallback("#contact", "CONTACT") },
       ];
 
+      function closeCommandPalette() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
       function renderCommands(q = "") {
         const filtered = commands.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
         resultsList.innerHTML = filtered
@@ -2475,8 +2550,7 @@
           .join("");
         resultsList.querySelectorAll(".cmd-item").forEach((btn, i) => {
           btn.addEventListener("click", () => {
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
+            closeCommandPalette();
             filtered[i].action();
           });
         });
@@ -2490,22 +2564,33 @@
         renderCommands("");
         setTimeout(() => searchInput.focus(), 50);
       });
-      if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+
+      if (closeBtn) closeBtn.addEventListener("click", closeCommandPalette);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeCommandPalette();
+      });
       searchInput.addEventListener("input", (e) => renderCommands(e.target.value));
 
       document.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          modal.classList.toggle("hidden");
-          modal.classList.toggle("flex");
-          if (!modal.classList.contains("hidden")) renderCommands("");
+          const isHidden = modal.classList.contains("hidden");
+          if (isHidden) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            searchInput.value = "";
+            renderCommands("");
+            setTimeout(() => searchInput.focus(), 50);
+          } else {
+            closeCommandPalette();
+          }
         } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
           e.preventDefault();
           requestStudioAccess();
         } else if (e.key === "Escape") {
-          modal.classList.add("hidden");
+          closeCommandPalette();
           closeProjectModal();
-          closePinModal();
+          closeAuthModal();
           closeStudioEditor();
         }
       });
@@ -2516,6 +2601,16 @@
       const feedback = document.getElementById("form-feedback");
       const fallbackBtn = document.getElementById("fallback-mailto-btn");
       if (!form) return;
+
+      function setFeedback(text, isError = false) {
+        feedback.textContent = text;
+        feedback.classList.remove("hidden", "bg-acid/40", "border-ink", "text-ink", "bg-accent/10", "border-accent", "text-accent");
+        if (isError) {
+          feedback.classList.add("bg-accent/10", "border-accent", "text-accent");
+        } else {
+          feedback.classList.add("bg-acid/40", "border-ink", "text-ink");
+        }
+      }
 
       if (fallbackBtn) {
         fallbackBtn.addEventListener("click", () => {
@@ -2535,8 +2630,7 @@
         const message = document.getElementById("contact-message").value.trim();
 
         if (!name || !email || !subject || !message) {
-          feedback.textContent = "Mohon lengkapi semua kolom yang wajib diisi.";
-          feedback.classList.remove("hidden");
+          setFeedback("Mohon lengkapi semua kolom yang wajib diisi.", true);
           return;
         }
 
@@ -2547,8 +2641,7 @@
             body: JSON.stringify({ name, email, _subject: subject, message }),
           });
           if (res.ok) {
-            feedback.textContent = "Pesan berhasil dikirim! Terima kasih telah menghubungi.";
-            feedback.classList.remove("hidden");
+            setFeedback("Pesan berhasil dikirim! Terima kasih telah menghubungi.", false);
             form.reset();
           } else {
             throw new Error("Fallback");
@@ -2583,9 +2676,8 @@
       initMindsetLens();
       initPhotoAndStudioHandlers();
       initContactForm();
-      startPassingCuteIcons();
 
-      const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
       function raf(time) {
         lenis.raf(time);
         requestAnimationFrame(raf);
@@ -2599,23 +2691,99 @@
       const shutterLabel = document.getElementById("shutter-label");
 
       gsap.timeline()
-        .to(shutterLabel, { opacity: 0, y: -10, duration: 0.25, delay: 0.2 })
+        .to(shutterLabel, { opacity: 0, y: -10, duration: 0.25, delay: 0.15 })
         .to(shutterSlices, {
           scaleY: 0,
           transformOrigin: "top",
-          duration: 0.65,
+          duration: 0.6,
           stagger: { each: 0.05, from: "center" },
           ease: "expo.inOut",
         }, "-=0.1");
 
+      const progressBar = document.getElementById("scroll-progress-bar");
+      const navContainer = document.getElementById("nav-container");
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && maxScroll > 0) {
+          progressBar.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+        }
+        if (navContainer) {
+          if (scrollTop > 24) {
+            navContainer.classList.add("bg-canvas/90", "backdrop-blur-md", "border-borderline", "shadow-sm");
+            navContainer.classList.remove("border-transparent");
+          } else {
+            navContainer.classList.remove("bg-canvas/90", "backdrop-blur-md", "border-borderline", "shadow-sm");
+            navContainer.classList.add("border-transparent");
+          }
+        }
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.utils.toArray(".reveal-up").forEach((el) => {
+          gsap.from(el, {
+            y: 22,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true,
+            },
+          });
+        });
+
+        const timelineLine = document.getElementById("timeline-progress-line");
+        if (timelineLine) {
+          gsap.to(timelineLine, {
+            height: "100%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#experience-timeline-list",
+              start: "top 75%",
+              end: "bottom 75%",
+              scrub: true,
+            },
+          });
+        }
+      }
+
       function navigateToSection(targetSelector, labelText) {
         const el = typeof targetSelector === "string" ? document.querySelector(targetSelector) : targetSelector;
         if (!el) return;
-        shutterLabel.textContent = labelText;
-        lenis.scrollTo(el, { offset: -70 });
+        if (shutterLabel) shutterLabel.textContent = labelText;
+        lenis.scrollTo(el, { offset: -75 });
       }
 
       initCommandPalette(navigateToSection);
+
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
+
+      function setMobileDrawer(open) {
+        if (!mobileBtn || !mobileDrawer) return;
+        mobileBtn.setAttribute("aria-expanded", String(open));
+        mobileDrawer.classList.toggle("opacity-0", !open);
+        mobileDrawer.classList.toggle("pointer-events-none", !open);
+        mobileDrawer.classList.toggle("-translate-y-4", !open);
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle("hidden", open);
+          iconClose.classList.toggle("hidden", !open);
+        }
+      }
+
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener("click", () => {
+          const isOpen = mobileBtn.getAttribute("aria-expanded") === "true";
+          setMobileDrawer(!isOpen);
+        });
+      }
 
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
@@ -2624,6 +2792,7 @@
             const target = document.querySelector(href);
             if (target) {
               e.preventDefault();
+              setMobileDrawer(false);
               navigateToSection(target, href.replace("#", "").toUpperCase());
             }
           }
@@ -2632,16 +2801,6 @@
 
       const backTopBtn = document.getElementById("back-to-top-btn");
       if (backTopBtn) backTopBtn.addEventListener("click", () => navigateToSection("#hero", "TOP"));
-
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const mobileDrawer = document.getElementById("mobile-drawer");
-      if (mobileBtn && mobileDrawer) {
-        mobileBtn.addEventListener("click", () => {
-          mobileDrawer.classList.toggle("opacity-0");
-          mobileDrawer.classList.toggle("pointer-events-none");
-          mobileDrawer.classList.toggle("-translate-y-4");
-        });
-      }
 
       const closeModalBtn = document.getElementById("close-modal-btn");
       const projectModal = document.getElementById("project-modal");
