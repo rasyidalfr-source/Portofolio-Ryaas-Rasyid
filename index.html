@@ -638,6 +638,11 @@
     </div>
 
     <div class="p-5 overflow-y-auto flex-1 space-y-5 text-sm">
+      <!-- Status Sinkronisasi Cloud -->
+      <div id="cloud-sync-status" class="p-3 rounded-2xl border border-ink bg-surface text-xs leading-relaxed font-medium">
+        Memeriksa koneksi cloud...
+      </div>
+
       <!-- Info Utama -->
       <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
         <p class="font-mono text-xs uppercase font-bold text-ink">1. Teks Utama</p>
@@ -683,12 +688,40 @@
     </div>
 
     <div class="p-4 bg-surface border-t-2 border-ink flex gap-2 shrink-0">
-      <button id="save-editor-btn" type="button" class="flex-1 py-3 rounded-xl bg-ink hover:bg-accent text-canvas font-bold text-xs uppercase tracking-wider transition-colors">Simpan Perubahan</button>
+      <button id="save-editor-btn" type="button" class="flex-1 py-3 rounded-xl bg-ink hover:bg-accent text-canvas font-bold text-xs uppercase tracking-wider transition-colors">Simpan &amp; Sync</button>
       <button id="download-html-btn" type="button" class="flex-1 py-3 rounded-xl bg-acid hover:bg-acid/80 text-ink border border-ink font-bold text-xs uppercase tracking-wider transition-colors">Download HTML</button>
     </div>
   </aside>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const OWNER_EMAIL = "rasyidalfr@gmail.com";
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAaIEf-iQhkOd4YfvXpwEz_WnyJCVYJPDM",
+      authDomain: "portofolio-1e8ad.firebaseapp.com",
+      projectId: "portofolio-1e8ad",
+      storageBucket: "portofolio-1e8ad.firebasestorage.app",
+      messagingSenderId: "1002737607294",
+      appId: "1:1002737607294:web:2e519a4ea71e1cab87ae2f"
+    };
+
     const PORTFOLIO_CONFIG = {
       personal: {
         fullName: "Ryaas Rasyid Al-Fara",
@@ -846,6 +879,181 @@
     let cardSlideIdx = [];
     let cardSlideTimers = [];
     let toastTimer = null;
+
+    /* =========================================================================
+       CLOUD STORAGE (REAL-TIME CROSS-DEVICE SYNC)
+       ========================================================================= */
+    const appId = typeof __app_id !== "undefined" ? __app_id : "ryaas-portfolio-v1";
+    let db = null;
+    let auth = null;
+    let isCloudReady = false;
+    let isOwnerAuthenticated = false;
+    let hasCloudGallery = false;
+
+    function updateCloudStatusBadge(mode, text) {
+      const el = document.getElementById("cloud-sync-status");
+      if (!el) return;
+      el.className = "p-3 rounded-2xl border text-xs leading-relaxed font-medium";
+      if (mode === "connected") {
+        el.classList.add("bg-acid/45", "border-ink", "text-ink");
+      } else if (mode === "error") {
+        el.classList.add("bg-accent/15", "border-accent", "text-accent");
+      } else {
+        el.classList.add("bg-lilac/30", "border-ink", "text-ink");
+      }
+      el.innerHTML = text;
+    }
+
+    function getStateDocRef(docName) {
+      return doc(db, "artifacts", appId, "public", "data", "portfolio_state", docName);
+    }
+
+    function getGalleryColRef() {
+      return collection(db, "artifacts", appId, "public", "data", "portfolio_gallery");
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return "";
+      const clean = String(url).trim();
+      const driveMatch =
+        clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        clean.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
+        clean.match(/drive\.google\.com\/uc\?.*id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
+      }
+      return clean;
+    }
+
+    async function compressImageSafe(file) {
+      const renderCanvas = (img, maxWidth, quality) => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/jpeg", quality);
+      };
+
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Gagal membaca file"));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Format gambar tidak didukung"));
+          img.onload = () => {
+            let result = renderCanvas(img, 760, 0.72);
+            if (result.length > 700000) result = renderCanvas(img, 580, 0.58);
+            if (result.length > 850000) result = renderCanvas(img, 460, 0.48);
+            resolve(result);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function initCloudStorage() {
+      try {
+        const app = initializeApp(CUSTOM_FIREBASE_CONFIG);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        isCloudReady = true;
+
+        onAuthStateChanged(auth, (user) => {
+          if (user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase()) {
+            isOwnerAuthenticated = true;
+            updateCloudStatusBadge("connected", `<strong>Cloud Sync Aktif (${user.email}):</strong> Perubahan foto &amp; teks langsung tersinkron ke semua perangkat.`);
+          } else {
+            isOwnerAuthenticated = false;
+            updateCloudStatusBadge("local", `<strong>Cloud Sync Siap:</strong> Foto dari cloud otomatis tampil di semua perangkat.`);
+          }
+        });
+
+        // Sinkronisasi teks utama dari Firestore ke semua perangkat
+        onSnapshot(getStateDocRef("text_config"), (snapshot) => {
+          if (!snapshot.exists()) return;
+          const data = snapshot.data();
+          if (data.personal) Object.assign(PORTFOLIO_CONFIG.personal, data.personal);
+          if (typeof data.galleryInitialized === "boolean") hasCloudGallery = data.galleryInitialized;
+          hydrateAll();
+        }, (err) => console.error("Sync text_config error:", err));
+
+        // Sinkronisasi Foto Profil (Hero)
+        onSnapshot(getStateDocRef("hero_photo"), (snapshot) => {
+          if (snapshot.exists() && snapshot.data().image) {
+            PORTFOLIO_CONFIG.personal.profileImage = snapshot.data().image;
+            const heroImg = document.getElementById("hero-profile-img");
+            if (heroImg) heroImg.src = normalizeImageUrl(snapshot.data().image);
+          }
+        }, (err) => console.error("Sync hero_photo error:", err));
+
+        // Sinkronisasi Foto Kegiatan (About)
+        onSnapshot(getStateDocRef("about_photo"), (snapshot) => {
+          if (snapshot.exists() && snapshot.data().image) {
+            PORTFOLIO_CONFIG.personal.secondaryImage = snapshot.data().image;
+            const aboutImg = document.getElementById("about-secondary-img");
+            if (aboutImg) aboutImg.src = normalizeImageUrl(snapshot.data().image);
+          }
+        }, (err) => console.error("Sync about_photo error:", err));
+
+        // Sinkronisasi Galeri Pengalaman (mendukung format array images maupun single image)
+        onSnapshot(getGalleryColRef(), (snapshot) => {
+          if (!snapshot.empty || hasCloudGallery) {
+            PORTFOLIO_CONFIG.gallery = snapshot.docs
+              .map((d) => {
+                const item = d.data();
+                if (!item.images && item.image) item.images = [item.image];
+                return item;
+              })
+              .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+            renderGalleryCards();
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, (err) => console.error("Sync gallery error:", err));
+      } catch (err) {
+        console.error("Inisialisasi Firebase gagal:", err);
+        updateCloudStatusBadge("error", `<strong>Koneksi Firebase Gagal:</strong> ${err.message}`);
+      }
+    }
+
+    async function saveTextConfigToCloud() {
+      if (!db || !isCloudReady) return false;
+      const { profileImage, secondaryImage, heroPovs, mindsetLenses, ...textOnlyPersonal } = PORTFOLIO_CONFIG.personal;
+      await setDoc(getStateDocRef("text_config"), {
+        personal: textOnlyPersonal,
+        galleryInitialized: hasCloudGallery,
+        updatedAt: new Date().toISOString(),
+      }, { merge: true });
+      return true;
+    }
+
+    async function savePhotoDocToCloud(docName, imageData) {
+      if (!db || !isCloudReady) return false;
+      await setDoc(getStateDocRef(docName), {
+        image: imageData,
+        updatedAt: new Date().toISOString(),
+      }, { merge: true });
+      return true;
+    }
+
+    async function saveAllGalleryToCloud() {
+      if (!db || !isCloudReady) return false;
+      hasCloudGallery = true;
+      await saveTextConfigToCloud();
+      await Promise.all(
+        PORTFOLIO_CONFIG.gallery.map((item, idx) =>
+          setDoc(doc(getGalleryColRef(), item.id), {
+            ...item,
+            image: (item.images && item.images[0]) || item.image || "",
+            order: idx,
+            updatedAt: new Date().toISOString(),
+          }, { merge: true })
+        )
+      );
+      return true;
+    }
 
     function showToast(msg) {
       const toast = document.getElementById("toast-notification");
@@ -1195,11 +1403,38 @@
       document.getElementById("networking-cards-grid").innerHTML = netItems.map(n => `
         <a href="${n.url}" data-cursor="OPEN" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px]">
           <div class="flex items-start justify-between">
-          <button type="button" data-cursor="COPY" onclick="copyToClipboard('${n.handle}', '${n.name} disalin!')" class="p-2 rounded-xl bg-canvas hover:bg-acid border border-ink shrink-0 ml-2">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
+            <span class="w-11 h-11 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border-2 border-ink flex items-center justify-center transition-colors">
+              <i class="${n.icon} social-brand-icon ${n.cls}"></i>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-ink group-hover:text-acid"></i>
+          </div>
+          <div class="mt-5">
+            <h3 class="font-display font-bold text-lg mb-0.5">${n.name}</h3>
+            <p class="font-mono text-xs text-accent group-hover:text-acid mb-2 break-all">${n.handle}</p>
+            <p class="text-xs text-muted group-hover:text-canvas/80 leading-relaxed">${n.desc}</p>
+          </div>
+        </a>
       `).join("");
+
+      const directContactEl = document.getElementById("direct-contact-list");
+      if (directContactEl) {
+        directContactEl.innerHTML = netItems.map(n => `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-surface border-2 border-ink/20 hover:border-ink transition-colors">
+            <a href="${n.url}" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} data-cursor="OPEN" class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="w-9 h-9 rounded-xl bg-canvas border border-ink flex items-center justify-center shrink-0">
+                <i class="${n.icon} social-brand-icon ${n.cls}"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] uppercase text-muted font-bold">${n.name}</p>
+                <p class="font-semibold text-sm text-ink truncate">${n.handle}</p>
+              </div>
+            </a>
+            <button type="button" data-cursor="COPY" onclick="copyToClipboard('${n.handle}', '${n.name} disalin!')" class="p-2 rounded-xl bg-canvas hover:bg-acid border border-ink shrink-0 ml-2">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join("");
+      }
 
       renderGalleryCards();
       renderSkills("All");
@@ -1240,9 +1475,9 @@
         }
       });
     }
-
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       hydrateAll();
+      await initCloudStorage();
       initCustomCursor();
 
       // Live Surakarta Clock
@@ -1444,35 +1679,52 @@
 
       window.addPhotosToCard = function(event, idx) {
         const files = Array.from(event.target.files || []);
-        files.forEach(file => {
-          readFileAsDataURL(file, dataUrl => {
+        files.forEach(async file => {
+          try {
+            const dataUrl = await compressImageSafe(file);
             if (!PORTFOLIO_CONFIG.gallery[idx].images) PORTFOLIO_CONFIG.gallery[idx].images = [];
             PORTFOLIO_CONFIG.gallery[idx].images.push(dataUrl);
             renderGalleryCards();
             renderEditorGallery();
-          });
+            await saveAllGalleryToCloud();
+            showToast("Foto galeri tersinkron ke semua perangkat!");
+          } catch (err) {
+            showToast(`Gagal upload: ${err.message}`);
+          }
         });
       };
 
       closeEditorBtn.addEventListener("click", closeEditor);
 
-      document.getElementById("ed-hero-file").addEventListener("change", e => {
-        readFileAsDataURL(e.target.files[0], url => {
+      document.getElementById("ed-hero-file").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const url = await compressImageSafe(file);
           PORTFOLIO_CONFIG.personal.profileImage = url;
           document.getElementById("hero-profile-img").src = url;
-          showToast("Foto profil diperbarui!");
-        });
+          await savePhotoDocToCloud("hero_photo", url);
+          showToast("Foto profil tersinkron ke semua perangkat!");
+        } catch (err) {
+          showToast(`Gagal simpan foto: ${err.message}`);
+        }
       });
 
-      document.getElementById("ed-about-file").addEventListener("change", e => {
-        readFileAsDataURL(e.target.files[0], url => {
+      document.getElementById("ed-about-file").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const url = await compressImageSafe(file);
           PORTFOLIO_CONFIG.personal.secondaryImage = url;
           document.getElementById("about-secondary-img").src = url;
-          showToast("Foto kegiatan diperbarui!");
-        });
+          await savePhotoDocToCloud("about_photo", url);
+          showToast("Foto kegiatan tersinkron ke semua perangkat!");
+        } catch (err) {
+          showToast(`Gagal simpan foto: ${err.message}`);
+        }
       });
 
-      saveEditorBtn.addEventListener("click", () => {
+      saveEditorBtn.addEventListener("click", async () => {
         PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-fullname").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
         PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
         PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-hero-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
@@ -1482,8 +1734,31 @@
         document.getElementById("hero-description").textContent = PORTFOLIO_CONFIG.personal.shortDescription;
         document.getElementById("about-intro-text").textContent = PORTFOLIO_CONFIG.personal.aboutNarrative;
         renderGalleryCards();
-        showToast("Perubahan berhasil diterapkan!");
+        try {
+          await Promise.all([
+            saveTextConfigToCloud(),
+            savePhotoDocToCloud("hero_photo", PORTFOLIO_CONFIG.personal.profileImage),
+            savePhotoDocToCloud("about_photo", PORTFOLIO_CONFIG.personal.secondaryImage),
+            saveAllGalleryToCloud(),
+          ]);
+          showToast("Semua perubahan tersinkron ke semua perangkat!");
+        } catch (err) {
+          showToast(`Gagal sinkron: ${err.message}`);
+        }
       });
+
+      // Expose fungsi ke global window agar onclick/onchange di HTML tetap berjalan di script module
+      window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
+      window.copyToClipboard = copyToClipboard;
+      window.toggleExpRow = toggleExpRow;
+      window.renderSkills = renderSkills;
+      window.renderProjects = renderProjects;
+      window.openProjectDetail = openProjectDetail;
+      window.openCertPhoto = openCertPhoto;
+      window.setCardSlide = setCardSlide;
+      window.stepCardSlide = stepCardSlide;
+      window.zoomGalleryCard = zoomGalleryCard;
+      window.renderGalleryCards = renderGalleryCards;
 
       downloadHtmlBtn.addEventListener("click", () => {
         const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
