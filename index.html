@@ -3,29 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ryaas Rasyid Al-Fara — Mahasiswa Psikologi, Pemimpin Organisasi, & Enthusiast Pasar Modal" />
   <title>Ryaas Rasyid Al-Fara — Portfolio</title>
 
-  <!-- Google Fonts: Fraunces, Space Grotesk, Inter, IBM Plex Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Lucide Icons & Font Awesome -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- GSAP & ScrollTrigger CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Lenis Smooth Scroll CDN -->
-  <script src="https://unpkg.com/lenis@1.1.13/lenis.min.js"></script>
-
-  <!-- Tailwind Config -->
+  <!-- Tailwind Config: Warm Ivory, Deep Forest Emerald & Marigold Amber -->
   <script>
     tailwind.config = {
       theme: {
@@ -37,66 +29,34 @@
             mono: ['IBM Plex Mono', 'monospace'],
           },
           colors: {
-            canvas: 'var(--bg-canvas)',
-            ink: 'var(--text-ink)',
-            muted: 'var(--text-muted)',
-            accent: 'var(--color-accent)',
-            acid: 'var(--color-acid)',
-            lilac: 'var(--color-lilac)',
-            surface: 'var(--bg-surface)',
-            borderline: 'var(--border-line)',
+            canvas: '#FAF7F0',
+            surface: '#F0EBE0',
+            ink: '#132A23',
+            muted: '#4A5D56',
+            accent: '#D96B27',
+            acid: '#F2B84B',
+            lilac: '#CBE3D8',
+            borderline: '#D4CEC0',
           },
           boxShadow: {
-            'neo': '5px 5px 0px 0px var(--shadow-color)',
-            'neo-sm': '3px 3px 0px 0px var(--shadow-color)',
-            'neo-accent': '5px 5px 0px 0px var(--color-accent)',
-          }
+            'neo': '6px 6px 0px 0px #132A23',
+            'neo-sm': '3px 3px 0px 0px #132A23',
+          },
         },
       },
     };
   </script>
 
   <style>
-    /* Rich Editorial Palette: Warm Ivory, Deep Forest Emerald & Marigold Amber */
-    :root {
-      --bg-canvas: #FAF7F0;
-      --bg-surface: #EFE9DC;
-      --text-ink: #132A23;
-      --text-muted: #4A5D56;
-      --border-line: #C7BFA9;
-      --color-accent: #D95D39;
-      --color-acid: #F2B84B;
-      --color-lilac: #CBE3D8;
-      --shadow-color: #132A23;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html.lenis, html.lenis body { height: auto; }
-    .lenis.lenis-smooth { scroll-behavior: auto !important; }
-
     body {
-      background-color: var(--bg-canvas);
+      background-color: #FAF7F0;
+      color: #132A23;
       background-image:
-        radial-gradient(at 8% 8%, rgba(242, 184, 75, 0.22) 0px, transparent 42%),
-        radial-gradient(at 92% 14%, rgba(203, 227, 216, 0.65) 0px, transparent 48%),
-        radial-gradient(at 78% 85%, rgba(217, 93, 57, 0.14) 0px, transparent 45%);
+        radial-gradient(at 8% 10%, rgba(203, 227, 216, 0.55) 0px, transparent 42%),
+        radial-gradient(at 92% 18%, rgba(242, 184, 75, 0.25) 0px, transparent 40%),
+        radial-gradient(at 50% 95%, rgba(217, 107, 39, 0.1) 0px, transparent 48%);
       background-attachment: fixed;
-      color: var(--text-ink);
-      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .noise-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     .marker-acid {
@@ -110,40 +70,13 @@
       left: -4px;
       right: -4px;
       bottom: 4px;
-      height: 42%;
-      background: var(--color-acid);
+      height: 36%;
+      background: #F2B84B;
       z-index: -1;
-      transform: rotate(-1.2deg);
       border-radius: 4px;
+      transform: rotate(-1deg);
     }
 
-    .tape-strip {
-      background: color-mix(in srgb, var(--color-acid) 75%, transparent);
-      border: 1px solid color-mix(in srgb, var(--text-ink) 35%, transparent);
-      backdrop-filter: blur(2px);
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
-    ::-webkit-scrollbar-thumb { background: var(--text-ink); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
-
-    .social-brand-icon { font-size: 1.15rem; line-height: 1; }
-    .social-brand-icon.linkedin { color: #0A66C2; }
-    .social-brand-icon.instagram {
-      background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .social-brand-icon.whatsapp { color: #25D366; }
-    .social-brand-icon.email { color: currentColor; }
-
-    /* Hide scrollbar for clean swipeable slide */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Running Text (Marquee) */
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -155,168 +88,124 @@
     }
     .animate-marquee:hover { animation-play-state: paused; }
 
-    /* Grounded Stamp Slow Spin */
     @keyframes stampSpin {
       to { transform: rotate(360deg); }
     }
-    .stamp-spin {
-      animation: stampSpin 16s linear infinite;
-    }
+    .stamp-spin { animation: stampSpin 18s linear infinite; }
 
-    /* Custom Desktop Cursor */
     @media (pointer: fine) {
       #custom-cursor { display: flex; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .animate-marquee, .stamp-spin { animation: none !important; }
+    .modal-backdrop {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
+
+    .social-brand-icon.linkedin { color: #0A66C2; }
+    .social-brand-icon.instagram {
+      background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .social-brand-icon.whatsapp { color: #25D366; }
   </style>
 </head>
-<body class="bg-canvas text-ink selection:bg-acid selection:text-ink">
+<body class="font-sans antialiased selection:bg-acid selection:text-ink">
 
-  <div class="noise-overlay" aria-hidden="true"></div>
-
-  <!-- Custom Interactive Desktop Cursor -->
-  <div
-    id="custom-cursor"
-    aria-hidden="true"
-    class="hidden fixed top-0 left-0 z-[110] pointer-events-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-acid border border-acid font-mono text-[10px] font-bold tracking-wider uppercase transition-[width,height,padding,background-color] duration-150 w-3.5 h-3.5"
-  >
+  <!-- Custom Desktop Cursor -->
+  <div id="custom-cursor" aria-hidden="true" class="hidden fixed top-0 left-0 z-[120] pointer-events-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-acid border border-acid font-mono text-[10px] font-bold uppercase transition-[width,height,padding,background-color] duration-150 w-3.5 h-3.5">
     <span id="custom-cursor-label" class="hidden whitespace-nowrap"></span>
   </div>
 
-  <!-- NAVIGATION BAR -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 md:py-4">
-    <div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-[60] pointer-events-none">
-      <div id="scroll-progress-bar" class="h-full bg-accent w-0 transition-[width] duration-75"></div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-      <nav id="nav-container" class="flex items-center justify-between rounded-full px-4 sm:px-6 py-2.5 transition-all duration-300 border border-transparent">
-        <a href="#hero" class="flex items-center gap-2 group">
-          <span class="w-7 h-7 rounded-lg bg-acid border border-ink flex items-center justify-center font-serif italic text-base text-ink leading-none">✦</span>
-          <span id="nav-brand-name" class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase">RYAAS RASYID</span>
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 py-3.5 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center justify-between bg-canvas/90 backdrop-blur-md border-2 border-ink rounded-full px-4 sm:px-6 py-2.5 shadow-neo-sm">
+        <a href="#hero" id="secret-studio-trigger" data-cursor="HOME" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-acid border-2 border-ink flex items-center justify-center font-serif italic text-base text-ink leading-none">✦</span>
+          <span id="nav-brand-name" class="font-display font-bold text-sm sm:text-base tracking-tight uppercase">RYAAS RASYID</span>
         </a>
 
-        <ul class="hidden lg:flex items-center gap-1 bg-canvas/90 backdrop-blur-md px-2 py-1.5 rounded-full border-2 border-ink shadow-neo-sm">
-          <li><a href="#about" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">About</a></li>
-          <li><a href="#experience" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">Experience</a></li>
-          <li><a href="#volunteer-gallery" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">Moments</a></li>
-          <li><a href="#skills" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">Skills</a></li>
-          <li><a href="#projects" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">Projects</a></li>
-          <li><a href="#education" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">Education</a></li>
-          <li><a href="#networking" class="px-3 py-1 rounded-full text-xs font-semibold text-muted hover:text-ink hover:bg-acid/60 transition-colors">Social</a></li>
+        <ul class="hidden lg:flex items-center gap-1 font-mono text-xs font-medium">
+          <li><a href="#about" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">About</a></li>
+          <li><a href="#experience" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Experience</a></li>
+          <li><a href="#volunteer-gallery" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Moments</a></li>
+          <li><a href="#skills" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Skills</a></li>
+          <li><a href="#education" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Certificates</a></li>
         </ul>
 
-        <div class="flex items-center gap-2">
-          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-ink text-canvas hover:bg-accent text-xs font-bold px-5 py-2.5 rounded-full border-2 border-ink transition-colors duration-200">
-            <span>Let's Talk</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </a>
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-full bg-acid border-2 border-ink text-ink">
-            <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
-            <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
-          </button>
-        </div>
+        <a href="#contact" data-cursor="HELLO" class="inline-flex items-center gap-2 bg-ink hover:bg-accent text-canvas text-xs font-semibold px-5 py-2 rounded-full border-2 border-ink transition-colors">
+          <span>Let's Talk</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
       </nav>
-    </div>
-
-    <div id="mobile-drawer" class="lg:hidden fixed inset-x-4 top-20 bg-canvas/95 backdrop-blur-xl border-2 border-ink rounded-3xl p-5 shadow-neo opacity-0 pointer-events-none -translate-y-4 transition-all duration-300 z-40">
-      <div class="flex flex-col space-y-1">
-        <a href="#about" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">01. About</a>
-        <a href="#experience" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">02. Experience</a>
-        <a href="#volunteer-gallery" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">03. Moments</a>
-        <a href="#skills" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">04. Skills</a>
-        <a href="#projects" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">05. Projects</a>
-        <a href="#education" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">06. Education</a>
-        <a href="#networking" class="mobile-nav-link py-2.5 px-4 rounded-2xl hover:bg-acid/50 font-display font-bold text-base">07. Social</a>
-        <a href="#contact" class="mobile-nav-link mt-2 text-center bg-accent text-white font-semibold py-3 rounded-2xl border-2 border-ink">Let's Connect</a>
-      </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section id="hero" class="relative min-h-screen flex flex-col justify-center pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full relative z-10">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 border-b-2 border-ink">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1 rounded-full bg-ink text-acid font-mono text-[11px] font-bold uppercase tracking-wider">POV:</span>
-            <button type="button" data-hero-pov="leader" class="hero-pov-btn px-3.5 py-1 rounded-full border-2 border-ink bg-acid text-ink font-mono text-[11px] font-bold uppercase transition-all">01. Leader</button>
-            <button type="button" data-hero-pov="psych" class="hero-pov-btn px-3.5 py-1 rounded-full border-2 border-ink/25 bg-canvas text-ink font-mono text-[11px] font-bold uppercase hover:border-ink transition-all">02. Psychology</button>
-            <button type="button" data-hero-pov="trader" class="hero-pov-btn px-3.5 py-1 rounded-full border-2 border-ink/25 bg-canvas text-ink font-mono text-[11px] font-bold uppercase hover:border-ink transition-all">03. Market</button>
-          </div>
-          <div class="flex items-center gap-2 font-mono text-[11px] text-ink font-semibold px-3.5 py-1 rounded-full bg-canvas border-2 border-ink">
+    <!-- HERO -->
+    <section id="hero" class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac border-2 border-ink font-mono text-[11px] font-semibold uppercase tracking-wider shadow-neo-sm">
             <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-            <span id="hero-location-label">SURAKARTA, ID</span>
-            <span class="text-muted">•</span>
-            <span id="surakarta-live-clock" class="font-bold text-ink">--:-- WIB</span>
+            <span id="hero-location">SURAKARTA, ID</span>
           </div>
+
+          <h1 id="hero-full-name" class="font-display font-bold text-4xl sm:text-6xl xl:text-7xl leading-[1.02] tracking-tight text-ink">
+            Ryaas Rasyid <span class="marker-acid">Al-Fara</span>
+          </h1>
+
+          <p id="hero-tagline" class="font-serif italic text-2xl sm:text-3xl text-ink/90 leading-snug">
+            Psychology Undergraduate, Student Leader &amp; Market Enthusiast
+          </p>
+
+          <p id="hero-description" class="text-base text-muted max-w-xl leading-relaxed">
+            Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, riset kompetisi ilmiah, serta eksplorasi pasar modal.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#volunteer-gallery" data-cursor="VIEW" class="inline-flex items-center gap-2 bg-ink hover:bg-accent text-canvas font-semibold px-6 py-3.5 rounded-full border-2 border-ink shadow-neo-sm hover:shadow-none transition-all">
+              <span>Lihat Moments</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <button type="button" data-cursor="COPY" onclick="copyToClipboard(PORTFOLIO_CONFIG.social.email.address, 'Email berhasil disalin!')" class="inline-flex items-center gap-2 bg-acid hover:bg-lilac text-ink border-2 border-ink font-semibold px-6 py-3.5 rounded-full shadow-neo-sm hover:shadow-none transition-all">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div id="hero-social-links" class="flex items-center gap-2.5 pt-2"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-6">
-            <span id="hero-positioning-pill" class="inline-block px-3 py-1 rounded-lg bg-lilac border-2 border-ink font-mono text-xs uppercase tracking-[0.14em] text-ink font-bold shadow-neo-sm">
-              01 // STUDENT LEADER
-            </span>
-
-            <h1 id="hero-full-name" class="font-display font-extrabold text-4xl sm:text-6xl xl:text-[4.6rem] leading-[0.98] tracking-tight text-ink uppercase">
-              RYAAS RASYID <span class="marker-acid">AL-FARA</span>
-            </h1>
-
-            <p id="hero-tagline" class="font-serif italic text-2xl sm:text-4xl text-ink/90 leading-snug">
-              Psychology Undergraduate, Student Leader &amp; Market Enthusiast
-            </p>
-
-            <p id="hero-description" class="text-base sm:text-lg text-muted max-w-xl leading-relaxed">
-              Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, riset kompetisi ilmiah, serta eksplorasi pasar modal.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-4 pt-1">
-              <a href="#projects" class="inline-flex items-center gap-3 bg-ink hover:bg-accent text-canvas font-bold px-7 py-4 rounded-full border-2 border-ink shadow-neo hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all">
-                <span>Explore Works</span>
-                <span class="w-6 h-6 rounded-full bg-acid text-ink flex items-center justify-center">
-                  <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                </span>
-              </a>
-              <a href="#contact" class="inline-flex items-center gap-2.5 bg-acid hover:bg-lilac text-ink border-2 border-ink font-bold px-7 py-4 rounded-full shadow-neo-sm hover:shadow-none transition-all">
-                <span>Collab Yuk</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </a>
+        <!-- Portrait + Rotating Stamp -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <div class="hidden sm:flex absolute -top-6 -right-5 z-20 w-20 h-20 rounded-full bg-acid border-2 border-ink items-center justify-center shadow-neo-sm pointer-events-none">
+              <svg viewBox="0 0 100 100" class="w-16 h-16 stamp-spin">
+                <defs>
+                  <path id="stampPath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                </defs>
+                <text font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="#132A23" letter-spacing="2">
+                  <textPath href="#stampPath">SURAKARTA • 2026 • PORTFOLIO •</textPath>
+                </text>
+              </svg>
+              <span class="absolute font-serif italic text-xl text-ink">✦</span>
             </div>
 
-            <div id="hero-social-links" class="flex items-center gap-2.5 pt-2"></div>
-          </div>
-
-          <div class="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
-            <div class="relative w-full max-w-sm sm:max-w-md pr-3 pb-3">
-              <div class="hidden sm:flex absolute -top-6 -right-4 z-20 w-20 h-20 rounded-full bg-acid border-2 border-ink items-center justify-center shadow-neo-sm pointer-events-none">
-                <svg viewBox="0 0 100 100" class="w-16 h-16 stamp-spin">
-                  <defs>
-                    <path id="stampPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-                  </defs>
-                  <text font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0E0E10" letter-spacing="2">
-                    <textPath href="#stampPath">SURAKARTA • 2026 • PORTFOLIO •</textPath>
-                  </text>
-                </svg>
-                <span class="absolute font-serif italic text-xl text-ink">✦</span>
-              </div>
-
-              <div class="tape-strip absolute -top-2.5 left-10 w-24 h-6 -rotate-3 z-20 pointer-events-none"></div>
-              <div class="absolute top-3 left-3 right-0 bottom-0 rounded-[2rem] bg-lilac border-2 border-ink pointer-events-none"></div>
-
-              <div class="relative rounded-[2rem] overflow-hidden bg-surface border-2 border-ink aspect-[4/5] group">
-                <img id="hero-profile-img" src="https://placehold.co/800x1000/EFECE6/111111?text=RYAAS+RASYID" alt="Foto Profil Ryaas Rasyid Al-Fara" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700" />
-                <div class="absolute inset-x-3.5 bottom-3.5 p-3.5 rounded-2xl bg-canvas/95 backdrop-blur-md border-2 border-ink flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <p class="font-mono text-[10px] uppercase tracking-wider text-accent font-bold">ACTIVE QUEST</p>
-                    <p id="hero-badge-role" class="font-display font-bold text-sm text-ink truncate">Ketua HIMAPSI &amp; Tim Riset</p>
-                  </div>
-                  <span class="w-9 h-9 rounded-xl bg-acid border-2 border-ink text-ink flex items-center justify-center shrink-0">
-                    <i data-lucide="zap" class="w-4 h-4"></i>
-                  </span>
+            <div class="absolute top-3 left-3 right-0 bottom-0 rounded-[2rem] bg-lilac border-2 border-ink"></div>
+            <div class="relative rounded-[2rem] overflow-hidden bg-surface border-2 border-ink aspect-[4/5]">
+              <img id="hero-profile-img" src="" alt="Foto Profil" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-3.5 bottom-3.5 p-3.5 rounded-2xl bg-canvas/95 backdrop-blur border-2 border-ink flex items-center justify-between">
+                <div>
+                  <p class="font-mono text-[10px] font-bold text-accent uppercase">ACTIVE</p>
+                  <p class="font-display font-bold text-sm text-ink">Ketua HIMAPSI &amp; Tim Riset</p>
                 </div>
+                <span class="w-9 h-9 rounded-xl bg-acid border-2 border-ink flex items-center justify-center">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                </span>
               </div>
             </div>
           </div>
@@ -326,457 +215,207 @@
 
     <!-- MARQUEE -->
     <div class="w-full bg-ink text-canvas border-y-2 border-ink py-3 overflow-hidden select-none">
-      <div class="animate-marquee flex items-center gap-8 font-mono text-xs font-bold uppercase tracking-[0.2em]">
-        <span class="flex items-center gap-2"><span class="text-acid">✦</span> APPLIED PSYCHOLOGY</span>
-        <span class="flex items-center gap-2"><span class="text-accent">✦</span> ORGANIZATIONAL LEADERSHIP</span>
-        <span class="flex items-center gap-2"><span class="text-acid">✦</span> RESEARCH &amp; PKM</span>
-        <span class="flex items-center gap-2"><span class="text-lilac">✦</span> CAPITAL MARKET</span>
-        <span class="flex items-center gap-2"><span class="text-acid">✦</span> ENTREPRENEURSHIP</span>
-        <span class="flex items-center gap-2"><span class="text-accent">✦</span> APPLIED PSYCHOLOGY</span>
-        <span class="flex items-center gap-2"><span class="text-lilac">✦</span> ORGANIZATIONAL LEADERSHIP</span>
-        <span class="flex items-center gap-2"><span class="text-acid">✦</span> RESEARCH &amp; PKM</span>
-        <span class="flex items-center gap-2"><span class="text-accent">✦</span> CAPITAL MARKET</span>
+      <div class="animate-marquee flex items-center gap-8 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+        <span><span class="text-acid">✦</span> Applied Psychology</span>
+        <span><span class="text-lilac">✦</span> Organizational Leadership</span>
+        <span><span class="text-acid">✦</span> Research &amp; PKM</span>
+        <span><span class="text-accent">✦</span> Capital Market</span>
+        <span><span class="text-acid">✦</span> Community Training</span>
+        <span><span class="text-lilac">✦</span> Applied Psychology</span>
+        <span><span class="text-acid">✦</span> Organizational Leadership</span>
+        <span><span class="text-accent">✦</span> Research &amp; PKM</span>
+        <span><span class="text-lilac">✦</span> Capital Market</span>
+        <span><span class="text-acid">✦</span> Community Training</span>
       </div>
     </div>
 
-    <!-- ABOUT ME -->
-    <section id="about" class="py-20 md:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="mb-10 reveal-up">
-          <span class="inline-block px-3 py-1 rounded-md bg-acid border-2 border-ink font-mono text-xs uppercase tracking-[0.18em] text-ink font-bold mb-3 shadow-neo-sm">01 // WHO IS RYAAS?</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
-            Mindset <span class="font-serif italic font-normal lowercase text-accent">&amp;</span> Story.
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-5 flex flex-col gap-6 reveal-up">
-            <div class="relative rounded-3xl bg-canvas border-2 border-ink p-3 shadow-neo">
-              <div class="tape-strip absolute -top-2.5 right-8 w-20 h-5 rotate-2 z-10 pointer-events-none"></div>
-              <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-surface border border-ink/20">
-                <img id="about-secondary-img" src="https://placehold.co/900x620/111111/F7F6F2?text=FOTO+KEGIATAN" alt="Foto Aktivitas Ryaas" class="w-full h-full object-cover" />
-              </div>
-            </div>
-
-            <div class="p-5 rounded-3xl bg-lilac/35 border-2 border-ink shadow-neo-sm space-y-3.5 flex-1 flex flex-col justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-wider font-bold text-ink flex items-center gap-1.5">
-                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-accent"></i>
-                3-PILLAR LENS
-              </span>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-lens="psychology" class="lens-tab px-2.5 py-2 rounded-xl border-2 border-ink bg-ink text-canvas font-mono text-[11px] font-bold transition-all">Psikologi</button>
-                <button type="button" data-lens="leadership" class="lens-tab px-2.5 py-2 rounded-xl border-2 border-ink/25 bg-canvas text-ink font-mono text-[11px] font-bold hover:border-ink transition-all">Leadership</button>
-                <button type="button" data-lens="market" class="lens-tab px-2.5 py-2 rounded-xl border-2 border-ink/25 bg-canvas text-ink font-mono text-[11px] font-bold hover:border-ink transition-all">Market</button>
-              </div>
-              <div class="p-4 rounded-2xl bg-canvas border-2 border-ink space-y-1">
-                <h4 id="mindset-title" class="font-display font-bold text-base text-ink">Empati &amp; Observasi Perilaku</h4>
-                <p id="mindset-desc" class="text-xs sm:text-sm text-muted leading-relaxed">Memahami motif di balik tindakan manusia untuk membangun komunikasi tim yang sehat.</p>
-              </div>
-            </div>
+    <!-- ABOUT -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="bg-canvas p-3 rounded-3xl border-2 border-ink shadow-neo">
+            <img id="about-secondary-img" src="" alt="Foto Aktivitas" class="w-full aspect-[4/3] object-cover rounded-2xl border border-ink/20" />
           </div>
-
-          <div class="lg:col-span-7 flex flex-col gap-6 reveal-up">
-            <div class="p-6 sm:p-8 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm space-y-3">
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">Perkenalan Singkat</h3>
-              <p id="about-intro-text" class="text-base text-muted leading-relaxed">
-                Saya Ryaas Rasyid Al-Fara, mahasiswa Psikologi Universitas Tiga Serangkai, Surakarta. Aktif memimpin HIMAPSI, terlibat di BEM, KSPM, riset PKM, serta mendalami pasar modal dan wirausaha kuliner.
-              </p>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3 py-1 rounded-md bg-acid border-2 border-ink font-mono text-xs font-bold uppercase shadow-neo-sm">01 // About</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Mindset <span class="font-serif italic font-normal text-accent">&amp;</span> Story.</h2>
+          <p id="about-intro-text" class="text-base text-muted leading-relaxed"></p>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="p-4 rounded-2xl bg-ink text-canvas border-2 border-ink text-center">
+              <span class="font-display font-bold text-2xl text-acid block">5+</span>
+              <span class="font-mono text-[10px] uppercase text-canvas/80">Organisasi</span>
             </div>
-
-            <div class="grid grid-cols-3 gap-3 sm:gap-4">
-              <div class="p-4 rounded-2xl bg-ink text-canvas border-2 border-ink text-center">
-                <span class="font-display font-extrabold text-2xl sm:text-3xl text-acid block">5+</span>
-                <span class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-canvas/80">Organisasi</span>
-              </div>
-              <div class="p-4 rounded-2xl bg-acid border-2 border-ink text-center shadow-neo-sm">
-                <span class="font-display font-extrabold text-2xl sm:text-3xl text-ink block">PKM</span>
-                <span class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-ink font-bold">Riset Nasional</span>
-              </div>
-              <div class="p-4 rounded-2xl bg-canvas border-2 border-ink text-center">
-                <span class="font-display font-extrabold text-2xl sm:text-3xl text-accent block">53+</span>
-                <span class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-muted font-semibold">Transaksi Saham</span>
-              </div>
+            <div class="p-4 rounded-2xl bg-lilac border-2 border-ink text-center">
+              <span class="font-display font-bold text-2xl text-ink block">PKM</span>
+              <span class="font-mono text-[10px] uppercase text-ink/80">Riset</span>
             </div>
-
-            <blockquote class="p-6 rounded-3xl bg-ink text-canvas border-2 border-ink shadow-neo-accent mt-auto">
-              <p id="about-statement" class="font-serif italic text-xl sm:text-2xl leading-snug text-canvas">
-                "Kepemimpinan sejati lahir saat kita berani memikul tanggung jawab, memahami manusia dengan empati, dan mengeksekusi amanah dengan tulus."
-              </p>
-            </blockquote>
+            <div class="p-4 rounded-2xl bg-canvas border-2 border-ink text-center">
+              <span class="font-display font-bold text-2xl text-accent block">53+</span>
+              <span class="font-mono text-[10px] uppercase text-muted">Transaksi</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="py-20 md:py-28 border-t-2 border-ink bg-surface/50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="mb-10 reveal-up">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent font-bold block mb-2">02 // EXPERIENCE</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
-            Leadership &amp; <span class="marker-acid">Roles.</span>
-          </h2>
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-surface/60">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">02 // Experience</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Leadership <span class="marker-acid">Roles.</span></h2>
         </div>
-
-        <div id="experience-timeline-list" class="border-t-2 border-ink divide-y-2 divide-ink bg-canvas rounded-3xl border-2 shadow-neo overflow-hidden"></div>
+        <div id="experience-list" class="border-2 border-ink rounded-3xl overflow-hidden divide-y-2 divide-ink bg-canvas shadow-neo"></div>
       </div>
     </section>
 
-    <!-- VOLUNTEER & MOMENTS (GRID KARTU — SLIDE PER PENGALAMAN) -->
-    <section id="volunteer-gallery" class="py-20 md:py-28 border-t-2 border-ink">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="mb-10 reveal-up">
-          <span class="inline-block px-3 py-1 rounded-md bg-ink text-acid font-mono text-xs uppercase tracking-[0.18em] font-bold mb-2">
-            03 // PENGALAMAN &amp; DOKUMENTASI
-          </span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
-            Pengalaman <span class="font-serif italic font-normal lowercase text-accent">&amp; Moments.</span>
-          </h2>
+    <!-- EXPERIENCE & MOMENTS (AUTO-SLIDE PER CARD) -->
+    <section id="volunteer-gallery" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-ink text-acid font-mono text-xs font-bold uppercase tracking-wider mb-2">03 // Experience &amp; Moments</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl">Experience <span class="font-serif italic font-normal text-accent">&amp;</span> Moments.</h2>
+          </div>
         </div>
-
-        <div id="volunteer-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up"></div>
+        <div id="volunteer-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="py-20 md:py-28 border-t-2 border-ink">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent font-bold block mb-2">04 // CAPABILITIES</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
-              Skill <span class="font-serif italic font-normal lowercase">Stack.</span>
-            </h2>
-          </div>
-          <div id="skills-filter-tabs" class="flex flex-wrap gap-2"></div>
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-surface/60">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">04 // Skills</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Skill <span class="font-serif italic font-normal">Stack.</span></h2>
         </div>
         <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="py-20 md:py-28 border-t-2 border-ink bg-ink text-canvas">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-acid block mb-2">05 // WORKS</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">Selected Works.</h2>
-          </div>
-          <div id="project-filters" class="flex flex-wrap gap-2"></div>
+    <!-- EDUCATION & CERTIFICATES (WITH PHOTOS) -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">05 // Education &amp; Certificates</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Academic <span class="font-serif italic font-normal text-accent">&amp;</span> Certificates.</h2>
         </div>
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
-      </div>
-    </section>
-
-    <!-- EDUCATION & CERTIFICATIONS (WITH PHOTOS) -->
-    <section id="education" class="py-20 md:py-28 border-t-2 border-ink">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="mb-10 reveal-up">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent font-bold block mb-2">06 // ACADEMIC &amp; CERTIFICATES</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
-            Education <span class="font-serif italic font-normal lowercase text-accent">&amp;</span> Certificates.
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-4 space-y-4 reveal-up">
-            <h3 class="font-mono text-xs uppercase tracking-widest text-ink font-bold flex items-center gap-2">
-              <i data-lucide="book-open" class="w-4 h-4 text-accent"></i>
-              <span>Formal Education</span>
-            </h3>
-            <div id="education-list" class="space-y-4"></div>
-          </div>
-
-          <div class="lg:col-span-8 space-y-4 reveal-up">
-            <h3 class="font-mono text-xs uppercase tracking-widest text-ink font-bold flex items-center gap-2">
-              <i data-lucide="award" class="w-4 h-4 text-accent"></i>
-              <span>Certifications</span>
-            </h3>
-            <div id="certifications-list" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOCIAL MEDIA -->
-    <section id="networking" class="py-20 md:py-24 border-t-2 border-ink bg-lilac/25">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="mb-10 reveal-up">
-          <span class="inline-block px-3 py-1 rounded-md bg-acid border-2 border-ink font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink mb-2 shadow-neo-sm">07 // DIGITAL CHANNELS</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
-            Find Me <span class="font-serif italic font-normal lowercase text-accent">Online.</span>
-          </h2>
-        </div>
-        <div id="networking-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="certifications-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="py-20 md:py-28 border-t-2 border-ink">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5 space-y-6 reveal-up">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent font-bold block mb-2">08 // SAY HELLO</span>
-              <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase leading-[1.02]">
-                Let's Build <span class="marker-acid">Something.</span>
-              </h2>
-            </div>
-            <div id="direct-contact-list" class="space-y-3"></div>
-          </div>
-
-          <div class="lg:col-span-7 reveal-up">
-            <div class="p-6 sm:p-8 rounded-3xl bg-surface border-2 border-ink shadow-neo">
-              <div class="flex items-center justify-between mb-5 pb-3 border-b-2 border-ink">
-                <h3 class="font-display font-bold text-xl">Kirim Pesan Langsung</h3>
-                <span class="px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold text-ink">FAST REPLY</span>
-              </div>
-
-              <form id="portfolio-contact-form" class="space-y-4" novalidate>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="contact-name" class="block font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Nama *</label>
-                    <input type="text" id="contact-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-2xl bg-canvas border-2 border-ink/25 text-ink focus:outline-none focus:border-ink" />
-                  </div>
-                  <div>
-                    <label for="contact-email" class="block font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Email *</label>
-                    <input type="email" id="contact-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl bg-canvas border-2 border-ink/25 text-ink focus:outline-none focus:border-ink" />
-                  </div>
-                </div>
-                <div>
-                  <label for="contact-subject" class="block font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Topik *</label>
-                  <input type="text" id="contact-subject" required placeholder="Kolaborasi / Diskusi" class="w-full px-4 py-3 rounded-2xl bg-canvas border-2 border-ink/25 text-ink focus:outline-none focus:border-ink" />
-                </div>
-                <div>
-                  <label for="contact-message" class="block font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Pesan *</label>
-                  <textarea id="contact-message" rows="4" required placeholder="Tulis pesan singkat Anda..." class="w-full px-4 py-3 rounded-2xl bg-canvas border-2 border-ink/25 text-ink focus:outline-none focus:border-ink resize-y"></textarea>
-                </div>
-
-                <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-sm font-medium border-2"></div>
-
-                <button type="submit" class="inline-flex items-center justify-center gap-2.5 bg-ink hover:bg-accent text-canvas font-bold px-7 py-3.5 rounded-full border-2 border-ink shadow-neo-sm hover:shadow-none transition-all">
-                  <span>Send Message</span>
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                </button>
-              </form>
-            </div>
-          </div>
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-lilac/40">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">06 // Contact</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Let's <span class="marker-acid">Connect.</span></h2>
         </div>
+        <div id="networking-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-ink text-canvas pt-14 pb-10 border-t-2 border-ink">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
-        <div>
-          <h3 id="footer-name" class="font-display font-extrabold text-2xl sm:text-3xl uppercase">RYAAS RASYID AL-FARA</h3>
-          <p id="footer-tagline" class="text-canvas/70 text-sm mt-1">Psychology Undergraduate, Student Leader &amp; Market Enthusiast — Surakarta.</p>
-        </div>
-        <button id="back-to-top-btn" type="button" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-acid text-ink hover:bg-accent hover:text-white font-mono text-xs font-bold uppercase transition-colors">
-          <span>Back to Top</span>
-          <i data-lucide="arrow-up" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p id="footer-copyright" class="font-mono text-xs text-canvas/60">© 2026 Ryaas Rasyid Al-Fara. All rights reserved.</p>
-        <div id="footer-social-links" class="flex items-center gap-3"></div>
-      </div>
+  <footer class="bg-ink text-canvas py-10 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="footer-copyright" class="font-mono text-xs text-canvas/70">© 2026 Ryaas Rasyid Al-Fara.</p>
+      <a href="#hero" class="px-4 py-2 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase hover:bg-accent hover:text-white transition-colors">Back to Top ↑</a>
     </div>
   </footer>
 
-  <!-- LIGHTBOX / DETAIL MODAL -->
-  <div id="project-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6 bg-ink/75 modal-backdrop">
-    <div class="bg-canvas text-ink w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-ink shadow-neo p-6 sm:p-8 relative">
-      <button id="close-modal-btn" type="button" aria-label="Close Modal" class="sticky top-0 float-right z-10 w-10 h-10 rounded-full bg-acid hover:bg-ink hover:text-canvas border-2 border-ink flex items-center justify-center transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- LIGHTBOX MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-ink/75 modal-backdrop">
+    <div class="bg-canvas text-ink w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-ink shadow-neo p-6 relative">
+      <button type="button" onclick="closeLightbox()" class="float-right w-9 h-9 rounded-full bg-acid hover:bg-ink hover:text-canvas border-2 border-ink flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div id="modal-content-body" class="space-y-4 clear-both pt-2"></div>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[98] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-ink text-canvas border-2 border-acid shadow-neo">
-    <span class="w-6 h-6 rounded-full bg-acid text-ink flex items-center justify-center shrink-0">
-      <i data-lucide="check" class="w-3.5 h-3.5"></i>
-    </span>
-    <span id="toast-message" class="font-mono text-xs sm:text-sm font-medium">Berhasil!</span>
-  </div>
-
-  <!-- MODAL PIN UNTUK MEMBUKA EDITOR -->
-  <div id="pin-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[100] hidden items-center justify-center px-4 bg-ink/80 modal-backdrop">
-    <div class="bg-canvas text-ink w-full max-w-xs rounded-3xl border-2 border-ink shadow-neo p-6 space-y-4">
+  <!-- HIDDEN PIN MODAL (Ctrl+E atau Klik Logo 5x) -->
+  <div id="pin-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-ink/75 modal-backdrop">
+    <div class="bg-canvas w-full max-w-xs rounded-3xl border-2 border-ink shadow-neo p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <span class="px-2.5 py-1 rounded-full bg-acid border border-ink font-mono text-[10px] font-bold uppercase tracking-wider">OWNER ACCESS</span>
-        <button id="close-pin-btn" type="button" class="w-8 h-8 rounded-full bg-surface hover:bg-ink hover:text-canvas border border-ink/20 flex items-center justify-center transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-xl">Masukkan PIN Editor</h3>
-        <p class="text-xs text-muted mt-1">Hanya pemilik yang dapat mengubah informasi &amp; foto.</p>
+        <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-acid border border-ink">Editor PIN</span>
+        <button type="button" onclick="closePinModal()" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="pin-form" class="space-y-3">
-        <input type="password" id="pin-input" inputmode="numeric" placeholder="Masukkan PIN..." required class="w-full px-4 py-3 rounded-2xl bg-surface border-2 border-ink/25 text-center font-mono text-base tracking-[0.25em] focus:outline-none focus:border-ink" />
-        <p id="pin-error" class="hidden text-xs font-mono text-accent text-center font-semibold">PIN salah, coba lagi.</p>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-ink hover:bg-accent text-canvas font-bold text-xs uppercase tracking-wider transition-colors">Buka Panel Editor</button>
+        <input type="password" id="pin-input" placeholder="Masukkan PIN (default: 1234)" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border-2 border-ink/25 focus:border-ink focus:outline-none font-mono text-sm" />
+        <p id="pin-error" class="hidden text-xs font-mono text-accent">PIN salah!</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider transition-colors">Buka Editor</button>
       </form>
     </div>
   </div>
 
-  <!-- EDITOR DRAWER (EDIT INFORMASI & TAMBAH FOTO) -->
-  <aside id="quick-editor-drawer" aria-label="Editor Informasi & Foto" class="fixed inset-y-0 right-0 z-[99] w-full max-w-md bg-canvas text-ink border-l-2 border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-5 bg-ink text-canvas flex items-center justify-between border-b border-white/15 shrink-0">
-      <div>
-        <span class="font-mono text-[10px] uppercase tracking-widest text-acid block">PORTFOLIO STUDIO</span>
-        <h2 class="font-display font-bold text-lg">Edit Informasi &amp; Foto</h2>
-      </div>
-      <button id="close-editor-btn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+  <!-- HIDDEN QUICK EDITOR DRAWER (LINK URL BASED) -->
+  <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-[105] w-full max-w-md bg-canvas border-l-2 border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-ink text-canvas flex items-center justify-between">
+      <h2 class="font-display font-bold text-base">Quick Editor (URL Mode)</h2>
+      <button type="button" onclick="closeEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
-
-    <div class="p-5 overflow-y-auto flex-1 space-y-5 text-sm">
-      <!-- Status Sinkronisasi Cloud -->
-      <div id="cloud-sync-status" class="p-3 rounded-2xl border border-ink bg-surface text-xs leading-relaxed font-medium">
-        Memeriksa koneksi cloud...
+    <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
+        <label class="font-mono font-bold uppercase block">Link Foto Profil (Hero)</label>
+        <input type="text" id="ed-hero-url" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" placeholder="https://... atau link Google Drive" />
       </div>
-
-      <!-- Info Utama -->
-      <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
-        <p class="font-mono text-xs uppercase font-bold text-ink">1. Teks Utama</p>
-        <div>
-          <label class="block text-xs text-muted mb-1">Nama Lengkap</label>
-          <input type="text" id="ed-fullname" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs" />
-        </div>
-        <div>
-          <label class="block text-xs text-muted mb-1">Tagline</label>
-          <input type="text" id="ed-tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs" />
-        </div>
-        <div>
-          <label class="block text-xs text-muted mb-1">Deskripsi Hero</label>
-          <textarea id="ed-hero-desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs text-muted mb-1">Perkenalan Singkat (About)</label>
-          <textarea id="ed-about" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs"></textarea>
-        </div>
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
+        <label class="font-mono font-bold uppercase block">Link Foto Kegiatan (About)</label>
+        <input type="text" id="ed-about-url" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" placeholder="https://... atau link Google Drive" />
       </div>
-
-      <!-- Foto Profil & Kegiatan -->
-      <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
-        <p class="font-mono text-xs uppercase font-bold text-ink">2. Foto Profil &amp; About (Link URL)</p>
-        <div class="space-y-1.5">
-          <label class="block text-xs text-muted">Link Foto Profil (Hero)</label>
-          <input type="url" id="ed-hero-url" placeholder="https://... atau link Google Drive" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs focus:outline-none focus:border-ink" />
-        </div>
-        <div class="space-y-1.5">
-          <label class="block text-xs text-muted">Link Foto Kegiatan (About)</label>
-          <input type="url" id="ed-about-url" placeholder="https://... atau link Google Drive" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs focus:outline-none focus:border-ink" />
-        </div>
-        <p class="text-[10px] font-mono text-muted">Tips: Bisa pakai link Google Drive (pastikan akses "Siapa saja yang memiliki link"), Postimages, Imgur, atau ImgBB.</p>
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
+        <label class="font-mono font-bold uppercase block">Nama Lengkap</label>
+        <input type="text" id="ed-name" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
+        <label class="font-mono font-bold uppercase block pt-1">Tagline</label>
+        <input type="text" id="ed-tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
       </div>
-        <div class="space-y-2">
-          <label class="block text-xs text-muted">Foto Kegiatan (About)</label>
-          <input type="file" id="ed-about-file" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-ink file:bg-acid file:text-ink file:font-semibold" />
-        </div>
-      </div>
-
-      <!-- Pengalaman & Moments -->
-      <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
         <div class="flex items-center justify-between">
-          <p class="font-mono text-xs uppercase font-bold text-ink">3. Pengalaman &amp; Foto</p>
-          <button type="button" onclick="addNewExperienceCard()" class="px-3 py-1 rounded-lg bg-acid text-ink border border-ink font-mono text-[11px] font-bold hover:bg-accent hover:text-white transition-colors">+ Tambah Kartu</button>
+          <span class="font-mono font-bold uppercase">Slide Experience &amp; Moments</span>
+          <button type="button" onclick="addEditorGalleryCard()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono font-bold">+ Tambah</button>
         </div>
-        <div id="ed-gallery-list" class="space-y-3"></div>
+        <p class="text-[11px] text-muted">Isi 1 link foto per baris agar otomatis jadi slide.</p>
+        <div id="ed-gallery-list" class="space-y-3 pt-1"></div>
       </div>
     </div>
-
-    <div class="p-4 bg-surface border-t-2 border-ink flex gap-2 shrink-0">
-      <button id="save-editor-btn" type="button" class="flex-1 py-3 rounded-xl bg-ink hover:bg-accent text-canvas font-bold text-xs uppercase tracking-wider transition-colors">Simpan &amp; Sync</button>
-      <button id="download-html-btn" type="button" class="flex-1 py-3 rounded-xl bg-acid hover:bg-acid/80 text-ink border border-ink font-bold text-xs uppercase tracking-wider transition-colors">Download HTML</button>
+    <div class="p-4 bg-surface border-t-2 border-ink flex gap-2">
+      <button type="button" onclick="applyEditor()" class="flex-1 py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase">Terapkan</button>
+      <button type="button" onclick="downloadHtml()" class="flex-1 py-2.5 rounded-xl bg-acid border border-ink text-ink font-bold text-xs uppercase">Download HTML</button>
     </div>
   </aside>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged,
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      collection,
-      setDoc,
-      deleteDoc,
-      onSnapshot,
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[115] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 px-5 py-3 rounded-2xl bg-ink text-acid border-2 border-acid font-mono text-xs font-bold shadow-neo">
+    <span id="toast-msg">Berhasil!</span>
+  </div>
 
-    const OWNER_EMAIL = "rasyidalfr@gmail.com";
-    const CUSTOM_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyAaIEf-iQhkOd4YfvXpwEz_WnyJCVYJPDM",
-      authDomain: "portofolio-1e8ad.firebaseapp.com",
-      projectId: "portofolio-1e8ad",
-      storageBucket: "portofolio-1e8ad.firebasestorage.app",
-      messagingSenderId: "1002737607294",
-      appId: "1:1002737607294:web:2e519a4ea71e1cab87ae2f"
-    };
+  <script>
+    const EDITOR_PIN = "1234";
 
     const PORTFOLIO_CONFIG = {
       personal: {
         fullName: "Ryaas Rasyid Al-Fara",
         brandInitials: "RYAAS RASYID",
         location: "Surakarta, ID",
+        tagline: "Psychology Undergraduate, Student Leader & Market Enthusiast",
         shortDescription: "Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, riset kompetisi ilmiah, serta eksplorasi pasar modal.",
         aboutNarrative: "Saya Ryaas Rasyid Al-Fara, mahasiswa Psikologi Universitas Tiga Serangkai, Surakarta. Aktif memimpin HIMAPSI, terlibat di BEM, KSPM, riset PKM, serta mendalami pasar modal dan wirausaha kuliner.",
-        personalStatement: "Kepemimpinan sejati lahir saat kita berani memikul tanggung jawab, memahami manusia dengan empati, dan mengeksekusi amanah dengan tulus.",
-        tagline: "Psychology Undergraduate, Student Leader & Market Enthusiast",
-        profileImage: "https://placehold.co/800x1000/EFECE6/111111?text=RYAAS+RASYID",
-        secondaryImage: "https://placehold.co/900x620/111111/F7F6F2?text=FOTO+KEGIATAN",
-        heroPovs: {
-          leader: {
-            pill: "01 // STUDENT LEADER",
-            role: "Ketua HIMAPSI & PSDM BEM",
-            desc: "Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, kaderisasi BEM, serta kolaborasi lintas organisasi.",
-            pillColor: "bg-acid"
-          },
-          psych: {
-            pill: "02 // PSYCHOLOGY & RESEARCH",
-            role: "S1 Psikologi & Tim Riset PKM",
-            desc: "Mengobservasi dinamika perilaku manusia, menyusun riset kompetisi nasional (PKM-VGK, PPK Ormawa), dan fasilitator komunitas.",
-            pillColor: "bg-lilac"
-          },
-          trader: {
-            pill: "03 // CAPITAL MARKET",
-            role: "Bendahara KSPM & Equity Trader",
-            desc: "Mendalami literasi pasar modal dan mengeksekusi 53+ transaksi saham terukur dengan disiplin manajemen risiko & kontrol emosi.",
-            pillColor: "bg-accent text-white"
-          }
-        },
-        mindsetLenses: {
-          psychology: { title: "Empati & Observasi Perilaku", desc: "Memahami motif di balik tindakan manusia untuk membangun komunikasi tim yang sehat." },
-          leadership: { title: "Kepemimpinan Kolaboratif", desc: "Menyelaraskan visi pengurus organisasi dan mengeksekusi program kerja secara terukur." },
-          market: { title: "Disiplin Risiko & Pasar Modal", desc: "Menggabungkan analisis teknikal pasar modal dengan kontrol emosi agar keputusan tetap objektif." }
-        }
+        profileImage: "https://placehold.co/800x1000/F0EBE0/132A23?text=RYAAS+RASYID",
+        secondaryImage: "https://placehold.co/900x675/132A23/FAF7F0?text=FOTO+KEGIATAN",
       },
       social: {
-        linkedin: { label: "LinkedIn", handle: "ryaas-rasyid-al-fara", url: "https://www.linkedin.com/in/ryaas-rasyid-al-fara-a0099238a", desc: "Koneksi profesional & rekam jejak organisasi." },
-        instagram: { label: "Instagram", handle: "@rrasyiddalfr", url: "https://www.instagram.com/rrasyiddalfr", desc: "Dokumentasi aktivitas organisasi & keseharian." },
-        email: { label: "Email", address: "rasyidalfr@gmail.com", url: "mailto:rasyidalfr@gmail.com", desc: "Komunikasi formal & kolaborasi kegiatan." },
-        whatsapp: { label: "WhatsApp", displayNumber: "+62 851-7531-1380", url: "https://wa.me/6285175311380", desc: "Diskusi cepat & koordinasi langsung." }
+        linkedin: { label: "LinkedIn", handle: "ryaas-rasyid-al-fara", url: "https://www.linkedin.com/in/ryaas-rasyid-al-fara-a0099238a", icon: "fa-brands fa-linkedin-in", cls: "linkedin" },
+        instagram: { label: "Instagram", handle: "@rrasyiddalfr", url: "https://www.instagram.com/rrasyiddalfr", icon: "fa-brands fa-instagram", cls: "instagram" },
+        whatsapp: { label: "WhatsApp", handle: "+62 851-7531-1380", url: "https://wa.me/6285175311380", icon: "fa-brands fa-whatsapp", cls: "whatsapp" },
+        email: { label: "Email", address: "rasyidalfr@gmail.com", handle: "rasyidalfr@gmail.com", url: "mailto:rasyidalfr@gmail.com", icon: "fa-solid fa-envelope", cls: "" },
       },
       experiences: [
-        { period: "2026 – NOW", role: "Ketua Himpunan Mahasiswa Psikologi (HIMAPSI)", organization: "Universitas Tiga Serangkai", type: "Leadership", description: "Memimpin arah strategis himpunan mahasiswa Psikologi dan mengoordinasikan program kerja akademik maupun kemahasiswaan." },
-        { period: "2026 – NOW", role: "Anggota Divisi PSDM", organization: "BEM Universitas Tiga Serangkai", type: "Organization", description: "Merancang program kaderisasi dan pengembangan kapasitas soft skill mahasiswa tingkat universitas." },
-        { period: "2026 – NOW", role: "Divisi Bendahara", organization: "Kewirausahaan & KSPM", type: "Finance", description: "Mengelola pencatatan arus kas dan mendukung kegiatan literasi investasi pasar modal di kampus." },
-        { period: "2026 – NOW", role: "Tim Riset Kampus & Sponsorship", organization: "Kompetisi Nasional (PKM, P2MW, PPK ORMAWA)", type: "Research", description: "Menyusun riset kompetisi ilmiah nasional dan menjalin kemitraan sponsorship kegiatan mahasiswa." },
-        { period: "2026 – NOW", role: "Trainer Komunitas", organization: "Komunitas Mumpung Jadi Mahasiswa", type: "Community", description: "Fasilitator sesi pengembangan diri dan manajemen perkuliahan bagi mahasiswa." }
+        { period: "2026 – NOW", role: "Ketua HIMAPSI", organization: "Universitas Tiga Serangkai", type: "Leadership", description: "Memimpin arah strategis himpunan mahasiswa Psikologi dan mengoordinasikan program kerja." },
+        { period: "2026 – NOW", role: "Anggota Divisi PSDM", organization: "BEM Universitas Tiga Serangkai", type: "Organization", description: "Merancang program kaderisasi dan pengembangan kapasitas mahasiswa." },
+        { period: "2026 – NOW", role: "Divisi Bendahara", organization: "KSPM & Kewirausahaan", type: "Finance", description: "Mengelola arus kas dan mendukung literasi pasar modal kampus." },
+        { period: "2026 – NOW", role: "Tim Riset & Sponsorship", organization: "PKM, P2MW, PPK ORMAWA", type: "Research", description: "Menyusun riset kompetisi ilmiah nasional dan kemitraan kegiatan." },
       ],
       gallery: [
         {
@@ -786,141 +425,52 @@
           year: "2026",
           location: "Surakarta",
           images: [
-            "https://placehold.co/960x640/EFECE6/0E0E10?text=SOLO+MENARI+1",
-            "https://placehold.co/960x640/D4FF33/0E0E10?text=SOLO+MENARI+2",
-            "https://placehold.co/960x640/E6E2D6/0E0E10?text=SOLO+MENARI+3"
+            "https://placehold.co/800x600/F0EBE0/132A23?text=SOLO+MENARI+1",
+            "https://placehold.co/800x600/CBE3D8/132A23?text=SOLO+MENARI+2"
           ],
           caption: "Bertugas sebagai relawan lapangan dalam perhelatan budaya tahunan Solo Menari 2026."
         },
         {
           id: "gal-2",
-          title: "FESTARA & FESPIN XIII 2026",
+          title: "FESTARA & FESPIN XIII",
           category: "Volunteer",
           year: "2026",
           location: "Surakarta",
           images: [
-            "https://placehold.co/960x640/E6E2D6/0E0E10?text=FESTARA+%26+FESPIN+1",
-            "https://placehold.co/960x640/C7B8FF/0E0E10?text=FESTARA+%26+FESPIN+2"
+            "https://placehold.co/800x600/F2B84B/132A23?text=FESTARA+1",
+            "https://placehold.co/800x600/F0EBE0/132A23?text=FESTARA+2"
           ],
-          caption: "Mendukung koordinasi peserta dan kelancaran operasional acara festival tingkat nasional."
+          caption: "Mendukung koordinasi peserta dan kelancaran operasional festival tingkat nasional."
         },
         {
           id: "gal-3",
-          title: "Sarasehan Pendhapi Balai Kota",
-          category: "Volunteer",
+          title: "Sarasehan Balai Kota",
+          category: "Event",
           year: "2026",
-          location: "Balai Kota Surakarta",
+          location: "Pendhapi Balai Kota",
           images: [
-            "https://placehold.co/960x640/C7B8FF/0E0E10?text=SARASEHAN+1",
-            "https://placehold.co/960x640/EFECE6/0E0E10?text=SARASEHAN+2"
+            "https://placehold.co/800x600/CBE3D8/132A23?text=SARASEHAN+1",
+            "https://placehold.co/800x600/132A23/FAF7F0?text=SARASEHAN+2"
           ],
           caption: "Mengelola registrasi dan distribusi sertifikat peserta sarasehan di Pendhapi Balai Kota."
         }
       ],
       skills: [
-        { category: "Leadership", icon: "users", summary: "Memimpin himpunan mahasiswa, mengelola tim lintas divisi, dan kaderisasi.", items: ["Organizational Leadership", "Team Coordination", "Event Management", "Budgeting"] },
-        { category: "Psychology", icon: "brain", summary: "Observasi perilaku manusia dan penyusunan proposal riset kompetisi.", items: ["Behavioral Observation", "Qualitative Interview", "PKM & PPK ORMAWA", "Active Listening"] },
-        { category: "Capital Market", icon: "trending-up", summary: "Analisis instrumen investasi saham serta manajemen risiko transaksi.", items: ["Equity Investing", "Technical Observation", "Risk Management", "MSME Operations"] }
-      ],
-      projects: [
-        {
-          id: "proj-1",
-          title: "Proyek PKM-VGK (Video Gagasan Konstruktif)",
-          category: "Research",
-          year: "2026",
-          thumbnail: "https://placehold.co/960x640/1F1F1F/F7F6F2?text=PKM-VGK+PROJECT",
-          shortDescription: "Perancangan konsep gagasan futuristik konstruktif dan produksi video hingga sidang PKP2.",
-          fullDescription: "Mengelola tahapan produksi proyek Program Kreativitas Mahasiswa bidang Video Gagasan Konstruktif (PKM-VGK) mulai dari penyusunan naskah, koordinasi pengambilan gambar, wawancara, hingga sidang PKP2.",
-          tools: ["Riset Konsep", "Produksi Video", "PKP2"],
-          deliverables: ["Video Karya PKM-VGK", "Laporan Kemajuan & Akhir"]
-        },
-        {
-          id: "proj-2",
-          title: "Kompetisi Trading — Tim Cacing Kremi",
-          category: "Capital Market",
-          year: "2026",
-          thumbnail: "https://placehold.co/960x640/2B2623/FF4D29?text=TRADING+COMPETITION",
-          shortDescription: "Partisipasi aktif dalam kompetisi pasar modal dengan mengeksekusi lebih dari 53 transaksi terukur.",
-          fullDescription: "Melakukan analisis pergerakan harga, penentuan titik masuk dan keluar, serta pengelolaan psikologi trading dan manajemen risiko dalam 53 transaksi aktif.",
-          tools: ["TradingView", "Stockbit", "IPOT"],
-          deliverables: ["53 Eksekusi Transaksi", "Evaluasi Portofolio"]
-        }
-      ],
-      education: [
-        { period: "2025 – Sekarang", institution: "Universitas Tiga Serangkai, Surakarta", degree: "S1 Program Studi Psikologi", notes: "Aktif sebagai Ketua HIMAPSI, PSDM BEM, bendahara KSPM, dan Tim Riset Kampus." },
-        { period: "Pendidikan Menengah", institution: "Sekolah Menengah Atas (SMA)", degree: "Peminatan IPA & Olahraga", notes: "Koordinator Bidang Kualitas Jasmani, Kesehatan & Gizi OSIS." }
+        { category: "Leadership", icon: "users", items: ["Team Coordination", "Event Management", "Budgeting"] },
+        { category: "Psychology & Research", icon: "brain", items: ["Behavioral Observation", "Qualitative Interview", "PKM & PPK ORMAWA"] },
+        { category: "Capital Market", icon: "trending-up", items: ["Equity Investing", "Technical Analysis", "Risk Management"] },
       ],
       certifications: [
-        {
-          year: "2026",
-          title: "Sekolah Pasar Modal (SPM)",
-          issuer: "KP BEI Jawa Tengah 2 & Madiun Raya",
-          type: "Capital Market",
-          image: "https://placehold.co/800x560/EFECE6/0E0E10?text=SERTIFIKAT+SPM+BEI"
-        },
-        {
-          year: "2026",
-          title: "Kuliah Umum Sofdohian Academy #3",
-          issuer: "Tiga Serangkai Smart Office",
-          type: "Workshop",
-          image: "https://placehold.co/800x560/E6E2D6/0E0E10?text=SERTIFIKAT+SOFDOHIAN+%233"
-        },
-        {
-          year: "2026",
-          title: "Smart Money On Tour — Solo",
-          issuer: "Praktisi Pasar Modal Surakarta",
-          type: "Gathering",
-          image: "https://placehold.co/800x560/C7B8FF/0E0E10?text=SERTIFIKAT+SMART+MONEY"
-        },
-        {
-          year: "2026",
-          title: "IPOT Starter Class Bootcamp",
-          issuer: "Indo Premier Sekuritas",
-          type: "Bootcamp",
-          image: "https://placehold.co/800x560/D4FF33/0E0E10?text=SERTIFIKAT+IPOT+BOOTCAMP"
-        }
-      ]
+        { year: "2026", title: "Sekolah Pasar Modal (SPM)", issuer: "KP BEI Jawa Tengah 2", image: "https://placehold.co/800x560/F0EBE0/132A23?text=SERTIFIKAT+SPM" },
+        { year: "2026", title: "Sofdohian Academy #3", issuer: "Tiga Serangkai Smart Office", image: "https://placehold.co/800x560/CBE3D8/132A23?text=SOFDOHIAN+ACADEMY" },
+        { year: "2026", title: "Smart Money On Tour", issuer: "Praktisi Pasar Modal Solo", image: "https://placehold.co/800x560/F2B84B/132A23?text=SMART+MONEY" },
+        { year: "2026", title: "IPOT Starter Bootcamp", issuer: "Indo Premier Sekuritas", image: "https://placehold.co/800x560/132A23/FAF7F0?text=IPOT+BOOTCAMP" },
+      ],
     };
-
-    let cardSlideIdx = [];
-    let cardSlideTimers = [];
-    let toastTimer = null;
-
-    /* =========================================================================
-       CLOUD STORAGE (REAL-TIME CROSS-DEVICE SYNC)
-       ========================================================================= */
-    const appId = typeof __app_id !== "undefined" ? __app_id : "ryaas-portfolio-v1";
-    let db = null;
-    let auth = null;
-    let isCloudReady = false;
-    let isOwnerAuthenticated = false;
-    let hasCloudGallery = false;
-
-    function updateCloudStatusBadge(mode, text) {
-      const el = document.getElementById("cloud-sync-status");
-      if (!el) return;
-      el.className = "p-3 rounded-2xl border text-xs leading-relaxed font-medium";
-      if (mode === "connected") {
-        el.classList.add("bg-acid/45", "border-ink", "text-ink");
-      } else if (mode === "error") {
-        el.classList.add("bg-accent/15", "border-accent", "text-accent");
-      } else {
-        el.classList.add("bg-lilac/30", "border-ink", "text-ink");
-      }
-      el.innerHTML = text;
-    }
-
-    function getStateDocRef(docName) {
-      return doc(db, "artifacts", appId, "public", "data", "portfolio_state", docName);
-    }
-
-    function getGalleryColRef() {
-      return collection(db, "artifacts", appId, "public", "data", "portfolio_gallery");
-    }
 
     function normalizeImageUrl(url) {
       if (!url) return "";
-      const clean = String(url).trim();
+      const clean = url.trim();
       const driveMatch =
         clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
         clean.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
@@ -931,256 +481,173 @@
       return clean;
     }
 
-    async function compressImageSafe(file) {
-      const renderCanvas = (img, maxWidth, quality) => {
-        const scale = Math.min(1, maxWidth / img.width);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL("image/jpeg", quality);
-      };
-
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Gagal membaca file"));
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Format gambar tidak didukung"));
-          img.onload = () => {
-            let result = renderCanvas(img, 760, 0.72);
-            if (result.length > 700000) result = renderCanvas(img, 580, 0.58);
-            if (result.length > 850000) result = renderCanvas(img, 460, 0.48);
-            resolve(result);
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+    function escapeHtmlAttr(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    async function initCloudStorage() {
-      try {
-        const app = initializeApp(CUSTOM_FIREBASE_CONFIG);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        isCloudReady = true;
-
-        onAuthStateChanged(auth, (user) => {
-          if (user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase()) {
-            isOwnerAuthenticated = true;
-            updateCloudStatusBadge("connected", `<strong>Cloud Sync Aktif (${user.email}):</strong> Perubahan foto &amp; teks langsung tersinkron ke semua perangkat.`);
-          } else {
-            isOwnerAuthenticated = false;
-            updateCloudStatusBadge("local", `<strong>Cloud Sync Siap:</strong> Foto dari cloud otomatis tampil di semua perangkat.`);
-          }
-        });
-
-        // Sinkronisasi teks utama dari Firestore ke semua perangkat
-        onSnapshot(getStateDocRef("text_config"), (snapshot) => {
-          if (!snapshot.exists()) return;
-          const data = snapshot.data();
-          if (data.personal) Object.assign(PORTFOLIO_CONFIG.personal, data.personal);
-          if (typeof data.galleryInitialized === "boolean") hasCloudGallery = data.galleryInitialized;
-          hydrateAll();
-        }, (err) => console.error("Sync text_config error:", err));
-
-        // Sinkronisasi Foto Profil (Hero)
-        onSnapshot(getStateDocRef("hero_photo"), (snapshot) => {
-          if (snapshot.exists() && snapshot.data().image) {
-            PORTFOLIO_CONFIG.personal.profileImage = snapshot.data().image;
-            const heroImg = document.getElementById("hero-profile-img");
-            if (heroImg) heroImg.src = normalizeImageUrl(snapshot.data().image);
-          }
-        }, (err) => console.error("Sync hero_photo error:", err));
-
-        // Sinkronisasi Foto Kegiatan (About)
-        onSnapshot(getStateDocRef("about_photo"), (snapshot) => {
-          if (snapshot.exists() && snapshot.data().image) {
-            PORTFOLIO_CONFIG.personal.secondaryImage = snapshot.data().image;
-            const aboutImg = document.getElementById("about-secondary-img");
-            if (aboutImg) aboutImg.src = normalizeImageUrl(snapshot.data().image);
-          }
-        }, (err) => console.error("Sync about_photo error:", err));
-
-        // Sinkronisasi Galeri Pengalaman (mendukung format array images maupun single image)
-        onSnapshot(getGalleryColRef(), (snapshot) => {
-          if (!snapshot.empty || hasCloudGallery) {
-            PORTFOLIO_CONFIG.gallery = snapshot.docs
-              .map((d) => {
-                const item = d.data();
-                if (!item.images && item.image) item.images = [item.image];
-                return item;
-              })
-              .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-            renderGalleryCards();
-            if (window.lucide) window.lucide.createIcons();
-          }
-        }, (err) => console.error("Sync gallery error:", err));
-      } catch (err) {
-        console.error("Inisialisasi Firebase gagal:", err);
-        updateCloudStatusBadge("error", `<strong>Koneksi Firebase Gagal:</strong> ${err.message}`);
-      }
-    }
-
-    async function saveTextConfigToCloud() {
-      if (!db || !isCloudReady) return false;
-      const { profileImage, secondaryImage, heroPovs, mindsetLenses, ...textOnlyPersonal } = PORTFOLIO_CONFIG.personal;
-      await setDoc(getStateDocRef("text_config"), {
-        personal: textOnlyPersonal,
-        galleryInitialized: hasCloudGallery,
-        updatedAt: new Date().toISOString(),
-      }, { merge: true });
-      return true;
-    }
-
-    async function savePhotoDocToCloud(docName, imageData) {
-      if (!db || !isCloudReady) return false;
-      await setDoc(getStateDocRef(docName), {
-        image: imageData,
-        updatedAt: new Date().toISOString(),
-      }, { merge: true });
-      return true;
-    }
-
-    async function saveAllGalleryToCloud() {
-      if (!db || !isCloudReady) return false;
-      hasCloudGallery = true;
-      await saveTextConfigToCloud();
-      await Promise.all(
-        PORTFOLIO_CONFIG.gallery.map((item, idx) =>
-          setDoc(doc(getGalleryColRef(), item.id), {
-            ...item,
-            image: (item.images && item.images[0]) || item.image || "",
-            order: idx,
-            updatedAt: new Date().toISOString(),
-          }, { merge: true })
-        )
-      );
-      return true;
-    }
-
+    let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById("toast-notification");
-      const msgEl = document.getElementById("toast-message");
-      if (!toast || !msgEl) return;
+      const el = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-msg");
+      if (!el || !msgEl) return;
       msgEl.textContent = msg;
-      toast.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+      el.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
-      }, 3000);
+      toastTimer = setTimeout(() => el.classList.add("translate-y-24", "opacity-0", "pointer-events-none"), 2800);
     }
 
-    function copyToClipboard(text, successMsg) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg || `Disalin: ${text}`));
-        } else {
-          const t = document.createElement("textarea");
-          t.value = text;
-          document.body.appendChild(t);
-          t.select();
-          document.execCommand("copy");
-          document.body.removeChild(t);
-          showToast(successMsg || `Disalin: ${text}`);
-        }
-      } catch {
-        showToast(text);
+    function copyToClipboard(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg || "Disalin!")).catch(() => showToast(text));
+      } else {
+        const t = document.createElement("textarea");
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        document.body.removeChild(t);
+        showToast(msg || "Disalin!");
       }
     }
 
-    function openLightbox(title, imgSrc, meta, desc) {
-      const modal = document.getElementById("project-modal");
-      const body = document.getElementById("modal-content-body");
-      if (!modal || !body) return;
-      body.innerHTML = `
-        <span class="inline-block px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold uppercase">${meta}</span>
-        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">${title}</h3>
-        <div class="rounded-2xl overflow-hidden border-2 border-ink bg-surface">
-          <img src="${imgSrc}" alt="${title}" class="w-full max-h-[60vh] object-contain mx-auto" />
+    function hydrateAll() {
+      const { personal, social, experiences, skills, certifications } = PORTFOLIO_CONFIG;
+      document.title = `${personal.fullName} — Portfolio`;
+      document.getElementById("nav-brand-name").textContent = personal.brandInitials;
+      document.getElementById("hero-location").textContent = personal.location;
+      const nameParts = personal.fullName.trim().split(/\s+/);
+      const last = nameParts.length > 1 ? nameParts.pop() : "";
+      document.getElementById("hero-full-name").innerHTML = last ? `${nameParts.join(" ")} <span class="marker-acid">${last}</span>` : personal.fullName;
+      document.getElementById("hero-tagline").textContent = personal.tagline;
+      document.getElementById("hero-description").textContent = personal.shortDescription;
+      document.getElementById("about-intro-text").textContent = personal.aboutNarrative;
+      document.getElementById("hero-profile-img").src = normalizeImageUrl(personal.profileImage);
+      document.getElementById("about-secondary-img").src = normalizeImageUrl(personal.secondaryImage);
+      document.getElementById("footer-copyright").textContent = `© ${new Date().getFullYear()} ${personal.fullName}.`;
+
+      const socials = Object.values(social);
+      document.getElementById("hero-social-links").innerHTML = socials.map(s => `
+        <a href="${s.url}" ${s.label !== "Email" ? 'target="_blank" rel="noopener noreferrer"' : ""} data-cursor="OPEN" aria-label="${s.label}" class="w-10 h-10 rounded-xl bg-canvas hover:bg-acid border-2 border-ink flex items-center justify-center shadow-neo-sm hover:shadow-none transition-all">
+          <i class="${s.icon} social-brand-icon ${s.cls}"></i>
+        </a>
+      `).join("");
+
+      document.getElementById("experience-list").innerHTML = experiences.map((exp, i) => `
+        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-lilac/25 transition-colors">
+          <div class="flex items-start gap-4">
+            <span class="font-display font-bold text-2xl text-accent">0${i + 1}</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-ink text-acid font-mono text-[10px] font-bold">${exp.period}</span>
+                <span class="px-2 py-0.5 rounded bg-lilac border border-ink font-mono text-[10px] font-bold">${exp.type}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg">${exp.role}</h3>
+              <p class="text-xs font-semibold text-muted mb-1">${exp.organization}</p>
+              <p class="text-sm text-muted/90">${exp.description}</p>
+            </div>
+          </div>
         </div>
-        <p class="text-sm sm:text-base text-muted leading-relaxed">${desc}</p>
-      `;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
+      `).join("");
+
+      document.getElementById("skills-grid").innerHTML = skills.map((g, idx) => `
+        <div class="p-6 rounded-3xl ${idx === 1 ? "bg-ink text-canvas" : "bg-canvas text-ink"} border-2 border-ink shadow-neo-sm">
+          <div class="w-11 h-11 rounded-xl bg-acid text-ink border-2 border-ink flex items-center justify-center mb-4">
+            <i data-lucide="${g.icon}" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-3">${g.category}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${g.items.map(item => `<span class="px-3 py-1 rounded-lg ${idx === 1 ? "bg-white/10 text-canvas" : "bg-surface text-ink border border-ink/15"} text-xs font-medium">${item}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("certifications-list").innerHTML = certifications.map((c, idx) => `
+        <article onclick="openCertLightbox(${idx})" data-cursor="ZOOM" class="group cursor-pointer bg-canvas rounded-3xl border-2 border-ink overflow-hidden shadow-neo-sm hover:-translate-y-1 transition-all flex flex-col">
+          <div class="aspect-[16/11] bg-surface border-b-2 border-ink overflow-hidden">
+            <img src="${normalizeImageUrl(c.image)}" alt="${escapeHtmlAttr(c.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-4">
+            <span class="font-mono text-[10px] font-bold text-accent">${c.year}</span>
+            <h3 class="font-display font-bold text-base text-ink mt-0.5">${c.title}</h3>
+            <p class="text-xs text-muted mt-1">${c.issuer}</p>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("networking-cards-grid").innerHTML = socials.map(s => `
+        <a href="${s.url}" ${s.label !== "Email" ? 'target="_blank" rel="noopener noreferrer"' : ""} data-cursor="OPEN" class="group p-5 rounded-3xl bg-canvas hover:bg-ink hover:text-canvas border-2 border-ink shadow-neo-sm transition-all flex flex-col justify-between min-h-[160px]">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-acid text-ink border-2 border-ink flex items-center justify-center">
+              <i class="${s.icon} social-brand-icon ${s.cls}"></i>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:text-acid"></i>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-display font-bold text-lg">${s.label}</h3>
+            <p class="font-mono text-xs text-accent group-hover:text-acid truncate">${s.handle}</p>
+          </div>
+        </a>
+      `).join("");
+
+      renderGalleryCards();
+      if (window.lucide) window.lucide.createIcons();
     }
 
-    function closeModal() {
-      const modal = document.getElementById("project-modal");
-      if (!modal) return;
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.style.overflow = "";
-    }
-
-    /* CAROUSEL SLIDE PER KARTU PENGALAMAN (VOLUNTEER & MOMENTS) */
+    let cardSlideTimers = [];
     function renderGalleryCards() {
       const grid = document.getElementById("volunteer-gallery-grid");
-      const items = PORTFOLIO_CONFIG.gallery;
       if (!grid) return;
 
-      cardSlideIdx = items.map(() => 0);
+      cardSlideTimers.forEach(t => clearInterval(t));
+      cardSlideTimers = [];
 
+      const items = PORTFOLIO_CONFIG.gallery || [];
       grid.innerHTML = items.map((item, cardIdx) => {
-        const imgs = item.images || [item.image];
-        const hasMulti = imgs.length > 1;
+        const imgs = (item.images && item.images.length) ? item.images : [item.image || "https://placehold.co/800x600/F0EBE0/132A23?text=MOMENT"];
+        const hasMultiple = imgs.length > 1;
         return `
-          <article class="bg-canvas border-2 border-ink rounded-3xl shadow-neo overflow-hidden flex flex-col">
-            <div class="relative bg-ink aspect-[4/3] overflow-hidden select-none" id="gal-viewport-${cardIdx}">
-              <div id="gal-track-${cardIdx}" class="flex h-full transition-transform duration-500 ease-out">
-                ${imgs.map((src, imgIdx) => `
-                  <div class="w-full h-full shrink-0 cursor-zoom-in" data-cursor="ZOOM" onclick="zoomGalleryCard(${cardIdx})">
-                    <img src="${src}" alt="${item.title} ${imgIdx + 1}" class="w-full h-full object-cover" />
-                  </div>
+          <article class="group bg-canvas rounded-3xl border-2 border-ink shadow-neo-sm overflow-hidden flex flex-col">
+            <div id="gal-viewport-${cardIdx}" class="relative aspect-[4/3] bg-surface border-b-2 border-ink overflow-hidden select-none">
+              <div id="gal-track-${cardIdx}" class="flex w-full h-full transition-transform duration-500 ease-out" data-index="0" data-count="${imgs.length}">
+                ${imgs.map((src, sIdx) => `
+                  <img
+                    src="${normalizeImageUrl(src)}"
+                    alt="${escapeHtmlAttr(item.title)} ${sIdx + 1}"
+                    onclick="openGalleryLightbox('${item.id}', ${sIdx})"
+                    data-cursor="ZOOM"
+                    onerror="this.src='https://placehold.co/800x600/F0EBE0/132A23?text=FOTO+TIDAK+TERSEDIA'"
+                    class="w-full h-full object-cover shrink-0 cursor-pointer"
+                  />
                 `).join("")}
               </div>
-
-              ${hasMulti ? `
-                <button type="button" onclick="stepCardSlide(${cardIdx}, -1)" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-canvas/90 hover:bg-acid text-ink border-2 border-ink flex items-center justify-center shadow-neo-sm transition-colors z-10">
+              ${hasMultiple ? `
+                <button type="button" onclick="stepCardSlide(${cardIdx}, -1)" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-canvas/90 hover:bg-acid border-2 border-ink text-ink flex items-center justify-center shadow-neo-sm">
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
-                <button type="button" onclick="stepCardSlide(${cardIdx}, 1)" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-canvas/90 hover:bg-acid text-ink border-2 border-ink flex items-center justify-center shadow-neo-sm transition-colors z-10">
+                <button type="button" onclick="stepCardSlide(${cardIdx}, 1)" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-canvas/90 hover:bg-acid border-2 border-ink text-ink flex items-center justify-center shadow-neo-sm">
                   <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
-                <span id="gal-counter-${cardIdx}" class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-ink/80 text-acid border border-white/25 font-mono text-[10px] font-bold z-10">
-                  1 / ${imgs.length}
-                </span>
+                <span id="gal-counter-${cardIdx}" class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-ink/85 text-acid font-mono text-[10px] font-bold">1 / ${imgs.length}</span>
+                <div id="gal-dots-${cardIdx}" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink/55 backdrop-blur-sm">
+                  ${imgs.map((_, dIdx) => `
+                    <button type="button" onclick="setCardSlide(${cardIdx}, ${dIdx})" aria-label="Slide ${dIdx + 1}" class="gal-dot w-2 h-2 rounded-full transition-all ${dIdx === 0 ? "bg-acid w-4" : "bg-canvas/60"}"></button>
+                  `).join("")}
+                </div>
               ` : ""}
-
-              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded bg-acid text-ink border border-ink font-mono text-[10px] font-bold uppercase z-10">
-                ${item.category}
-              </span>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-acid text-ink border border-ink font-mono text-[10px] font-bold uppercase">${item.category || "Experience"}</span>
             </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-              <div>
-                ${hasMulti ? `
-                  <div class="flex items-center justify-center gap-1.5 mb-3">
-                    ${imgs.map((_, dotIdx) => `
-                      <button type="button" onclick="setCardSlide(${cardIdx}, ${dotIdx})" aria-label="Foto ${dotIdx + 1}" id="gal-dot-${cardIdx}-${dotIdx}" class="h-2 rounded-full border border-ink transition-all ${dotIdx === 0 ? "w-5 bg-acid" : "w-2 bg-surface"}"></button>
-                    `).join("")}
-                  </div>
-                ` : ""}
-                <p class="font-mono text-[11px] text-accent font-bold mb-0.5">${item.location} • ${item.year}</p>
-                <h3 class="font-display font-bold text-lg text-ink mb-1">${item.title}</h3>
-                <p class="text-xs text-muted leading-relaxed">${item.caption}</p>
-              </div>
+            <div class="p-5">
+              <p class="font-mono text-[11px] text-accent font-bold mb-1">${item.location || "Surakarta"} • ${item.year || "2026"}</p>
+              <h3 class="font-display font-bold text-lg text-ink mb-1.5">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.caption || ""}</p>
             </div>
           </article>
         `;
       }).join("");
 
-      // Bersihkan timer lama sebelum membuat timer baru
-      cardSlideTimers.forEach(t => clearInterval(t));
-      cardSlideTimers = [];
-
-      // Auto-slide & swipe support per card
       items.forEach((item, cardIdx) => {
         const vp = document.getElementById(`gal-viewport-${cardIdx}`);
-        const imgs = item.images || [item.image];
+        const imgs = (item.images && item.images.length) ? item.images : [item.image];
         if (!vp) return;
 
         let startX = 0;
@@ -1195,568 +662,223 @@
           let isPaused = false;
           vp.addEventListener("mouseenter", () => { isPaused = true; });
           vp.addEventListener("mouseleave", () => { isPaused = false; });
-
           const timer = setInterval(() => {
             if (!isPaused) stepCardSlide(cardIdx, 1);
           }, 3500 + cardIdx * 400);
           cardSlideTimers.push(timer);
         }
       });
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function setCardSlide(cardIdx, targetIdx) {
-      const item = PORTFOLIO_CONFIG.gallery[cardIdx];
-      if (!item) return;
-      const imgs = item.images || [item.image];
-      if (!imgs.length) return;
-
-      const total = imgs.length;
-      const nextIdx = ((targetIdx % total) + total) % total;
-      cardSlideIdx[cardIdx] = nextIdx;
-
       const track = document.getElementById(`gal-track-${cardIdx}`);
-      if (track) {
-        track.style.transform = `translateX(-${nextIdx * 100}%)`;
-      }
-
+      if (!track) return;
+      const count = Number(track.getAttribute("data-count")) || 1;
+      const nextIdx = ((targetIdx % count) + count) % count;
+      track.setAttribute("data-index", String(nextIdx));
+      track.style.transform = `translateX(-${nextIdx * 100}%)`;
       const counter = document.getElementById(`gal-counter-${cardIdx}`);
-      if (counter) {
-        counter.textContent = `${nextIdx + 1} / ${total}`;
+      if (counter) counter.textContent = `${nextIdx + 1} / ${count}`;
+      const dotsWrap = document.getElementById(`gal-dots-${cardIdx}`);
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".gal-dot").forEach((dot, dIdx) => {
+          dot.classList.toggle("bg-acid", dIdx === nextIdx);
+          dot.classList.toggle("w-4", dIdx === nextIdx);
+          dot.classList.toggle("bg-canvas/60", dIdx !== nextIdx);
+        });
       }
-
-      imgs.forEach((_, dotIdx) => {
-        const dot = document.getElementById(`gal-dot-${cardIdx}-${dotIdx}`);
-        if (!dot) return;
-        const isActive = dotIdx === nextIdx;
-        dot.classList.toggle("w-5", isActive);
-        dot.classList.toggle("bg-acid", isActive);
-        dot.classList.toggle("w-2", !isActive);
-        dot.classList.toggle("bg-surface", !isActive);
-      });
     }
 
     function stepCardSlide(cardIdx, delta) {
-      setCardSlide(cardIdx, (cardSlideIdx[cardIdx] || 0) + delta);
+      const track = document.getElementById(`gal-track-${cardIdx}`);
+      if (!track) return;
+      setCardSlide(cardIdx, (Number(track.getAttribute("data-index")) || 0) + delta);
     }
 
-    function zoomGalleryCard(cardIdx) {
-      const item = PORTFOLIO_CONFIG.gallery[cardIdx];
+    function openLightboxHtml(html) {
+      const modal = document.getElementById("project-modal");
+      document.getElementById("modal-content-body").innerHTML = html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openGalleryLightbox(id, slideIdx = 0) {
+      const item = (PORTFOLIO_CONFIG.gallery || []).find(g => g.id === id);
       if (!item) return;
-      const imgs = item.images || [item.image];
-      const curIdx = cardSlideIdx[cardIdx] || 0;
-      openLightbox(item.title, imgs[curIdx], `${item.category} • ${item.location} • ${item.year} (${curIdx + 1}/${imgs.length})`, item.caption);
+      const imgs = (item.images && item.images.length) ? item.images : [item.image || ""];
+      openLightboxHtml(`
+        <span class="px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold uppercase">${item.category || "Experience"}</span>
+        <h3 class="font-display font-bold text-2xl">${item.title}</h3>
+        <img src="${normalizeImageUrl(imgs[slideIdx] || imgs[0])}" class="w-full max-h-[60vh] object-contain rounded-2xl border-2 border-ink bg-surface mx-auto" />
+        <p class="text-sm text-muted">${item.caption || ""}</p>
+      `);
     }
 
-    function toggleExpRow(index) {
-      document.querySelectorAll("#experience-timeline-list .exp-row").forEach((row, idx) => {
-        const body = row.querySelector(".exp-body");
-        const chev = row.querySelector(".exp-chevron");
-        const shouldOpen = idx === index ? body.classList.contains("hidden") : false;
-        body.classList.toggle("hidden", !shouldOpen);
-        chev.classList.toggle("rotate-180", shouldOpen);
-        chev.classList.toggle("bg-acid", shouldOpen);
-        row.classList.toggle("bg-acid/20", shouldOpen);
-        row.classList.toggle("bg-canvas", !shouldOpen);
-      });
-    }
-
-    function renderSkills(active = "All") {
-      const cats = ["All", ...PORTFOLIO_CONFIG.skills.map(s => s.category)];
-      document.getElementById("skills-filter-tabs").innerHTML = cats.map(c => `
-        <button type="button" onclick="renderSkills('${c}')" class="px-4 py-2 rounded-full font-mono text-xs font-bold uppercase border-2 border-ink transition-all ${c === active ? "bg-acid text-ink shadow-neo-sm" : "bg-canvas text-muted hover:text-ink"}">${c}</button>
-      `).join("");
-
-      const filtered = active === "All" ? PORTFOLIO_CONFIG.skills : PORTFOLIO_CONFIG.skills.filter(s => s.category === active);
-      document.getElementById("skills-grid").innerHTML = filtered.map((g, i) => `
-        <div class="p-6 rounded-3xl ${i === 1 ? "bg-ink text-canvas" : "bg-canvas text-ink"} border-2 border-ink shadow-neo flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="w-11 h-11 rounded-2xl bg-acid border-2 border-ink flex items-center justify-center text-ink">
-                <i data-lucide="${g.icon}" class="w-5 h-5"></i>
-              </span>
-              <span class="font-mono text-xs font-bold ${i === 1 ? "text-acid" : "text-muted"}">0${i + 1}</span>
-            </div>
-            <h3 class="font-display font-bold text-xl mb-2">${g.category}</h3>
-            <p class="text-sm ${i === 1 ? "text-canvas/75" : "text-muted"} mb-5">${g.summary}</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t ${i === 1 ? "border-white/15" : "border-ink/15"}">
-            ${g.items.map(sk => `<span class="px-3 py-1 rounded-xl ${i === 1 ? "bg-white/10 text-canvas" : "bg-surface text-ink border border-ink/20"} text-xs font-semibold">${sk}</span>`).join("")}
-          </div>
-        </div>
-      `).join("");
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function renderProjects(active = "All") {
-      const cats = ["All", ...new Set(PORTFOLIO_CONFIG.projects.map(p => p.category))];
-      document.getElementById("project-filters").innerHTML = cats.map(c => `
-        <button type="button" onclick="renderProjects('${c}')" class="px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-all ${c === active ? "bg-acid text-ink" : "bg-white/10 text-canvas/80 hover:bg-white/20"}">${c}</button>
-      `).join("");
-
-      const filtered = active === "All" ? PORTFOLIO_CONFIG.projects : PORTFOLIO_CONFIG.projects.filter(p => p.category === active);
-      document.getElementById("projects-grid").innerHTML = filtered.map((p, idx) => `
-        <article class="group rounded-3xl bg-white/[0.04] border-2 border-white/20 hover:border-acid overflow-hidden flex flex-col justify-between transition-all">
-          <div>
-            <div class="relative aspect-[16/10] overflow-hidden border-b border-white/15">
-              <img src="${p.thumbnail}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-acid text-ink font-mono text-xs font-extrabold">${p.year}</span>
-            </div>
-            <div class="p-6">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent font-bold block mb-1">${p.category}</span>
-              <h3 class="font-display font-bold text-2xl text-canvas group-hover:text-acid mb-2">${p.title}</h3>
-              <p class="text-sm text-canvas/75">${p.shortDescription}</p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-1.5">
-              ${p.tools.map(t => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/10 text-canvas/85">${t}</span>`).join("")}
-            </div>
-            <button type="button" data-cursor="DETAIL" onclick="openProjectDetail('${p.id}')" class="px-4 py-2 rounded-full bg-acid text-ink hover:bg-accent hover:text-white font-bold text-xs transition-colors">Detail</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function openProjectDetail(id) {
-      const p = PORTFOLIO_CONFIG.projects.find(x => x.id === id);
-      if (p) openLightbox(p.title, p.thumbnail, `${p.category} • ${p.year}`, p.fullDescription);
-    }
-
-    function openCertPhoto(idx) {
+    function openCertLightbox(idx) {
       const c = PORTFOLIO_CONFIG.certifications[idx];
-      if (c) openLightbox(c.title, c.image, `${c.type} • ${c.year}`, `Diterbitkan oleh: ${c.issuer}`);
+      if (!c) return;
+      openLightboxHtml(`
+        <span class="px-3 py-1 rounded-full bg-lilac border border-ink font-mono text-xs font-bold">${c.year}</span>
+        <h3 class="font-display font-bold text-2xl">${c.title}</h3>
+        <img src="${normalizeImageUrl(c.image)}" class="w-full max-h-[60vh] object-contain rounded-2xl border-2 border-ink bg-surface mx-auto" />
+        <p class="text-sm text-muted">${c.issuer}</p>
+      `);
     }
 
-    function hydrateAll() {
-      const { social, experiences, education, certifications } = PORTFOLIO_CONFIG;
-      const platforms = [
-        { key: "linkedin", icon: "fa-brands fa-linkedin-in", data: social.linkedin },
-        { key: "instagram", icon: "fa-brands fa-instagram", data: social.instagram },
-        { key: "email", icon: "fa-solid fa-envelope", data: social.email },
-        { key: "whatsapp", icon: "fa-brands fa-whatsapp", data: social.whatsapp }
-      ];
-      const heroSocialEl = document.getElementById("hero-social-links");
-      if (heroSocialEl) {
-        heroSocialEl.innerHTML = platforms.map(p => `
-          <a href="${p.data.url}" data-cursor="OPEN" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm flex items-center justify-center transition-all">
-            <i class="${p.icon} social-brand-icon ${p.key}"></i>
-          </a>
-        `).join("");
-      }
+    function closeLightbox() {
+      const modal = document.getElementById("project-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
 
-      document.getElementById("footer-social-links").innerHTML = platforms.map(p => `
-        <a href="${p.data.url}" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
-          <i class="${p.icon} social-brand-icon ${p.key}"></i>
-        </a>
-      `).join("");
-
-      document.getElementById("experience-timeline-list").innerHTML = experiences.map((exp, i) => `
-        <div class="exp-row transition-colors ${i === 0 ? "bg-acid/20" : "bg-canvas hover:bg-surface/70"}">
-          <button type="button" onclick="toggleExpRow(${i})" class="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-display font-extrabold text-2xl text-accent shrink-0">0${i + 1}</span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="px-2 py-0.5 rounded bg-ink text-acid font-mono text-[10px] font-bold">${exp.period}</span>
-                  <span class="px-2 py-0.5 rounded bg-lilac/60 border border-ink font-mono text-[10px] font-bold">${exp.type}</span>
-                </div>
-                <h3 class="font-display font-bold text-lg text-ink">${exp.role}</h3>
-                <p class="text-xs font-semibold text-muted">${exp.organization}</p>
-              </div>
-            </div>
-            <span class="exp-chevron w-9 h-9 rounded-full border-2 border-ink bg-canvas flex items-center justify-center shrink-0 transition-transform ${i === 0 ? "rotate-180 bg-acid" : ""}">
-              <i data-lucide="chevron-down" class="w-4 h-4"></i>
-            </span>
-          </button>
-          <div class="exp-body px-5 sm:px-6 pb-5 sm:pl-16 ${i === 0 ? "" : "hidden"}">
-            <p class="text-sm text-ink/85 border-l-2 border-accent pl-4">${exp.description}</p>
+    /* HIDDEN EDITOR */
+    function openPinModal() {
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-error").classList.add("hidden");
+      const m = document.getElementById("pin-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      setTimeout(() => document.getElementById("pin-input").focus(), 50);
+    }
+    function closePinModal() {
+      const m = document.getElementById("pin-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+    function openEditor() {
+      document.getElementById("ed-hero-url").value = PORTFOLIO_CONFIG.personal.profileImage;
+      document.getElementById("ed-about-url").value = PORTFOLIO_CONFIG.personal.secondaryImage;
+      document.getElementById("ed-name").value = PORTFOLIO_CONFIG.personal.fullName;
+      document.getElementById("ed-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
+      renderEditorGallery();
+      document.getElementById("editor-drawer").classList.remove("translate-x-full");
+      if (window.lucide) window.lucide.createIcons();
+    }
+    function closeEditor() {
+      document.getElementById("editor-drawer").classList.add("translate-x-full");
+    }
+    function renderEditorGallery() {
+      document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => `
+        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
+          <div class="flex justify-between font-mono text-[10px] font-bold">
+            <span>CARD #${i + 1}</span>
+            <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent">Hapus</button>
           </div>
+          <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(g.title)}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Judul" />
+          <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="1 link per baris">${(g.images || []).join("\n")}</textarea>
         </div>
       `).join("");
-
-      document.getElementById("education-list").innerHTML = education.map(e => `
-        <div class="p-5 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm">
-          <span class="inline-block px-2.5 py-0.5 rounded bg-acid border border-ink font-mono text-[11px] font-bold mb-2">${e.period}</span>
-          <h4 class="font-display font-bold text-lg">${e.institution}</h4>
-          <p class="font-semibold text-sm text-accent mb-1.5">${e.degree}</p>
-          <p class="text-xs text-muted">${e.notes}</p>
-        </div>
-      `).join("");
-
-      document.getElementById("certifications-list").innerHTML = certifications.map((c, idx) => `
-        <article onclick="openCertPhoto(${idx})" data-cursor="ZOOM" class="group cursor-pointer rounded-2xl bg-canvas border-2 border-ink shadow-neo-sm hover:shadow-neo hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
-          <div class="relative aspect-[16/10] bg-surface border-b-2 border-ink overflow-hidden">
-            <img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-ink/85 text-acid font-mono text-[10px] font-bold">${c.year}</span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2 py-0.5 rounded bg-lilac/60 border border-ink font-mono text-[10px] font-bold uppercase mb-1.5">${c.type}</span>
-              <h4 class="font-display font-bold text-base text-ink group-hover:text-accent transition-colors">${c.title}</h4>
-            </div>
-            <p class="font-mono text-[11px] text-muted mt-2">${c.issuer}</p>
-          </div>
-        </article>
-      `).join("");
-
-      const netItems = [
-        { name: "LinkedIn", handle: social.linkedin.handle, url: social.linkedin.url, desc: social.linkedin.desc, icon: "fa-brands fa-linkedin-in", cls: "linkedin", ext: true },
-        { name: "Instagram", handle: social.instagram.handle, url: social.instagram.url, desc: social.instagram.desc, icon: "fa-brands fa-instagram", cls: "instagram", ext: true },
-        { name: "WhatsApp", handle: social.whatsapp.displayNumber, url: social.whatsapp.url, desc: social.whatsapp.desc, icon: "fa-brands fa-whatsapp", cls: "whatsapp", ext: true },
-        { name: "Email", handle: social.email.address, url: social.email.url, desc: social.email.desc, icon: "fa-solid fa-envelope", cls: "email", ext: false }
-      ];
-
-      document.getElementById("networking-cards-grid").innerHTML = netItems.map(n => `
-        <a href="${n.url}" data-cursor="OPEN" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px]">
-          <div class="flex items-start justify-between">
-            <span class="w-11 h-11 rounded-2xl bg-acid group-hover:bg-accent text-ink group-hover:text-white border-2 border-ink flex items-center justify-center transition-colors">
-              <i class="${n.icon} social-brand-icon ${n.cls}"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-5 h-5 text-ink group-hover:text-acid"></i>
-          </div>
-          <div class="mt-5">
-            <h3 class="font-display font-bold text-lg mb-0.5">${n.name}</h3>
-            <p class="font-mono text-xs text-accent group-hover:text-acid mb-2 break-all">${n.handle}</p>
-            <p class="text-xs text-muted group-hover:text-canvas/80 leading-relaxed">${n.desc}</p>
-          </div>
-        </a>
-      `).join("");
-
-      const directContactEl = document.getElementById("direct-contact-list");
-      if (directContactEl) {
-        directContactEl.innerHTML = netItems.map(n => `
-          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-surface border-2 border-ink/20 hover:border-ink transition-colors">
-            <a href="${n.url}" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} data-cursor="OPEN" class="flex items-center gap-3 min-w-0 flex-1">
-              <span class="w-9 h-9 rounded-xl bg-canvas border border-ink flex items-center justify-center shrink-0">
-                <i class="${n.icon} social-brand-icon ${n.cls}"></i>
-              </span>
-              <div class="min-w-0">
-                <p class="font-mono text-[10px] uppercase text-muted font-bold">${n.name}</p>
-                <p class="font-semibold text-sm text-ink truncate">${n.handle}</p>
-              </div>
-            </a>
-            <button type="button" data-cursor="COPY" onclick="copyToClipboard('${n.handle}', '${n.name} disalin!')" class="p-2 rounded-xl bg-canvas hover:bg-acid border border-ink shrink-0 ml-2">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        `).join("");
-      }
-
-      renderGalleryCards();
-      renderSkills("All");
-      renderProjects("All");
-      if (window.lucide) lucide.createIcons();
     }
-
-    /* CUSTOM INTERACTIVE DESKTOP CURSOR */
-    function initCustomCursor() {
-      const cursor = document.getElementById("custom-cursor");
-      const label = document.getElementById("custom-cursor-label");
-      if (!cursor || !label || !window.gsap || !window.matchMedia("(pointer: fine)").matches) return;
-
-      const xTo = gsap.quickTo(cursor, "x", { duration: 0.16, ease: "power3.out" });
-      const yTo = gsap.quickTo(cursor, "y", { duration: 0.16, ease: "power3.out" });
-
-      window.addEventListener("mousemove", (e) => {
-        xTo(e.clientX);
-        yTo(e.clientY);
+    function addEditorGalleryCard() {
+      PORTFOLIO_CONFIG.gallery.unshift({
+        id: `gal-${Date.now()}`,
+        title: "Pengalaman Baru",
+        category: "Experience",
+        year: "2026",
+        location: "Surakarta",
+        images: ["https://placehold.co/800x600/F0EBE0/132A23?text=FOTO+BARU"],
+        caption: "Deskripsi singkat pengalaman.",
       });
-
-      document.addEventListener("mouseover", (e) => {
-        const target = e.target.closest("[data-cursor]");
-        if (target) {
-          label.textContent = target.getAttribute("data-cursor");
-          label.classList.remove("hidden");
-          cursor.classList.remove("w-3.5", "h-3.5", "bg-ink", "text-acid");
-          cursor.classList.add("w-auto", "h-8", "px-3.5", "bg-acid", "text-ink", "border-ink", "shadow-neo-sm");
+      renderEditorGallery();
+    }
+    function applyEditor() {
+      PORTFOLIO_CONFIG.personal.profileImage = document.getElementById("ed-hero-url").value.trim() || PORTFOLIO_CONFIG.personal.profileImage;
+      PORTFOLIO_CONFIG.personal.secondaryImage = document.getElementById("ed-about-url").value.trim() || PORTFOLIO_CONFIG.personal.secondaryImage;
+      PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
+      PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
+      document.querySelectorAll(".ed-g").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.gallery[i]) return;
+        if (f === "images") {
+          PORTFOLIO_CONFIG.gallery[i].images = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
         }
       });
-
-      document.addEventListener("mouseout", (e) => {
-        const target = e.target.closest("[data-cursor]");
-        if (target) {
-          label.classList.add("hidden");
-          cursor.classList.add("w-3.5", "h-3.5", "bg-ink", "text-acid");
-          cursor.classList.remove("w-auto", "h-8", "px-3.5", "bg-acid", "text-ink", "border-ink", "shadow-neo-sm");
-        }
-      });
-    }
-    document.addEventListener("DOMContentLoaded", async () => {
       hydrateAll();
-      await initCloudStorage();
-      initCustomCursor();
+      showToast("Perubahan diterapkan!");
+    }
+    function downloadHtml() {
+      applyEditor();
+      const raw = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const cfg = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
+      const finalHtml = raw.replace(/const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/, cfg);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([finalHtml], { type: "text/html;charset=utf-8" }));
+      a.download = "index.html";
+      a.click();
+      showToast("index.html diunduh!");
+    }
 
-      // Live Surakarta Clock
-      const clockEl = document.getElementById("surakarta-live-clock");
-      const tick = () => {
-        try {
-          clockEl.textContent = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()) + " WIB";
-        } catch { clockEl.textContent = "WIB"; }
-      };
-      tick();
-      setInterval(tick, 15000);
-
-      // Hero POV Switcher
-      document.querySelectorAll(".hero-pov-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const pov = PORTFOLIO_CONFIG.personal.heroPovs[btn.dataset.heroPov];
-          if (!pov) return;
-          document.querySelectorAll(".hero-pov-btn").forEach(b => {
-            b.classList.remove("bg-acid", "border-ink");
-            b.classList.add("bg-canvas", "border-ink/25");
-          });
-          btn.classList.add("bg-acid", "border-ink");
-          btn.classList.remove("bg-canvas", "border-ink/25");
-          const pill = document.getElementById("hero-positioning-pill");
-          pill.className = `inline-block px-3 py-1 rounded-lg ${pov.pillColor} border-2 border-ink font-mono text-xs uppercase tracking-[0.14em] text-ink font-bold shadow-neo-sm`;
-          pill.textContent = pov.pill;
-          document.getElementById("hero-badge-role").textContent = pov.role;
-          document.getElementById("hero-description").textContent = pov.desc;
-        });
+    /* CUSTOM CURSOR */
+    function initCursor() {
+      const c = document.getElementById("custom-cursor");
+      const l = document.getElementById("custom-cursor-label");
+      if (!c || !l || !window.matchMedia("(pointer: fine)").matches) return;
+      window.addEventListener("mousemove", e => {
+        c.style.left = `${e.clientX}px`;
+        c.style.top = `${e.clientY}px`;
       });
-
-      // Mindset Lens Switcher
-      document.querySelectorAll(".lens-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const d = PORTFOLIO_CONFIG.personal.mindsetLenses[btn.dataset.lens];
-          if (!d) return;
-          document.querySelectorAll(".lens-tab").forEach(t => {
-            t.classList.remove("bg-ink", "text-canvas", "border-ink");
-            t.classList.add("bg-canvas", "text-ink", "border-ink/25");
-          });
-          btn.classList.add("bg-ink", "text-canvas", "border-ink");
-          btn.classList.remove("bg-canvas", "text-ink", "border-ink/25");
-          document.getElementById("mindset-title").textContent = d.title;
-          document.getElementById("mindset-desc").textContent = d.desc;
-        });
+      document.addEventListener("mouseover", e => {
+        const t = e.target.closest("[data-cursor]");
+        if (t) {
+          l.textContent = t.getAttribute("data-cursor");
+          l.classList.remove("hidden");
+          c.classList.add("w-auto", "h-7", "px-3", "bg-acid", "text-ink", "border-ink");
+          c.classList.remove("w-3.5", "h-3.5", "bg-ink", "text-acid");
+        }
       });
+      document.addEventListener("mouseout", e => {
+        if (e.target.closest("[data-cursor]")) {
+          l.classList.add("hidden");
+          c.classList.remove("w-auto", "h-7", "px-3", "bg-acid", "text-ink", "border-ink");
+          c.classList.add("w-3.5", "h-3.5", "bg-ink", "text-acid");
+        }
+      });
+    }
 
-      // Modal Close
-      document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    /* INIT */
+    window.addEventListener("DOMContentLoaded", () => {
+      hydrateAll();
+      initCursor();
+
       document.getElementById("project-modal").addEventListener("click", e => {
-        if (e.target.id === "project-modal") closeModal();
-      });
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeModal();
+        if (e.target.id === "project-modal") closeLightbox();
       });
 
-      // Mobile Drawer
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const mobileDrawer = document.getElementById("mobile-drawer");
-      const openIcon = document.getElementById("menu-icon-open");
-      const closeIcon = document.getElementById("menu-icon-close");
-      const setDrawer = open => {
-        mobileBtn.setAttribute("aria-expanded", String(open));
-        mobileDrawer.classList.toggle("opacity-0", !open);
-        mobileDrawer.classList.toggle("pointer-events-none", !open);
-        mobileDrawer.classList.toggle("-translate-y-4", !open);
-        openIcon.classList.toggle("hidden", open);
-        closeIcon.classList.toggle("hidden", !open);
-      };
-
-      mobileBtn.addEventListener("click", () => {
-        const isOpen = mobileBtn.getAttribute("aria-expanded") === "true";
-        setDrawer(!isOpen);
+      document.getElementById("pin-form").addEventListener("submit", e => {
+        e.preventDefault();
+        if (document.getElementById("pin-input").value === EDITOR_PIN) {
+          closePinModal();
+          openEditor();
+        } else {
+          document.getElementById("pin-error").classList.remove("hidden");
+        }
       });
 
-      document.querySelectorAll(".mobile-nav-link").forEach(link => {
-        link.addEventListener("click", () => setDrawer(false));
+      let taps = 0, tapTimer = null;
+      document.getElementById("secret-studio-trigger").addEventListener("click", () => {
+        taps++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => taps = 0, 1500);
+        if (taps >= 5) { taps = 0; openPinModal(); }
       });
 
-      // Quick Editor Drawer Handlers (Hidden + Protected by PIN)
-      const EDITOR_PIN = "1234"; // Ubah PIN di sini sesuai keinginan Anda
-      const editorDrawer = document.getElementById("quick-editor-drawer");
-      const closeEditorBtn = document.getElementById("close-editor-btn");
-      const saveEditorBtn = document.getElementById("save-editor-btn");
-      const downloadHtmlBtn = document.getElementById("download-html-btn");
-      const pinModal = document.getElementById("pin-modal");
-      const pinForm = document.getElementById("pin-form");
-      const pinInput = document.getElementById("pin-input");
-      const pinError = document.getElementById("pin-error");
-      const closePinBtn = document.getElementById("close-pin-btn");
-
-      function openPinModal() {
-        pinInput.value = "";
-        pinError.classList.add("hidden");
-        pinModal.classList.remove("hidden");
-        pinModal.classList.add("flex");
-        setTimeout(() => pinInput.focus(), 50);
-      }
-
-      function closePinModal() {
-        pinModal.classList.add("hidden");
-        pinModal.classList.remove("flex");
-      }
-
-      function openEditor() {
-        document.getElementById("ed-fullname").value = PORTFOLIO_CONFIG.personal.fullName;
-        document.getElementById("ed-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
-        document.getElementById("ed-hero-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
-        document.getElementById("ed-about").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
-        document.getElementById("ed-hero-url").value = PORTFOLIO_CONFIG.personal.profileImage || "";
-        document.getElementById("ed-about-url").value = PORTFOLIO_CONFIG.personal.secondaryImage || "";
-        renderEditorGallery();
-        editorDrawer.classList.remove("translate-x-full");
-      }
-
-      function closeEditor() {
-        editorDrawer.classList.add("translate-x-full");
-      }
-
-      // Pintasan keyboard: Ctrl + E untuk membuka modal PIN
       document.addEventListener("keydown", e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
           e.preventDefault();
           openPinModal();
-        }
-      });
-
-      // Pintasan HP/Mouse: Klik logo RYAAS RASYID sebanyak 5x
-      const brandLogo = document.querySelector('a[href="#hero"]');
-      let tapCount = 0;
-      let tapTimer = null;
-      if (brandLogo) {
-        brandLogo.addEventListener("click", () => {
-          tapCount++;
-          clearTimeout(tapTimer);
-          tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
-          if (tapCount >= 5) {
-            tapCount = 0;
-            openPinModal();
-          }
-        });
-      }
-
-      closePinBtn.addEventListener("click", closePinModal);
-      pinModal.addEventListener("click", e => {
-        if (e.target.id === "pin-modal") closePinModal();
-      });
-
-      pinForm.addEventListener("submit", e => {
-        e.preventDefault();
-        if (pinInput.value.trim() === EDITOR_PIN) {
+        } else if (e.key === "Escape") {
+          closeLightbox();
           closePinModal();
-          openEditor();
-          showToast("Akses editor dibuka.");
-        } else {
-          pinError.classList.remove("hidden");
-          pinInput.value = "";
-          pinInput.focus();
+          closeEditor();
         }
-      });
-
-      function readFileAsDataURL(file, cb) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = e => cb(e.target.result);
-        reader.readAsDataURL(file);
-      }
-
-      window.renderEditorGallery = function() {
-        const list = document.getElementById("ed-gallery-list");
-        list.innerHTML = PORTFOLIO_CONFIG.gallery.map((g, idx) => `
-          <div class="p-3 rounded-xl bg-canvas border border-borderline space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] font-bold text-accent">KARTU #${idx + 1}</span>
-              <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${idx},1); renderGalleryCards(); renderEditorGallery();" class="text-[11px] font-mono text-red-600 hover:underline">Hapus</button>
-            </div>
-            <input type="text" value="${g.title}" onchange="PORTFOLIO_CONFIG.gallery[${idx}].title=this.value" placeholder="Judul" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs font-semibold" />
-            <input type="text" value="${g.category}" onchange="PORTFOLIO_CONFIG.gallery[${idx}].category=this.value" placeholder="Kategori (Organisasi / Volunteer / dll)" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs" />
-            <textarea rows="2" onchange="PORTFOLIO_CONFIG.gallery[${idx}].caption=this.value" placeholder="Cerita singkat" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs">${g.caption}</textarea>
-            <div class="space-y-1">
-              <label class="block text-[10px] font-mono text-muted">Link Foto Slide (1 link per baris, total: ${(g.images || []).length} foto)</label>
-              <textarea rows="3" onchange="updateCardImageUrls(${idx}, this.value)" placeholder="https://link-foto-1.jpg&#10;https://link-foto-2.jpg" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-[11px] font-mono">${(g.images || []).join('\n')}</textarea>
-            </div>
-          </div>
-        `).join("");
-      };
-
-      window.addNewExperienceCard = function() {
-        PORTFOLIO_CONFIG.gallery.unshift({
-          id: "gal-" + Date.now(),
-          title: "Pengalaman Baru",
-          category: "Pengalaman",
-          year: "2026",
-          location: "Surakarta",
-          images: ["https://placehold.co/960x640/EFECE6/0E0E10?text=FOTO+BARU"],
-          caption: "Deskripsi singkat pengalaman Anda."
-        });
-        renderGalleryCards();
-        renderEditorGallery();
-      };
-
-      window.updateCardImageUrls = function(idx, rawText) {
-        const urls = rawText
-          .split('\n')
-          .map(u => normalizeImageUrl(u.trim()))
-          .filter(Boolean);
-        PORTFOLIO_CONFIG.gallery[idx].images = urls.length ? urls : ["https://placehold.co/960x640/EFECE6/0E0E10?text=FOTO+BARU"];
-        renderGalleryCards();
-      };
-
-      closeEditorBtn.addEventListener("click", closeEditor);
-
-      saveEditorBtn.addEventListener("click", async () => {
-        PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-fullname").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
-        PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
-        PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-hero-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
-        PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("ed-about").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
-
-        const heroUrl = normalizeImageUrl(document.getElementById("ed-hero-url").value);
-        const aboutUrl = normalizeImageUrl(document.getElementById("ed-about-url").value);
-        if (heroUrl) {
-          PORTFOLIO_CONFIG.personal.profileImage = heroUrl;
-          document.getElementById("hero-profile-img").src = heroUrl;
-        }
-        if (aboutUrl) {
-          PORTFOLIO_CONFIG.personal.secondaryImage = aboutUrl;
-          document.getElementById("about-secondary-img").src = aboutUrl;
-        }
-
-        document.getElementById("hero-tagline").textContent = PORTFOLIO_CONFIG.personal.tagline;
-        document.getElementById("hero-description").textContent = PORTFOLIO_CONFIG.personal.shortDescription;
-        document.getElementById("about-intro-text").textContent = PORTFOLIO_CONFIG.personal.aboutNarrative;
-        renderGalleryCards();
-        try {
-          await Promise.all([
-            saveTextConfigToCloud(),
-            savePhotoDocToCloud("hero_photo", PORTFOLIO_CONFIG.personal.profileImage),
-            savePhotoDocToCloud("about_photo", PORTFOLIO_CONFIG.personal.secondaryImage),
-            saveAllGalleryToCloud(),
-          ]);
-          showToast("Semua perubahan & link foto tersinkron!");
-        } catch (err) {
-          showToast(`Gagal sinkron: ${err.message}`);
-        }
-      });
-
-      // Expose fungsi ke global window agar onclick/onchange di HTML tetap berjalan di script module
-      window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
-      window.copyToClipboard = copyToClipboard;
-      window.toggleExpRow = toggleExpRow;
-      window.renderSkills = renderSkills;
-      window.renderProjects = renderProjects;
-      window.openProjectDetail = openProjectDetail;
-      window.openCertPhoto = openCertPhoto;
-      window.setCardSlide = setCardSlide;
-      window.stepCardSlide = stepCardSlide;
-      window.zoomGalleryCard = zoomGalleryCard;
-      window.renderGalleryCards = renderGalleryCards;
-
-      downloadHtmlBtn.addEventListener("click", () => {
-        const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const updated = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
-        const finalHtml = rawHtml.replace(/const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/, updated);
-        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("File index.html terbaru berhasil diunduh!");
       });
     });
   </script>
