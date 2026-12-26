@@ -368,8 +368,21 @@
       <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
         <label class="font-mono font-bold uppercase block">Nama Lengkap</label>
         <input type="text" id="ed-name" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
+        <label class="font-mono font-bold uppercase block pt-1">Lokasi</label>
+        <input type="text" id="ed-location" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
         <label class="font-mono font-bold uppercase block pt-1">Tagline</label>
         <input type="text" id="ed-tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
+        <label class="font-mono font-bold uppercase block pt-1">Deskripsi Hero</label>
+        <textarea id="ed-short-desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
+        <label class="font-mono font-bold uppercase block pt-1">Narasi About</label>
+        <textarea id="ed-about-text" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
+      </div>
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
+        <div class="flex items-center justify-between">
+          <span class="font-mono font-bold uppercase">Experience (Peran)</span>
+          <button type="button" onclick="addEditorExp()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono font-bold">+ Tambah</button>
+        </div>
+        <div id="ed-exp-list" class="space-y-2.5 pt-1"></div>
       </div>
       <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
         <div class="flex items-center justify-between">
@@ -379,9 +392,20 @@
         <p class="text-[11px] text-muted">Isi 1 link foto per baris agar otomatis jadi slide.</p>
         <div id="ed-gallery-list" class="space-y-3 pt-1"></div>
       </div>
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
+        <span class="font-mono font-bold uppercase block">Skills</span>
+        <div id="ed-skills-list" class="space-y-2.5 pt-1"></div>
+      </div>
+      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
+        <div class="flex items-center justify-between">
+          <span class="font-mono font-bold uppercase">Sertifikat (Dengan Foto)</span>
+          <button type="button" onclick="addEditorCert()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono font-bold">+ Tambah</button>
+        </div>
+        <div id="ed-certs-list" class="space-y-2.5 pt-1"></div>
+      </div>
     </div>
     <div class="p-4 bg-surface border-t-2 border-ink flex gap-2">
-      <button type="button" onclick="applyEditor()" class="flex-1 py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase">Terapkan</button>
+      <button type="button" onclick="applyEditor()" class="flex-1 py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase">Terapkan &amp; Sync</button>
       <button type="button" onclick="downloadHtml()" class="flex-1 py-2.5 rounded-xl bg-acid border border-ink text-ink font-bold text-xs uppercase">Download HTML</button>
     </div>
   </aside>
@@ -390,6 +414,45 @@
   <div id="toast" class="fixed bottom-6 right-6 z-[115] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 px-5 py-3 rounded-2xl bg-ink text-acid border-2 border-acid font-mono text-xs font-bold shadow-neo">
     <span id="toast-msg">Berhasil!</span>
   </div>
+
+  <!-- Firebase Cloud Sync (Real-time Cross-Device) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAaIEf-iQhkOd4YfvXpwEz_WnyJCVYJPDM",
+      authDomain: "portofolio-1e8ad.firebaseapp.com",
+      projectId: "portofolio-1e8ad",
+      storageBucket: "portofolio-1e8ad.firebasestorage.app",
+      messagingSenderId: "1002737607294",
+      appId: "1:1002737607294:web:2e519a4ea71e1cab87ae2f"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const stateRef = doc(db, "artifacts", "ryaas-portfolio-v2", "public", "data", "portfolio_state", "full_config");
+
+      window.savePortfolioToCloud = async (cfg) => {
+        await setDoc(stateRef, { data: cfg, updatedAt: new Date().toISOString() }, { merge: true });
+      };
+
+      onSnapshot(stateRef, (snap) => {
+        if (!snap.exists()) return;
+        const remote = snap.data().data;
+        if (!remote) return;
+        if (remote.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, remote.personal);
+        if (Array.isArray(remote.experiences)) window.PORTFOLIO_CONFIG.experiences = remote.experiences;
+        if (Array.isArray(remote.gallery)) window.PORTFOLIO_CONFIG.gallery = remote.gallery;
+        if (Array.isArray(remote.skills)) window.PORTFOLIO_CONFIG.skills = remote.skills;
+        if (Array.isArray(remote.certifications)) window.PORTFOLIO_CONFIG.certifications = remote.certifications;
+        if (typeof window.hydrateAll === "function") window.hydrateAll();
+      });
+    } catch (err) {
+      console.error("Firebase sync error:", err);
+    }
+  </script>
 
   <script>
     const EDITOR_PIN = "1234";
@@ -754,13 +817,40 @@
       document.getElementById("ed-hero-url").value = PORTFOLIO_CONFIG.personal.profileImage;
       document.getElementById("ed-about-url").value = PORTFOLIO_CONFIG.personal.secondaryImage;
       document.getElementById("ed-name").value = PORTFOLIO_CONFIG.personal.fullName;
+      document.getElementById("ed-location").value = PORTFOLIO_CONFIG.personal.location;
       document.getElementById("ed-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
+      document.getElementById("ed-short-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
+      document.getElementById("ed-about-text").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
+      renderEditorExp();
       renderEditorGallery();
+      renderEditorSkills();
+      renderEditorCerts();
       document.getElementById("editor-drawer").classList.remove("translate-x-full");
       if (window.lucide) window.lucide.createIcons();
     }
     function closeEditor() {
       document.getElementById("editor-drawer").classList.add("translate-x-full");
+    }
+    function renderEditorExp() {
+      document.getElementById("ed-exp-list").innerHTML = PORTFOLIO_CONFIG.experiences.map((e, i) => `
+        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
+          <div class="flex justify-between font-mono text-[10px] font-bold">
+            <span>ROLE #${i + 1}</span>
+            <button type="button" onclick="PORTFOLIO_CONFIG.experiences.splice(${i},1);renderEditorExp();" class="text-accent">Hapus</button>
+          </div>
+          <input type="text" data-i="${i}" data-f="role" value="${escapeHtmlAttr(e.role)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Jabatan" />
+          <input type="text" data-i="${i}" data-f="organization" value="${escapeHtmlAttr(e.organization)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Organisasi" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-i="${i}" data-f="period" value="${escapeHtmlAttr(e.period)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Periode" />
+            <input type="text" data-i="${i}" data-f="type" value="${escapeHtmlAttr(e.type)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Kategori" />
+          </div>
+          <textarea rows="2" data-i="${i}" data-f="description" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Deskripsi">${escapeHtmlAttr(e.description)}</textarea>
+        </div>
+      `).join("");
+    }
+    function addEditorExp() {
+      PORTFOLIO_CONFIG.experiences.unshift({ period: "2026 – NOW", role: "Peran Baru", organization: "Nama Organisasi", type: "Organization", description: "Deskripsi singkat tanggung jawab." });
+      renderEditorExp();
     }
     function renderEditorGallery() {
       document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => `
@@ -770,7 +860,12 @@
             <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent">Hapus</button>
           </div>
           <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(g.title)}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Judul" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-i="${i}" data-f="location" value="${escapeHtmlAttr(g.location || "")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Lokasi" />
+            <input type="text" data-i="${i}" data-f="year" value="${escapeHtmlAttr(g.year || "2026")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Tahun" />
+          </div>
           <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="1 link per baris">${(g.images || []).join("\n")}</textarea>
+          <textarea rows="2" data-i="${i}" data-f="caption" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Caption">${escapeHtmlAttr(g.caption || "")}</textarea>
         </div>
       `).join("");
     }
@@ -786,11 +881,48 @@
       });
       renderEditorGallery();
     }
-    function applyEditor() {
+    function renderEditorSkills() {
+      document.getElementById("ed-skills-list").innerHTML = PORTFOLIO_CONFIG.skills.map((s, i) => `
+        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
+          <input type="text" data-i="${i}" data-f="category" value="${escapeHtmlAttr(s.category)}" class="ed-sk w-full px-2 py-1 rounded border border-borderline font-semibold" placeholder="Kategori" />
+          <input type="text" data-i="${i}" data-f="items" value="${escapeHtmlAttr((s.items || []).join(", "))}" class="ed-sk w-full px-2 py-1 rounded border border-borderline" placeholder="Pisahkan dengan koma" />
+        </div>
+      `).join("");
+    }
+    function renderEditorCerts() {
+      document.getElementById("ed-certs-list").innerHTML = PORTFOLIO_CONFIG.certifications.map((c, i) => `
+        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
+          <div class="flex justify-between font-mono text-[10px] font-bold">
+            <span>CERT #${i + 1}</span>
+            <button type="button" onclick="PORTFOLIO_CONFIG.certifications.splice(${i},1);renderEditorCerts();" class="text-accent">Hapus</button>
+          </div>
+          <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(c.title)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Judul Sertifikat" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-i="${i}" data-f="issuer" value="${escapeHtmlAttr(c.issuer)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Penerbit" />
+            <input type="text" data-i="${i}" data-f="year" value="${escapeHtmlAttr(c.year)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Tahun" />
+          </div>
+          <input type="text" data-i="${i}" data-f="image" value="${escapeHtmlAttr(c.image || "")}" class="ed-cert w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="Link Foto Sertifikat (https://... atau Drive)" />
+        </div>
+      `).join("");
+    }
+    function addEditorCert() {
+      PORTFOLIO_CONFIG.certifications.unshift({ year: "2026", title: "Sertifikat Baru", issuer: "Penyelenggara", image: "https://placehold.co/800x560/F0EBE0/132A23?text=SERTIFIKAT+BARU" });
+      renderEditorCerts();
+    }
+    async function applyEditor() {
       PORTFOLIO_CONFIG.personal.profileImage = document.getElementById("ed-hero-url").value.trim() || PORTFOLIO_CONFIG.personal.profileImage;
       PORTFOLIO_CONFIG.personal.secondaryImage = document.getElementById("ed-about-url").value.trim() || PORTFOLIO_CONFIG.personal.secondaryImage;
       PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
+      PORTFOLIO_CONFIG.personal.location = document.getElementById("ed-location").value.trim() || PORTFOLIO_CONFIG.personal.location;
       PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
+      PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
+      PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("ed-about-text").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
+
+      document.querySelectorAll(".ed-exp").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (PORTFOLIO_CONFIG.experiences[i]) PORTFOLIO_CONFIG.experiences[i][f] = el.value.trim();
+      });
       document.querySelectorAll(".ed-g").forEach(el => {
         const i = Number(el.getAttribute("data-i"));
         const f = el.getAttribute("data-f");
@@ -801,9 +933,36 @@
           PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
         }
       });
+      document.querySelectorAll(".ed-sk").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.skills[i]) return;
+        if (f === "items") {
+          PORTFOLIO_CONFIG.skills[i].items = el.value.split(",").map(s => s.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.skills[i][f] = el.value.trim();
+        }
+      });
+      document.querySelectorAll(".ed-cert").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (PORTFOLIO_CONFIG.certifications[i]) PORTFOLIO_CONFIG.certifications[i][f] = el.value.trim();
+      });
+
       hydrateAll();
-      showToast("Perubahan diterapkan!");
+      if (typeof window.savePortfolioToCloud === "function") {
+        try {
+          await window.savePortfolioToCloud(PORTFOLIO_CONFIG);
+          showToast("Tersimpan & tersinkron ke semua device!");
+        } catch (err) {
+          showToast("Lokal diperbarui (gagal sync Cloud).");
+        }
+      } else {
+        showToast("Perubahan diterapkan!");
+      }
     }
+    window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
+    window.hydrateAll = hydrateAll;
     function downloadHtml() {
       applyEditor();
       const raw = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
