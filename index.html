@@ -353,55 +353,15 @@
   <!-- HIDDEN QUICK EDITOR DRAWER (LINK URL BASED) -->
   <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-[105] w-full max-w-md bg-canvas border-l-2 border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 bg-ink text-canvas flex items-center justify-between">
-      <h2 class="font-display font-bold text-base">Quick Editor (URL Mode)</h2>
-      <button type="button" onclick="closeEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-    </div>
-    <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <label class="font-mono font-bold uppercase block">Link Foto Profil (Hero)</label>
-        <input type="text" id="ed-hero-url" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" placeholder="https://... atau link Google Drive" />
+      <div>
+        <h2 class="font-display font-bold text-base">Quick Editor (URL Mode)</h2>
+        <p id="ed-auth-status" class="font-mono text-[10px] text-acid">Mode: Belum login Google pemilik</p>
       </div>
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <label class="font-mono font-bold uppercase block">Link Foto Kegiatan (About)</label>
-        <input type="text" id="ed-about-url" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" placeholder="https://... atau link Google Drive" />
-      </div>
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <label class="font-mono font-bold uppercase block">Nama Lengkap</label>
-        <input type="text" id="ed-name" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
-        <label class="font-mono font-bold uppercase block pt-1">Lokasi</label>
-        <input type="text" id="ed-location" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
-        <label class="font-mono font-bold uppercase block pt-1">Tagline</label>
-        <input type="text" id="ed-tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
-        <label class="font-mono font-bold uppercase block pt-1">Deskripsi Hero</label>
-        <textarea id="ed-short-desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
-        <label class="font-mono font-bold uppercase block pt-1">Narasi About</label>
-        <textarea id="ed-about-text" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
-      </div>
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <div class="flex items-center justify-between">
-          <span class="font-mono font-bold uppercase">Experience (Peran)</span>
-          <button type="button" onclick="addEditorExp()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono font-bold">+ Tambah</button>
-        </div>
-        <div id="ed-exp-list" class="space-y-2.5 pt-1"></div>
-      </div>
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <div class="flex items-center justify-between">
-          <span class="font-mono font-bold uppercase">Slide Experience &amp; Moments</span>
-          <button type="button" onclick="addEditorGalleryCard()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono font-bold">+ Tambah</button>
-        </div>
-        <p class="text-[11px] text-muted">Isi 1 link foto per baris agar otomatis jadi slide.</p>
-        <div id="ed-gallery-list" class="space-y-3 pt-1"></div>
-      </div>
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <span class="font-mono font-bold uppercase block">Skills</span>
-        <div id="ed-skills-list" class="space-y-2.5 pt-1"></div>
-      </div>
-      <div class="space-y-2 p-3 rounded-2xl bg-surface border border-ink/20">
-        <div class="flex items-center justify-between">
-          <span class="font-mono font-bold uppercase">Sertifikat (Dengan Foto)</span>
-          <button type="button" onclick="addEditorCert()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono font-bold">+ Tambah</button>
-        </div>
-        <div id="ed-certs-list" class="space-y-2.5 pt-1"></div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="ed-google-login-btn" onclick="loginOwnerGoogle()" class="px-2.5 py-1.5 rounded-lg bg-acid text-ink font-mono text-[10px] font-bold hover:bg-accent hover:text-white transition-colors">
+          Login Google
+        </button>
+        <button type="button" onclick="closeEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
     </div>
     <div class="p-4 bg-surface border-t-2 border-ink flex gap-2">
@@ -418,9 +378,15 @@
   <!-- Firebase Cloud Sync (Real-time Cross-Device) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    const OWNER_EMAIL = "rasyidalfr@gmail.com";
     const firebaseConfig = {
       apiKey: "AIzaSyAaIEf-iQhkOd4YfvXpwEz_WnyJCVYJPDM",
       authDomain: "portofolio-1e8ad.firebaseapp.com",
@@ -434,43 +400,63 @@
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getFirestore(app);
-      const stateRef = doc(db, "artifacts", "ryaas-portfolio-v2", "public", "data", "portfolio_state", "full_config");
+      // Kembalikan path persis seperti kode awal yang dulu berhasil
+      const appId = typeof __app_id !== "undefined" ? __app_id : "ryaas-portfolio-v1";
+      const stateRef = doc(db, "artifacts", appId, "public", "data", "portfolio_state", "full_config");
 
-      // Login anonim otomatis agar lolos Security Rules yang butuh request.auth != null
-      const ensureAuth = async () => {
-        if (!auth.currentUser) {
-          try {
-            await signInAnonymously(auth);
-          } catch (authErr) {
-            console.warn("Anonymous auth tidak aktif:", authErr.code);
-          }
+      const updateAuthLabel = (user) => {
+        const el = document.getElementById("ed-auth-status");
+        const btn = document.getElementById("ed-google-login-btn");
+        if (user && user.email) {
+          if (el) el.textContent = `Cloud Sync Aktif: ${user.email}`;
+          if (btn) btn.classList.add("hidden");
+        } else {
+          if (el) el.textContent = "Klik Login Google agar bisa Sync ke Cloud";
+          if (btn) btn.classList.remove("hidden");
+        }
+      };
+
+      onAuthStateChanged(auth, (user) => {
+        updateAuthLabel(user);
+      });
+
+      window.loginOwnerGoogle = async () => {
+        try {
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ login_hint: OWNER_EMAIL });
+          const cred = await signInWithPopup(auth, provider);
+          updateAuthLabel(cred.user);
+          if (typeof showToast === "function") showToast(`Login berhasil: ${cred.user.email}`);
+        } catch (err) {
+          console.error("Google login error:", err);
+          if (typeof showToast === "function") showToast(`Gagal login (${err.code || err.message})`);
         }
       };
 
       window.savePortfolioToCloud = async (cfg) => {
-        await ensureAuth();
+        if (!auth.currentUser) {
+          await window.loginOwnerGoogle();
+        }
         await setDoc(stateRef, { data: cfg, updatedAt: new Date().toISOString() }, { merge: true });
       };
 
-      ensureAuth().then(() => {
-        onSnapshot(
-          stateRef,
-          (snap) => {
-            if (!snap.exists()) return;
-            const remote = snap.data().data;
-            if (!remote) return;
-            if (remote.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, remote.personal);
-            if (Array.isArray(remote.experiences)) window.PORTFOLIO_CONFIG.experiences = remote.experiences;
-            if (Array.isArray(remote.gallery)) window.PORTFOLIO_CONFIG.gallery = remote.gallery;
-            if (Array.isArray(remote.skills)) window.PORTFOLIO_CONFIG.skills = remote.skills;
-            if (Array.isArray(remote.certifications)) window.PORTFOLIO_CONFIG.certifications = remote.certifications;
-            if (typeof window.hydrateAll === "function") window.hydrateAll();
-          },
-          (err) => {
-            console.error("Firestore onSnapshot error:", err);
-          }
-        );
-      });
+      onSnapshot(
+        stateRef,
+        (snap) => {
+          if (!snap.exists()) return;
+          const remote = snap.data().data;
+          if (!remote) return;
+          if (remote.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, remote.personal);
+          if (Array.isArray(remote.experiences)) window.PORTFOLIO_CONFIG.experiences = remote.experiences;
+          if (Array.isArray(remote.gallery)) window.PORTFOLIO_CONFIG.gallery = remote.gallery;
+          if (Array.isArray(remote.skills)) window.PORTFOLIO_CONFIG.skills = remote.skills;
+          if (Array.isArray(remote.certifications)) window.PORTFOLIO_CONFIG.certifications = remote.certifications;
+          if (typeof window.hydrateAll === "function") window.hydrateAll();
+        },
+        (err) => {
+          console.error("Firestore onSnapshot error:", err);
+        }
+      );
     } catch (err) {
       console.error("Firebase init error:", err);
     }
