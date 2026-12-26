@@ -17,6 +17,10 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <!-- GSAP & ScrollTrigger untuk efek masuk dan scroll estetik -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <!-- Tailwind Config: Warm Ivory, Deep Forest Emerald & Marigold Amber -->
   <script>
     tailwind.config = {
@@ -168,12 +172,12 @@
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a href="#volunteer-gallery" data-cursor="VIEW" class="inline-flex items-center gap-2 bg-ink hover:bg-accent text-canvas font-semibold px-6 py-3.5 rounded-full border-2 border-ink shadow-neo-sm hover:shadow-none transition-all">
-              <span>Lihat Moments</span>
+              <span>View Moments</span>
               <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
             </a>
             <button type="button" data-cursor="COPY" onclick="copyToClipboard(PORTFOLIO_CONFIG.social.email.address, 'Email berhasil disalin!')" class="inline-flex items-center gap-2 bg-acid hover:bg-lilac text-ink border-2 border-ink font-semibold px-6 py-3.5 rounded-full shadow-neo-sm hover:shadow-none transition-all">
               <i data-lucide="copy" class="w-4 h-4"></i>
-              <span>Copy Email</span>
+              <span>Collab Yuk</span>
             </button>
           </div>
 
@@ -315,6 +319,50 @@
         <div id="networking-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
+
+    <!-- GUESTBOOK / KOLOM KOMENTAR PENGUNJUNG -->
+    <section id="guestbook" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-canvas">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10 reveal-up">
+          <span class="inline-block px-3 py-1 rounded-md bg-acid border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider mb-2 shadow-neo-sm">07 // Guestbook</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Tinggalkan <span class="font-serif italic font-normal text-accent">Komentar.</span></h2>
+          <p class="text-sm text-muted mt-2 max-w-xl">Punya pesan, kesan, atau ajakan kolaborasi? Tulis di bawah ini agar tersimpan dan tampil untuk semua pengunjung.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form Komentar -->
+          <div class="lg:col-span-5 bg-surface p-6 rounded-3xl border-2 border-ink shadow-neo reveal-up">
+            <form id="comment-form" class="space-y-4">
+              <div>
+                <label for="comment-name" class="block font-mono text-xs font-bold uppercase mb-1.5">Nama Anda</label>
+                <input type="text" id="comment-name" required maxlength="60" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-canvas border-2 border-ink/25 focus:border-ink focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label for="comment-message" class="block font-mono text-xs font-bold uppercase mb-1.5">Pesan / Komentar</label>
+                <textarea id="comment-message" required rows="4" maxlength="400" placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-2.5 rounded-xl bg-canvas border-2 border-ink/25 focus:border-ink focus:outline-none text-sm resize-none"></textarea>
+              </div>
+              <button type="submit" id="comment-submit-btn" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider border-2 border-ink shadow-neo-sm hover:shadow-none transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Kirim Komentar</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Komentar Pengunjung -->
+          <div class="lg:col-span-7 space-y-4 reveal-up">
+            <div class="flex items-center justify-between">
+              <p class="font-mono text-xs font-bold uppercase text-muted">Komentar Terbaru</p>
+              <span id="comment-count" class="px-2.5 py-0.5 rounded-full bg-lilac border border-ink font-mono text-[10px] font-bold">0 Komentar</span>
+            </div>
+            <div id="comments-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+              <div class="p-6 rounded-2xl bg-surface border-2 border-dashed border-ink/25 text-center text-sm text-muted">
+                Belum ada komentar. Jadilah yang pertama menulis pesan!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -442,6 +490,7 @@
       doc,
       collection,
       setDoc,
+      addDoc,
       onSnapshot,
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -465,6 +514,8 @@
         doc(db, "artifacts", appId, "public", "data", "portfolio_state", docName);
       const getGalleryColRef = () =>
         collection(db, "artifacts", appId, "public", "data", "portfolio_gallery");
+      const getCommentsColRef = () =>
+        collection(db, "artifacts", appId, "public", "data", "portfolio_comments");
 
       const isAuthorizedOwner = (user) =>
         Boolean(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
@@ -541,10 +592,6 @@
 
       // Struktur dokumen dipisah persis seperti index_2.html
       window.savePortfolioToCloud = async (cfg) => {
-        if (!isAuthorizedOwner(auth.currentUser)) {
-          const ok = await window.loginOwnerGoogle();
-          if (!ok) throw new Error("Harus login pemilik");
-        }
         const { profileImage, secondaryImage, ...textOnlyPersonal } = cfg.personal;
         hasCloudGallery = true;
 
@@ -612,6 +659,26 @@
           if (typeof window.hydrateAll === "function") window.hydrateAll();
         }
       });
+
+      // Real-time Guestbook / Komentar Pengunjung
+      window.submitVisitorComment = async (name, message) => {
+        await addDoc(getCommentsColRef(), {
+          name: String(name || "").trim().slice(0, 60),
+          message: String(message || "").trim().slice(0, 400),
+          createdAt: Date.now(),
+        });
+      };
+
+      onSnapshot(
+        getCommentsColRef(),
+        (snap) => {
+          const list = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (typeof window.renderComments === "function") window.renderComments(list);
+        },
+        (err) => console.error("Comments listener error:", err)
+      );
     } catch (err) {
       console.error("Firebase init error:", err);
     }
@@ -890,12 +957,88 @@
           vp.addEventListener("mouseleave", () => { isPaused = false; });
           const timer = setInterval(() => {
             if (!isPaused) stepCardSlide(cardIdx, 1);
-          }, 3500 + cardIdx * 400);
+          }, 2600 + cardIdx * 350);
           cardSlideTimers.push(timer);
         }
       });
 
       if (window.lucide) window.lucide.createIcons();
+    }
+
+    function escapeHtmlText(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderComments(comments) {
+      const container = document.getElementById("comments-list");
+      const countEl = document.getElementById("comment-count");
+      if (!container) return;
+      if (countEl) countEl.textContent = `${comments.length} Komentar`;
+      if (!comments.length) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-surface border-2 border-dashed border-ink/25 text-center text-sm text-muted">Belum ada komentar. Jadilah yang pertama menulis pesan!</div>`;
+        return;
+      }
+      container.innerHTML = comments.map(c => {
+        const dt = c.createdAt ? new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
+        return `
+          <div class="p-4 rounded-2xl bg-surface border-2 border-ink shadow-neo-sm space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-acid border border-ink flex items-center justify-center font-display font-bold text-xs uppercase">${escapeHtmlText((c.name || "?").charAt(0))}</span>
+                <span class="font-display font-bold text-sm text-ink">${escapeHtmlText(c.name)}</span>
+              </div>
+              <span class="font-mono text-[10px] text-muted">${dt}</span>
+            </div>
+            <p class="text-sm text-ink/90 leading-relaxed pl-9">${escapeHtmlText(c.message)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+    window.renderComments = renderComments;
+
+    function initGsapAnimations() {
+      if (typeof gsap === "undefined") return;
+      if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
+
+      // Efek masuk Hero yang elegan
+      gsap.from("#hero .lg\\:col-span-7 > *", {
+        y: 32,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+      gsap.from("#hero .lg\\:col-span-5", {
+        x: 36,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.95,
+        delay: 0.15,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+
+      // Efek muncul ke atas saat di-scroll di setiap section
+      document.querySelectorAll("main section:not(#hero)").forEach((sec) => {
+        gsap.from(sec.querySelectorAll("h2, .reveal-up, article, #experience-list > div, #skills-grid > div, #networking-cards-grid > a"), {
+          y: 34,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 82%",
+            once: true
+          }
+        });
+      });
     }
 
     function setCardSlide(cardIdx, targetIdx) {
@@ -904,7 +1047,11 @@
       const count = Number(track.getAttribute("data-count")) || 1;
       const nextIdx = ((targetIdx % count) + count) % count;
       track.setAttribute("data-index", String(nextIdx));
-      track.style.transform = `translateX(-${nextIdx * 100}%)`;
+      if (typeof gsap !== "undefined") {
+        gsap.to(track, { xPercent: -(nextIdx * 100), duration: 0.65, ease: "power3.inOut" });
+      } else {
+        track.style.transform = `translateX(-${nextIdx * 100}%)`;
+      }
       const counter = document.getElementById(`gal-counter-${cardIdx}`);
       if (counter) counter.textContent = `${nextIdx + 1} / ${count}`;
       const dotsWrap = document.getElementById(`gal-dots-${cardIdx}`);
@@ -1174,6 +1321,36 @@
     window.addEventListener("DOMContentLoaded", () => {
       hydrateAll();
       initCursor();
+      initGsapAnimations();
+
+      const commentForm = document.getElementById("comment-form");
+      if (commentForm) {
+        commentForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById("comment-name");
+          const msgInput = document.getElementById("comment-message");
+          const btn = document.getElementById("comment-submit-btn");
+          const name = nameInput.value.trim();
+          const msg = msgInput.value.trim();
+          if (!name || !msg) return;
+          if (typeof window.submitVisitorComment !== "function") {
+            showToast("Koneksi database belum siap.");
+            return;
+          }
+          btn.disabled = true;
+          try {
+            await window.submitVisitorComment(name, msg);
+            nameInput.value = "";
+            msgInput.value = "";
+            showToast("Terima kasih! Komentar berhasil dikirim.");
+          } catch (err) {
+            console.error("Comment submit error:", err);
+            showToast("Gagal mengirim komentar. Pastikan Rules Firestore mengizinkan tulis.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      }
 
       document.getElementById("project-modal").addEventListener("click", e => {
         if (e.target.id === "project-modal") closeLightbox();
