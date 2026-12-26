@@ -6,10 +6,10 @@
   <meta name="description" content="Ryaas Rasyid Al-Fara — Mahasiswa Psikologi, Pemimpin Organisasi, & Enthusiast Pasar Modal" />
   <title>Ryaas Rasyid Al-Fara — Portfolio</title>
 
-  <!-- Google Fonts: Bricolage Grotesque, Newsreader, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Google Fonts: Fraunces, Space Grotesk, Inter, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,25 +31,25 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['Bricolage Grotesque', 'sans-serif'],
-            serif: ['Newsreader', 'serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
           },
           colors: {
-            canvas: '#EFECE2',
-            ink: '#0E0E10',
-            muted: '#575652',
-            accent: '#FF4522',
-            acid: '#D4FF33',
-            lilac: '#C7B8FF',
-            surface: '#E6E2D6',
-            borderline: '#CFCAC0',
+            canvas: 'var(--bg-canvas)',
+            ink: 'var(--text-ink)',
+            muted: 'var(--text-muted)',
+            accent: 'var(--color-accent)',
+            acid: 'var(--color-acid)',
+            lilac: 'var(--color-lilac)',
+            surface: 'var(--bg-surface)',
+            borderline: 'var(--border-line)',
           },
           boxShadow: {
-            'neo': '6px 6px 0px 0px #0E0E10',
-            'neo-sm': '3px 3px 0px 0px #0E0E10',
-            'neo-accent': '6px 6px 0px 0px #FF4522',
+            'neo': '5px 5px 0px 0px var(--shadow-color)',
+            'neo-sm': '3px 3px 0px 0px var(--shadow-color)',
+            'neo-accent': '5px 5px 0px 0px var(--color-accent)',
           }
         },
       },
@@ -57,9 +57,17 @@
   </script>
 
   <style>
+    /* Rich Editorial Palette: Warm Ivory, Deep Forest Emerald & Marigold Amber */
     :root {
-      --bg-canvas: #EFECE2;
-      --text-ink: #0E0E10;
+      --bg-canvas: #FAF7F0;
+      --bg-surface: #EFE9DC;
+      --text-ink: #132A23;
+      --text-muted: #4A5D56;
+      --border-line: #C7BFA9;
+      --color-accent: #D95D39;
+      --color-acid: #F2B84B;
+      --color-lilac: #CBE3D8;
+      --shadow-color: #132A23;
     }
 
     *, *::before, *::after {
@@ -72,13 +80,12 @@
     body {
       background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(at 12% 10%, rgba(212, 255, 51, 0.22) 0px, transparent 42%),
-        radial-gradient(at 88% 18%, rgba(199, 184, 255, 0.30) 0px, transparent 45%),
-        radial-gradient(at 78% 72%, rgba(255, 69, 34, 0.14) 0px, transparent 42%),
-        radial-gradient(at 15% 85%, rgba(199, 184, 255, 0.22) 0px, transparent 45%);
+        radial-gradient(at 8% 8%, rgba(242, 184, 75, 0.22) 0px, transparent 42%),
+        radial-gradient(at 92% 14%, rgba(203, 227, 216, 0.65) 0px, transparent 48%),
+        radial-gradient(at 78% 85%, rgba(217, 93, 57, 0.14) 0px, transparent 45%);
       background-attachment: fixed;
       color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -88,7 +95,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 90;
-      opacity: 0.03;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
@@ -104,45 +111,22 @@
       right: -4px;
       bottom: 4px;
       height: 42%;
-      background: #D4FF33;
+      background: var(--color-acid);
       z-index: -1;
       transform: rotate(-1.2deg);
       border-radius: 4px;
     }
 
     .tape-strip {
-      background: rgba(212, 255, 51, 0.72);
-      border: 1px solid rgba(14, 14, 16, 0.35);
+      background: color-mix(in srgb, var(--color-acid) 75%, transparent);
+      border: 1px solid color-mix(in srgb, var(--text-ink) 35%, transparent);
       backdrop-filter: blur(2px);
     }
 
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #EFECE2; }
-    ::-webkit-scrollbar-thumb { background: #0E0E10; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #FF4522; }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 24s linear infinite;
-    }
-    .animate-marquee:hover { animation-play-state: paused; }
-
-    @keyframes stampSpin {
-      to { transform: rotate(360deg); }
-    }
-    .stamp-spin {
-      animation: stampSpin 16s linear infinite;
-    }
-
-    .modal-backdrop {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--text-ink); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
 
     .social-brand-icon { font-size: 1.15rem; line-height: 1; }
     .social-brand-icon.linkedin { color: #0A66C2; }
@@ -264,13 +248,7 @@
               </a>
             </div>
 
-            <div class="pt-3 flex flex-wrap items-center gap-2.5">
-              <div id="hero-social-links" class="flex items-center gap-2"></div>
-              <button type="button" onclick="copyToClipboard(PORTFOLIO_CONFIG.social.email.address, 'Email berhasil disalin!')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface hover:bg-acid border-2 border-ink font-mono text-xs font-bold text-ink transition-colors">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copy Email</span>
-              </button>
-            </div>
+            <div id="hero-social-links" class="flex items-center gap-2.5 pt-2"></div>
           </div>
 
           <div class="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
@@ -587,6 +565,90 @@
     </span>
     <span id="toast-message" class="font-mono text-xs sm:text-sm font-medium">Berhasil!</span>
   </div>
+
+  <!-- MODAL PIN UNTUK MEMBUKA EDITOR -->
+  <div id="pin-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[100] hidden items-center justify-center px-4 bg-ink/80 modal-backdrop">
+    <div class="bg-canvas text-ink w-full max-w-xs rounded-3xl border-2 border-ink shadow-neo p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-full bg-acid border border-ink font-mono text-[10px] font-bold uppercase tracking-wider">OWNER ACCESS</span>
+        <button id="close-pin-btn" type="button" class="w-8 h-8 rounded-full bg-surface hover:bg-ink hover:text-canvas border border-ink/20 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-xl">Masukkan PIN Editor</h3>
+        <p class="text-xs text-muted mt-1">Hanya pemilik yang dapat mengubah informasi &amp; foto.</p>
+      </div>
+      <form id="pin-form" class="space-y-3">
+        <input type="password" id="pin-input" inputmode="numeric" placeholder="Masukkan PIN..." required class="w-full px-4 py-3 rounded-2xl bg-surface border-2 border-ink/25 text-center font-mono text-base tracking-[0.25em] focus:outline-none focus:border-ink" />
+        <p id="pin-error" class="hidden text-xs font-mono text-accent text-center font-semibold">PIN salah, coba lagi.</p>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-ink hover:bg-accent text-canvas font-bold text-xs uppercase tracking-wider transition-colors">Buka Panel Editor</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDITOR DRAWER (EDIT INFORMASI & TAMBAH FOTO) -->
+  <aside id="quick-editor-drawer" aria-label="Editor Informasi & Foto" class="fixed inset-y-0 right-0 z-[99] w-full max-w-md bg-canvas text-ink border-l-2 border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-ink text-canvas flex items-center justify-between border-b border-white/15 shrink-0">
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-acid block">PORTFOLIO STUDIO</span>
+        <h2 class="font-display font-bold text-lg">Edit Informasi &amp; Foto</h2>
+      </div>
+      <button id="close-editor-btn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="p-5 overflow-y-auto flex-1 space-y-5 text-sm">
+      <!-- Info Utama -->
+      <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
+        <p class="font-mono text-xs uppercase font-bold text-ink">1. Teks Utama</p>
+        <div>
+          <label class="block text-xs text-muted mb-1">Nama Lengkap</label>
+          <input type="text" id="ed-fullname" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-muted mb-1">Tagline</label>
+          <input type="text" id="ed-tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-muted mb-1">Deskripsi Hero</label>
+          <textarea id="ed-hero-desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-muted mb-1">Perkenalan Singkat (About)</label>
+          <textarea id="ed-about" rows="3" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs"></textarea>
+        </div>
+      </div>
+
+      <!-- Foto Profil & Kegiatan -->
+      <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
+        <p class="font-mono text-xs uppercase font-bold text-ink">2. Foto Profil &amp; About</p>
+        <div class="space-y-2">
+          <label class="block text-xs text-muted">Foto Profil (Hero)</label>
+          <input type="file" id="ed-hero-file" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-ink file:bg-acid file:text-ink file:font-semibold" />
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs text-muted">Foto Kegiatan (About)</label>
+          <input type="file" id="ed-about-file" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-ink file:bg-acid file:text-ink file:font-semibold" />
+        </div>
+      </div>
+
+      <!-- Pengalaman & Moments -->
+      <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="font-mono text-xs uppercase font-bold text-ink">3. Pengalaman &amp; Foto</p>
+          <button type="button" onclick="addNewExperienceCard()" class="px-3 py-1 rounded-lg bg-acid text-ink border border-ink font-mono text-[11px] font-bold hover:bg-accent hover:text-white transition-colors">+ Tambah Kartu</button>
+        </div>
+        <div id="ed-gallery-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <div class="p-4 bg-surface border-t-2 border-ink flex gap-2 shrink-0">
+      <button id="save-editor-btn" type="button" class="flex-1 py-3 rounded-xl bg-ink hover:bg-accent text-canvas font-bold text-xs uppercase tracking-wider transition-colors">Simpan Perubahan</button>
+      <button id="download-html-btn" type="button" class="flex-1 py-3 rounded-xl bg-acid hover:bg-acid/80 text-ink border border-ink font-bold text-xs uppercase tracking-wider transition-colors">Download HTML</button>
+    </div>
+  </aside>
 
   <script>
     const PORTFOLIO_CONFIG = {
@@ -1021,12 +1083,14 @@
         { key: "email", icon: "fa-solid fa-envelope", data: social.email },
         { key: "whatsapp", icon: "fa-brands fa-whatsapp", data: social.whatsapp }
       ];
-
-      document.getElementById("hero-social-links").innerHTML = platforms.map(p => `
-        <a href="${p.data.url}" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm flex items-center justify-center transition-all">
-          <i class="${p.icon} social-brand-icon ${p.key}"></i>
-        </a>
-      `).join("");
+      const heroSocialEl = document.getElementById("hero-social-links");
+      if (heroSocialEl) {
+        heroSocialEl.innerHTML = platforms.map(p => `
+          <a href="${p.data.url}" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm flex items-center justify-center transition-all">
+            <i class="${p.icon} social-brand-icon ${p.key}"></i>
+          </a>
+        `).join("");
+      }
 
       document.getElementById("footer-social-links").innerHTML = platforms.map(p => `
         <a href="${p.data.url}" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent text-canvas flex items-center justify-center transition-colors">
@@ -1199,61 +1263,194 @@
         openIcon.classList.toggle("hidden", open);
         closeIcon.classList.toggle("hidden", !open);
       };
-      mobileBtn.addEventListener("click", () => setDrawer(mobileBtn.getAttribute("aria-expanded") !== "true"));
-      document.querySelectorAll(".mobile-nav-link").forEach(a => a.addEventListener("click", () => setDrawer(false)));
 
-      // Back to Top
-      document.getElementById("back-to-top-btn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-      // Scroll Progress & Nav Style
-      const progressBar = document.getElementById("scroll-progress-bar");
-      const navContainer = document.getElementById("nav-container");
-      window.addEventListener("scroll", () => {
-        const st = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (max > 0) progressBar.style.width = `${(st / max) * 100}%`;
-        if (st > 24) {
-          navContainer.classList.add("bg-canvas/90", "backdrop-blur-md", "border-ink", "shadow-neo-sm");
-          navContainer.classList.remove("border-transparent");
-        } else {
-          navContainer.classList.remove("bg-canvas/90", "backdrop-blur-md", "border-ink", "shadow-neo-sm");
-          navContainer.classList.add("border-transparent");
-        }
-      }, { passive: true });
-
-      // Contact Form
-      document.getElementById("portfolio-contact-form").addEventListener("submit", async e => {
-        e.preventDefault();
-        const fb = document.getElementById("form-feedback");
-        const name = document.getElementById("contact-name").value.trim();
-        const email = document.getElementById("contact-email").value.trim();
-        const subject = document.getElementById("contact-subject").value.trim();
-        const message = document.getElementById("contact-message").value.trim();
-        if (!name || !email || !subject || !message) {
-          fb.textContent = "Mohon lengkapi semua kolom.";
-          fb.className = "p-3.5 rounded-2xl text-sm font-medium border-2 bg-accent/10 border-accent text-accent";
-          return;
-        }
-        fb.textContent = "Pesan berhasil dikirim! Terima kasih.";
-        fb.className = "p-3.5 rounded-2xl text-sm font-medium border-2 bg-acid/45 border-ink text-ink";
-        e.target.reset();
+      mobileBtn.addEventListener("click", () => {
+        const isOpen = mobileBtn.getAttribute("aria-expanded") === "true";
+        setDrawer(!isOpen);
       });
 
-      // Lenis & GSAP
-      if (window.Lenis) {
-        const lenis = new Lenis({ duration: 1.0, smoothWheel: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => setDrawer(false));
+      });
+
+      // Quick Editor Drawer Handlers (Hidden + Protected by PIN)
+      const EDITOR_PIN = "1234"; // Ubah PIN di sini sesuai keinginan Anda
+      const editorDrawer = document.getElementById("quick-editor-drawer");
+      const closeEditorBtn = document.getElementById("close-editor-btn");
+      const saveEditorBtn = document.getElementById("save-editor-btn");
+      const downloadHtmlBtn = document.getElementById("download-html-btn");
+      const pinModal = document.getElementById("pin-modal");
+      const pinForm = document.getElementById("pin-form");
+      const pinInput = document.getElementById("pin-input");
+      const pinError = document.getElementById("pin-error");
+      const closePinBtn = document.getElementById("close-pin-btn");
+
+      function openPinModal() {
+        pinInput.value = "";
+        pinError.classList.add("hidden");
+        pinModal.classList.remove("hidden");
+        pinModal.classList.add("flex");
+        setTimeout(() => pinInput.focus(), 50);
       }
-      if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.utils.toArray(".reveal-up").forEach(el => {
-          gsap.from(el, {
-            y: 24, opacity: 0, duration: 0.55, ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true }
-          });
+
+      function closePinModal() {
+        pinModal.classList.add("hidden");
+        pinModal.classList.remove("flex");
+      }
+
+      function openEditor() {
+        document.getElementById("ed-fullname").value = PORTFOLIO_CONFIG.personal.fullName;
+        document.getElementById("ed-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
+        document.getElementById("ed-hero-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
+        document.getElementById("ed-about").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
+        renderEditorGallery();
+        editorDrawer.classList.remove("translate-x-full");
+      }
+
+      function closeEditor() {
+        editorDrawer.classList.add("translate-x-full");
+      }
+
+      // Pintasan keyboard: Ctrl + E untuk membuka modal PIN
+      document.addEventListener("keydown", e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
+          e.preventDefault();
+          openPinModal();
+        }
+      });
+
+      // Pintasan HP/Mouse: Klik logo RYAAS RASYID sebanyak 5x
+      const brandLogo = document.querySelector('a[href="#hero"]');
+      let tapCount = 0;
+      let tapTimer = null;
+      if (brandLogo) {
+        brandLogo.addEventListener("click", () => {
+          tapCount++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
+          if (tapCount >= 5) {
+            tapCount = 0;
+            openPinModal();
+          }
         });
       }
+
+      closePinBtn.addEventListener("click", closePinModal);
+      pinModal.addEventListener("click", e => {
+        if (e.target.id === "pin-modal") closePinModal();
+      });
+
+      pinForm.addEventListener("submit", e => {
+        e.preventDefault();
+        if (pinInput.value.trim() === EDITOR_PIN) {
+          closePinModal();
+          openEditor();
+          showToast("Akses editor dibuka.");
+        } else {
+          pinError.classList.remove("hidden");
+          pinInput.value = "";
+          pinInput.focus();
+        }
+      });
+
+      function readFileAsDataURL(file, cb) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => cb(e.target.result);
+        reader.readAsDataURL(file);
+      }
+
+      window.renderEditorGallery = function() {
+        const list = document.getElementById("ed-gallery-list");
+        list.innerHTML = PORTFOLIO_CONFIG.gallery.map((g, idx) => `
+          <div class="p-3 rounded-xl bg-canvas border border-borderline space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold text-accent">KARTU #${idx + 1}</span>
+              <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${idx},1); renderGalleryCards(); renderEditorGallery();" class="text-[11px] font-mono text-red-600 hover:underline">Hapus</button>
+            </div>
+            <input type="text" value="${g.title}" onchange="PORTFOLIO_CONFIG.gallery[${idx}].title=this.value" placeholder="Judul" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs font-semibold" />
+            <input type="text" value="${g.category}" onchange="PORTFOLIO_CONFIG.gallery[${idx}].category=this.value" placeholder="Kategori (Organisasi / Volunteer / dll)" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs" />
+            <textarea rows="2" onchange="PORTFOLIO_CONFIG.gallery[${idx}].caption=this.value" placeholder="Cerita singkat" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs">${g.caption}</textarea>
+            <div class="space-y-1">
+              <label class="block text-[10px] font-mono text-muted">Tambah Foto ke Slide Kartu Ini (${(g.images || []).length} foto)</label>
+              <input type="file" accept="image/*" multiple onchange="addPhotosToCard(event, ${idx})" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2 file:rounded file:border file:border-ink file:bg-acid file:text-ink" />
+            </div>
+          </div>
+        `).join("");
+      };
+
+      window.addNewExperienceCard = function() {
+        PORTFOLIO_CONFIG.gallery.unshift({
+          id: "gal-" + Date.now(),
+          title: "Pengalaman Baru",
+          category: "Pengalaman",
+          year: "2026",
+          location: "Surakarta",
+          images: ["https://placehold.co/960x640/EFECE6/0E0E10?text=FOTO+BARU"],
+          caption: "Deskripsi singkat pengalaman Anda."
+        });
+        renderGalleryCards();
+        renderEditorGallery();
+      };
+
+      window.addPhotosToCard = function(event, idx) {
+        const files = Array.from(event.target.files || []);
+        files.forEach(file => {
+          readFileAsDataURL(file, dataUrl => {
+            if (!PORTFOLIO_CONFIG.gallery[idx].images) PORTFOLIO_CONFIG.gallery[idx].images = [];
+            PORTFOLIO_CONFIG.gallery[idx].images.push(dataUrl);
+            renderGalleryCards();
+            renderEditorGallery();
+          });
+        });
+      };
+
+      closeEditorBtn.addEventListener("click", closeEditor);
+
+      document.getElementById("ed-hero-file").addEventListener("change", e => {
+        readFileAsDataURL(e.target.files[0], url => {
+          PORTFOLIO_CONFIG.personal.profileImage = url;
+          document.getElementById("hero-profile-img").src = url;
+          showToast("Foto profil diperbarui!");
+        });
+      });
+
+      document.getElementById("ed-about-file").addEventListener("change", e => {
+        readFileAsDataURL(e.target.files[0], url => {
+          PORTFOLIO_CONFIG.personal.secondaryImage = url;
+          document.getElementById("about-secondary-img").src = url;
+          showToast("Foto kegiatan diperbarui!");
+        });
+      });
+
+      saveEditorBtn.addEventListener("click", () => {
+        PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-fullname").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
+        PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
+        PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-hero-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
+        PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("ed-about").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
+
+        document.getElementById("hero-tagline").textContent = PORTFOLIO_CONFIG.personal.tagline;
+        document.getElementById("hero-description").textContent = PORTFOLIO_CONFIG.personal.shortDescription;
+        document.getElementById("about-intro-text").textContent = PORTFOLIO_CONFIG.personal.aboutNarrative;
+        renderGalleryCards();
+        showToast("Perubahan berhasil diterapkan!");
+      });
+
+      downloadHtmlBtn.addEventListener("click", () => {
+        const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const updated = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
+        const finalHtml = rawHtml.replace(/const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/, updated);
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("File index.html terbaru berhasil diunduh!");
+      });
     });
   </script>
 </body>
