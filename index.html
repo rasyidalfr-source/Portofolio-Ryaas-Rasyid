@@ -418,6 +418,7 @@
   <!-- Firebase Cloud Sync (Real-time Cross-Device) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -431,26 +432,47 @@
 
     try {
       const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
       const db = getFirestore(app);
       const stateRef = doc(db, "artifacts", "ryaas-portfolio-v2", "public", "data", "portfolio_state", "full_config");
 
+      // Login anonim otomatis agar lolos Security Rules yang butuh request.auth != null
+      const ensureAuth = async () => {
+        if (!auth.currentUser) {
+          try {
+            await signInAnonymously(auth);
+          } catch (authErr) {
+            console.warn("Anonymous auth tidak aktif:", authErr.code);
+          }
+        }
+      };
+
       window.savePortfolioToCloud = async (cfg) => {
+        await ensureAuth();
         await setDoc(stateRef, { data: cfg, updatedAt: new Date().toISOString() }, { merge: true });
       };
 
-      onSnapshot(stateRef, (snap) => {
-        if (!snap.exists()) return;
-        const remote = snap.data().data;
-        if (!remote) return;
-        if (remote.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, remote.personal);
-        if (Array.isArray(remote.experiences)) window.PORTFOLIO_CONFIG.experiences = remote.experiences;
-        if (Array.isArray(remote.gallery)) window.PORTFOLIO_CONFIG.gallery = remote.gallery;
-        if (Array.isArray(remote.skills)) window.PORTFOLIO_CONFIG.skills = remote.skills;
-        if (Array.isArray(remote.certifications)) window.PORTFOLIO_CONFIG.certifications = remote.certifications;
-        if (typeof window.hydrateAll === "function") window.hydrateAll();
+      ensureAuth().then(() => {
+        onSnapshot(
+          stateRef,
+          (snap) => {
+            if (!snap.exists()) return;
+            const remote = snap.data().data;
+            if (!remote) return;
+            if (remote.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, remote.personal);
+            if (Array.isArray(remote.experiences)) window.PORTFOLIO_CONFIG.experiences = remote.experiences;
+            if (Array.isArray(remote.gallery)) window.PORTFOLIO_CONFIG.gallery = remote.gallery;
+            if (Array.isArray(remote.skills)) window.PORTFOLIO_CONFIG.skills = remote.skills;
+            if (Array.isArray(remote.certifications)) window.PORTFOLIO_CONFIG.certifications = remote.certifications;
+            if (typeof window.hydrateAll === "function") window.hydrateAll();
+          },
+          (err) => {
+            console.error("Firestore onSnapshot error:", err);
+          }
+        );
       });
     } catch (err) {
-      console.error("Firebase sync error:", err);
+      console.error("Firebase init error:", err);
     }
   </script>
 
@@ -950,12 +972,17 @@
       });
 
       hydrateAll();
+      try {
+        localStorage.setItem("ryaas_portfolio_backup", JSON.stringify(PORTFOLIO_CONFIG));
+      } catch (_) {}
       if (typeof window.savePortfolioToCloud === "function") {
         try {
           await window.savePortfolioToCloud(PORTFOLIO_CONFIG);
           showToast("Tersimpan & tersinkron ke semua device!");
         } catch (err) {
-          showToast("Lokal diperbarui (gagal sync Cloud).");
+          console.error("Detail gagal sync:", err);
+          const reason = err?.code || err?.message || "unknown";
+          showToast(`Gagal sync (${reason})`);
         }
       } else {
         showToast("Perubahan diterapkan!");
