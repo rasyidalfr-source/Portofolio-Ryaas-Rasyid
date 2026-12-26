@@ -142,11 +142,49 @@
     /* Hide scrollbar for clean swipeable slide */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Running Text (Marquee) */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    /* Grounded Stamp Slow Spin */
+    @keyframes stampSpin {
+      to { transform: rotate(360deg); }
+    }
+    .stamp-spin {
+      animation: stampSpin 16s linear infinite;
+    }
+
+    /* Custom Desktop Cursor */
+    @media (pointer: fine) {
+      #custom-cursor { display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee, .stamp-spin { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-canvas text-ink selection:bg-acid selection:text-ink">
 
   <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Interactive Desktop Cursor -->
+  <div
+    id="custom-cursor"
+    aria-hidden="true"
+    class="hidden fixed top-0 left-0 z-[110] pointer-events-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-acid border border-acid font-mono text-[10px] font-bold tracking-wider uppercase transition-[width,height,padding,background-color] duration-150 w-3.5 h-3.5"
+  >
+    <span id="custom-cursor-label" class="hidden whitespace-nowrap"></span>
+  </div>
 
   <!-- NAVIGATION BAR -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 md:py-4">
@@ -880,7 +918,7 @@
             <div class="relative bg-ink aspect-[4/3] overflow-hidden select-none" id="gal-viewport-${cardIdx}">
               <div id="gal-track-${cardIdx}" class="flex h-full transition-transform duration-500 ease-out">
                 ${imgs.map((src, imgIdx) => `
-                  <div class="w-full h-full shrink-0 cursor-zoom-in" onclick="zoomGalleryCard(${cardIdx})">
+                  <div class="w-full h-full shrink-0 cursor-zoom-in" data-cursor="ZOOM" onclick="zoomGalleryCard(${cardIdx})">
                     <img src="${src}" alt="${item.title} ${imgIdx + 1}" class="w-full h-full object-cover" />
                   </div>
                 `).join("")}
@@ -1059,7 +1097,7 @@
             <div class="flex flex-wrap gap-1.5">
               ${p.tools.map(t => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/10 text-canvas/85">${t}</span>`).join("")}
             </div>
-            <button type="button" onclick="openProjectDetail('${p.id}')" class="px-4 py-2 rounded-full bg-acid text-ink hover:bg-accent hover:text-white font-bold text-xs transition-colors">Detail</button>
+            <button type="button" data-cursor="DETAIL" onclick="openProjectDetail('${p.id}')" class="px-4 py-2 rounded-full bg-acid text-ink hover:bg-accent hover:text-white font-bold text-xs transition-colors">Detail</button>
           </div>
         </article>
       `).join("");
@@ -1086,7 +1124,7 @@
       const heroSocialEl = document.getElementById("hero-social-links");
       if (heroSocialEl) {
         heroSocialEl.innerHTML = platforms.map(p => `
-          <a href="${p.data.url}" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm flex items-center justify-center transition-all">
+          <a href="${p.data.url}" data-cursor="OPEN" ${p.key !== "email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="w-10 h-10 rounded-2xl bg-canvas hover:bg-acid text-ink border-2 border-ink shadow-neo-sm flex items-center justify-center transition-all">
             <i class="${p.icon} social-brand-icon ${p.key}"></i>
           </a>
         `).join("");
@@ -1132,7 +1170,7 @@
       `).join("");
 
       document.getElementById("certifications-list").innerHTML = certifications.map((c, idx) => `
-        <article onclick="openCertPhoto(${idx})" class="group cursor-pointer rounded-2xl bg-canvas border-2 border-ink shadow-neo-sm hover:shadow-neo hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
+        <article onclick="openCertPhoto(${idx})" data-cursor="ZOOM" class="group cursor-pointer rounded-2xl bg-canvas border-2 border-ink shadow-neo-sm hover:shadow-neo hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
           <div class="relative aspect-[16/10] bg-surface border-b-2 border-ink overflow-hidden">
             <img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-ink/85 text-acid font-mono text-[10px] font-bold">${c.year}</span>
@@ -1155,33 +1193,9 @@
       ];
 
       document.getElementById("networking-cards-grid").innerHTML = netItems.map(n => `
-        <a href="${n.url}" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px]">
+        <a href="${n.url}" data-cursor="OPEN" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} class="group p-6 rounded-3xl bg-canvas border-2 border-ink shadow-neo-sm hover:bg-ink hover:text-canvas hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px]">
           <div class="flex items-start justify-between">
-            <span class="w-11 h-11 rounded-2xl bg-acid group-hover:bg-accent text-ink border-2 border-ink flex items-center justify-center">
-              <i class="${n.icon} social-brand-icon ${n.cls}"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-5 h-5 group-hover:text-acid"></i>
-          </div>
-          <div class="mt-4">
-            <h3 class="font-display font-bold text-lg">${n.name}</h3>
-            <p class="font-mono text-xs text-accent group-hover:text-acid mb-1 break-all">${n.handle}</p>
-            <p class="text-xs text-muted group-hover:text-canvas/80">${n.desc}</p>
-          </div>
-        </a>
-      `).join("");
-
-      document.getElementById("direct-contact-list").innerHTML = netItems.map(n => `
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-surface border-2 border-ink/20 hover:border-ink">
-          <a href="${n.url}" ${n.ext ? 'target="_blank" rel="noopener noreferrer"' : ""} class="flex items-center gap-3 min-w-0 flex-1">
-            <span class="w-9 h-9 rounded-xl bg-canvas border border-ink flex items-center justify-center shrink-0">
-              <i class="${n.icon} social-brand-icon ${n.cls}"></i>
-            </span>
-            <div class="min-w-0">
-              <p class="font-mono text-[10px] uppercase text-muted font-bold">${n.name}</p>
-              <p class="font-semibold text-sm truncate">${n.handle}</p>
-            </div>
-          </a>
-          <button type="button" onclick="copyToClipboard('${n.handle}', '${n.name} disalin!')" class="p-2 rounded-xl bg-canvas hover:bg-acid border border-ink shrink-0 ml-2">
+          <button type="button" data-cursor="COPY" onclick="copyToClipboard('${n.handle}', '${n.name} disalin!')" class="p-2 rounded-xl bg-canvas hover:bg-acid border border-ink shrink-0 ml-2">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -1193,8 +1207,43 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    /* CUSTOM INTERACTIVE DESKTOP CURSOR */
+    function initCustomCursor() {
+      const cursor = document.getElementById("custom-cursor");
+      const label = document.getElementById("custom-cursor-label");
+      if (!cursor || !label || !window.gsap || !window.matchMedia("(pointer: fine)").matches) return;
+
+      const xTo = gsap.quickTo(cursor, "x", { duration: 0.16, ease: "power3.out" });
+      const yTo = gsap.quickTo(cursor, "y", { duration: 0.16, ease: "power3.out" });
+
+      window.addEventListener("mousemove", (e) => {
+        xTo(e.clientX);
+        yTo(e.clientY);
+      });
+
+      document.addEventListener("mouseover", (e) => {
+        const target = e.target.closest("[data-cursor]");
+        if (target) {
+          label.textContent = target.getAttribute("data-cursor");
+          label.classList.remove("hidden");
+          cursor.classList.remove("w-3.5", "h-3.5", "bg-ink", "text-acid");
+          cursor.classList.add("w-auto", "h-8", "px-3.5", "bg-acid", "text-ink", "border-ink", "shadow-neo-sm");
+        }
+      });
+
+      document.addEventListener("mouseout", (e) => {
+        const target = e.target.closest("[data-cursor]");
+        if (target) {
+          label.classList.add("hidden");
+          cursor.classList.add("w-3.5", "h-3.5", "bg-ink", "text-acid");
+          cursor.classList.remove("w-auto", "h-8", "px-3.5", "bg-acid", "text-ink", "border-ink", "shadow-neo-sm");
+        }
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       hydrateAll();
+      initCustomCursor();
 
       // Live Surakarta Clock
       const clockEl = document.getElementById("surakarta-live-clock");
