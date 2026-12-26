@@ -355,7 +355,7 @@
     <div class="p-4 bg-ink text-canvas flex items-center justify-between">
       <div>
         <h2 class="font-display font-bold text-base">Quick Editor (URL Mode)</h2>
-        <p id="ed-auth-status" class="font-mono text-[10px] text-acid">Mode: Belum login Google pemilik</p>
+        <p id="ed-auth-status" class="font-mono text-[10px] text-acid">Mode: Belum login pemilik</p>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" id="ed-google-login-btn" onclick="loginOwnerGoogle()" class="px-2.5 py-1.5 rounded-lg bg-acid text-ink font-mono text-[10px] font-bold hover:bg-accent hover:text-white transition-colors">
@@ -365,6 +365,16 @@
       </div>
     </div>
     <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
+      <!-- Alternatif Login Email & Password Pemilik (persis seperti index_2.html) -->
+      <div id="ed-email-login-box" class="p-3 rounded-2xl bg-lilac/40 border-2 border-ink space-y-2">
+        <p class="font-mono font-bold uppercase text-ink text-[10px]">Login Pemilik (Jika Popup Google Gagal)</p>
+        <input type="email" id="ed-auth-email" value="rasyidalfr@gmail.com" placeholder="Email pemilik" class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 font-mono text-[11px]" />
+        <input type="password" id="ed-auth-pass" placeholder="Password Firebase" class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 font-mono text-[11px]" />
+        <button type="button" onclick="loginOwnerEmail()" class="w-full py-2 rounded-xl bg-ink hover:bg-accent text-canvas font-mono text-[11px] font-bold uppercase transition-colors">
+          Masuk dengan Email &amp; Password
+        </button>
+      </div>
+
       <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
         <p class="font-mono font-bold uppercase text-ink">1. Identitas &amp; Foto Utama (URL / Drive)</p>
         <input type="text" id="ed-hero-url" placeholder="Link Foto Profil Hero" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-[11px]" />
@@ -423,6 +433,7 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -463,12 +474,15 @@
       const updateAuthLabel = (user) => {
         const el = document.getElementById("ed-auth-status");
         const btn = document.getElementById("ed-google-login-btn");
+        const emailBox = document.getElementById("ed-email-login-box");
         if (isAuthorizedOwner(user)) {
           if (el) el.textContent = `Cloud Sync Aktif: ${user.email}`;
           if (btn) btn.classList.add("hidden");
+          if (emailBox) emailBox.classList.add("hidden");
         } else {
-          if (el) el.textContent = "Klik Login Google agar bisa Sync ke Cloud";
+          if (el) el.textContent = "Login Google atau Email agar bisa Sync";
           if (btn) btn.classList.remove("hidden");
+          if (emailBox) emailBox.classList.remove("hidden");
         }
       };
 
@@ -496,6 +510,30 @@
           return true;
         } catch (err) {
           console.error("Google login error:", err);
+          if (typeof showToast === "function") showToast(`Gagal Google (${err.code || err.message}) - pakai Email di bawah`);
+          return false;
+        }
+      };
+
+      window.loginOwnerEmail = async () => {
+        const email = document.getElementById("ed-auth-email")?.value.trim() || OWNER_EMAIL;
+        const pass = document.getElementById("ed-auth-pass")?.value || "";
+        if (!pass) {
+          if (typeof showToast === "function") showToast("Masukkan password Firebase dulu.");
+          return false;
+        }
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          if (!isAuthorizedOwner(cred.user)) {
+            await signOut(auth);
+            if (typeof showToast === "function") showToast(`Akun bukan pemilik (${OWNER_EMAIL})`);
+            return false;
+          }
+          updateAuthLabel(cred.user);
+          if (typeof showToast === "function") showToast(`Login berhasil: ${cred.user.email}`);
+          return true;
+        } catch (err) {
+          console.error("Email login error:", err);
           if (typeof showToast === "function") showToast(`Gagal login (${err.code || err.message})`);
           return false;
         }
