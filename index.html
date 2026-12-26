@@ -364,6 +364,47 @@
         <button type="button" onclick="closeEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
     </div>
+    <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
+      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+        <p class="font-mono font-bold uppercase text-ink">1. Identitas &amp; Foto Utama (URL / Drive)</p>
+        <input type="text" id="ed-hero-url" placeholder="Link Foto Profil Hero" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-[11px]" />
+        <input type="text" id="ed-about-url" placeholder="Link Foto Kegiatan About" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-[11px]" />
+        <input type="text" id="ed-name" placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
+        <input type="text" id="ed-location" placeholder="Lokasi" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
+        <input type="text" id="ed-tagline" placeholder="Tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
+        <textarea id="ed-short-desc" rows="2" placeholder="Deskripsi Singkat Hero" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
+        <textarea id="ed-about-text" rows="3" placeholder="Narasi About" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="font-mono font-bold uppercase text-ink">2. Experience (Peran)</p>
+          <button type="button" onclick="addEditorExp()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono text-[10px] font-bold">+ Tambah</button>
+        </div>
+        <div id="ed-exp-list" class="space-y-2"></div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="font-mono font-bold uppercase text-ink">3. Experience &amp; Moments (Slide)</p>
+          <button type="button" onclick="addEditorGalleryCard()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono text-[10px] font-bold">+ Tambah</button>
+        </div>
+        <div id="ed-gallery-list" class="space-y-2"></div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+        <p class="font-mono font-bold uppercase text-ink">4. Skills</p>
+        <div id="ed-skills-list" class="space-y-2"></div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="font-mono font-bold uppercase text-ink">5. Certificates (+ Foto)</p>
+          <button type="button" onclick="addEditorCert()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono text-[10px] font-bold">+ Tambah</button>
+        </div>
+        <div id="ed-certs-list" class="space-y-2"></div>
+      </div>
+    </div>
     <div class="p-4 bg-surface border-t-2 border-ink flex gap-2">
       <button type="button" onclick="applyEditor()" class="flex-1 py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase">Terapkan &amp; Sync</button>
       <button type="button" onclick="downloadHtml()" class="flex-1 py-2.5 rounded-xl bg-acid border border-ink text-ink font-bold text-xs uppercase">Download HTML</button>
@@ -382,9 +423,16 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signOut,
       onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      setDoc,
+      onSnapshot,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const OWNER_EMAIL = "rasyidalfr@gmail.com";
     const firebaseConfig = {
@@ -400,14 +448,22 @@
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getFirestore(app);
-      // Kembalikan path persis seperti kode awal yang dulu berhasil
       const appId = typeof __app_id !== "undefined" ? __app_id : "ryaas-portfolio-v1";
-      const stateRef = doc(db, "artifacts", appId, "public", "data", "portfolio_state", "full_config");
+
+      const getStateDocRef = (docName) =>
+        doc(db, "artifacts", appId, "public", "data", "portfolio_state", docName);
+      const getGalleryColRef = () =>
+        collection(db, "artifacts", appId, "public", "data", "portfolio_gallery");
+
+      const isAuthorizedOwner = (user) =>
+        Boolean(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+
+      let hasCloudGallery = false;
 
       const updateAuthLabel = (user) => {
         const el = document.getElementById("ed-auth-status");
         const btn = document.getElementById("ed-google-login-btn");
-        if (user && user.email) {
+        if (isAuthorizedOwner(user)) {
           if (el) el.textContent = `Cloud Sync Aktif: ${user.email}`;
           if (btn) btn.classList.add("hidden");
         } else {
@@ -416,7 +472,12 @@
         }
       };
 
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged(auth, async (user) => {
+        if (user && !isAuthorizedOwner(user)) {
+          await signOut(auth);
+          updateAuthLabel(null);
+          return;
+        }
         updateAuthLabel(user);
       });
 
@@ -425,38 +486,94 @@
           const provider = new GoogleAuthProvider();
           provider.setCustomParameters({ login_hint: OWNER_EMAIL });
           const cred = await signInWithPopup(auth, provider);
+          if (!isAuthorizedOwner(cred.user)) {
+            await signOut(auth);
+            if (typeof showToast === "function") showToast(`Akun bukan pemilik (${OWNER_EMAIL})`);
+            return false;
+          }
           updateAuthLabel(cred.user);
           if (typeof showToast === "function") showToast(`Login berhasil: ${cred.user.email}`);
+          return true;
         } catch (err) {
           console.error("Google login error:", err);
           if (typeof showToast === "function") showToast(`Gagal login (${err.code || err.message})`);
+          return false;
         }
       };
 
+      // Struktur dokumen dipisah persis seperti index_2.html
       window.savePortfolioToCloud = async (cfg) => {
-        if (!auth.currentUser) {
-          await window.loginOwnerGoogle();
+        if (!isAuthorizedOwner(auth.currentUser)) {
+          const ok = await window.loginOwnerGoogle();
+          if (!ok) throw new Error("Harus login pemilik");
         }
-        await setDoc(stateRef, { data: cfg, updatedAt: new Date().toISOString() }, { merge: true });
+        const { profileImage, secondaryImage, ...textOnlyPersonal } = cfg.personal;
+        hasCloudGallery = true;
+
+        await Promise.all([
+          setDoc(
+            getStateDocRef("text_config"),
+            {
+              personal: textOnlyPersonal,
+              experiences: cfg.experiences,
+              skills: cfg.skills,
+              certifications: cfg.certifications,
+              galleryInitialized: true,
+              updatedAt: new Date().toISOString(),
+            },
+            { merge: true }
+          ),
+          setDoc(
+            getStateDocRef("hero_photo"),
+            { image: profileImage, updatedAt: new Date().toISOString() },
+            { merge: true }
+          ),
+          setDoc(
+            getStateDocRef("about_photo"),
+            { image: secondaryImage, updatedAt: new Date().toISOString() },
+            { merge: true }
+          ),
+          ...(cfg.gallery || []).map((item, idx) =>
+            setDoc(
+              doc(getGalleryColRef(), item.id),
+              { ...item, order: idx, updatedAt: new Date().toISOString() },
+              { merge: true }
+            )
+          ),
+        ]);
       };
 
-      onSnapshot(
-        stateRef,
-        (snap) => {
-          if (!snap.exists()) return;
-          const remote = snap.data().data;
-          if (!remote) return;
-          if (remote.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, remote.personal);
-          if (Array.isArray(remote.experiences)) window.PORTFOLIO_CONFIG.experiences = remote.experiences;
-          if (Array.isArray(remote.gallery)) window.PORTFOLIO_CONFIG.gallery = remote.gallery;
-          if (Array.isArray(remote.skills)) window.PORTFOLIO_CONFIG.skills = remote.skills;
-          if (Array.isArray(remote.certifications)) window.PORTFOLIO_CONFIG.certifications = remote.certifications;
+      onSnapshot(getStateDocRef("text_config"), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, data.personal);
+        if (Array.isArray(data.experiences)) window.PORTFOLIO_CONFIG.experiences = data.experiences;
+        if (Array.isArray(data.skills)) window.PORTFOLIO_CONFIG.skills = data.skills;
+        if (Array.isArray(data.certifications)) window.PORTFOLIO_CONFIG.certifications = data.certifications;
+        if (typeof data.galleryInitialized === "boolean") hasCloudGallery = data.galleryInitialized;
+        if (typeof window.hydrateAll === "function") window.hydrateAll();
+      });
+
+      onSnapshot(getStateDocRef("hero_photo"), (snap) => {
+        if (!snap.exists() || !snap.data().image) return;
+        window.PORTFOLIO_CONFIG.personal.profileImage = snap.data().image;
+        if (typeof window.hydrateAll === "function") window.hydrateAll();
+      });
+
+      onSnapshot(getStateDocRef("about_photo"), (snap) => {
+        if (!snap.exists() || !snap.data().image) return;
+        window.PORTFOLIO_CONFIG.personal.secondaryImage = snap.data().image;
+        if (typeof window.hydrateAll === "function") window.hydrateAll();
+      });
+
+      onSnapshot(getGalleryColRef(), (snap) => {
+        if (!snap.empty || hasCloudGallery) {
+          window.PORTFOLIO_CONFIG.gallery = snap.docs
+            .map((d) => d.data())
+            .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
           if (typeof window.hydrateAll === "function") window.hydrateAll();
-        },
-        (err) => {
-          console.error("Firestore onSnapshot error:", err);
         }
-      );
+      });
     } catch (err) {
       console.error("Firebase init error:", err);
     }
