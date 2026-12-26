@@ -666,11 +666,17 @@
 
       <!-- Foto Profil & Kegiatan -->
       <div class="p-4 rounded-2xl bg-surface border border-ink/15 space-y-3">
-        <p class="font-mono text-xs uppercase font-bold text-ink">2. Foto Profil &amp; About</p>
-        <div class="space-y-2">
-          <label class="block text-xs text-muted">Foto Profil (Hero)</label>
-          <input type="file" id="ed-hero-file" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-ink file:bg-acid file:text-ink file:font-semibold" />
+        <p class="font-mono text-xs uppercase font-bold text-ink">2. Foto Profil &amp; About (Link URL)</p>
+        <div class="space-y-1.5">
+          <label class="block text-xs text-muted">Link Foto Profil (Hero)</label>
+          <input type="url" id="ed-hero-url" placeholder="https://... atau link Google Drive" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs focus:outline-none focus:border-ink" />
         </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs text-muted">Link Foto Kegiatan (About)</label>
+          <input type="url" id="ed-about-url" placeholder="https://... atau link Google Drive" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline text-xs focus:outline-none focus:border-ink" />
+        </div>
+        <p class="text-[10px] font-mono text-muted">Tips: Bisa pakai link Google Drive (pastikan akses "Siapa saja yang memiliki link"), Postimages, Imgur, atau ImgBB.</p>
+      </div>
         <div class="space-y-2">
           <label class="block text-xs text-muted">Foto Kegiatan (About)</label>
           <input type="file" id="ed-about-file" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-ink file:bg-acid file:text-ink file:font-semibold" />
@@ -1587,6 +1593,8 @@
         document.getElementById("ed-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
         document.getElementById("ed-hero-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
         document.getElementById("ed-about").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
+        document.getElementById("ed-hero-url").value = PORTFOLIO_CONFIG.personal.profileImage || "";
+        document.getElementById("ed-about-url").value = PORTFOLIO_CONFIG.personal.secondaryImage || "";
         renderEditorGallery();
         editorDrawer.classList.remove("translate-x-full");
       }
@@ -1656,8 +1664,8 @@
             <input type="text" value="${g.category}" onchange="PORTFOLIO_CONFIG.gallery[${idx}].category=this.value" placeholder="Kategori (Organisasi / Volunteer / dll)" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs" />
             <textarea rows="2" onchange="PORTFOLIO_CONFIG.gallery[${idx}].caption=this.value" placeholder="Cerita singkat" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-xs">${g.caption}</textarea>
             <div class="space-y-1">
-              <label class="block text-[10px] font-mono text-muted">Tambah Foto ke Slide Kartu Ini (${(g.images || []).length} foto)</label>
-              <input type="file" accept="image/*" multiple onchange="addPhotosToCard(event, ${idx})" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2 file:rounded file:border file:border-ink file:bg-acid file:text-ink" />
+              <label class="block text-[10px] font-mono text-muted">Link Foto Slide (1 link per baris, total: ${(g.images || []).length} foto)</label>
+              <textarea rows="3" onchange="updateCardImageUrls(${idx}, this.value)" placeholder="https://link-foto-1.jpg&#10;https://link-foto-2.jpg" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderline text-[11px] font-mono">${(g.images || []).join('\n')}</textarea>
             </div>
           </div>
         `).join("");
@@ -1677,58 +1685,33 @@
         renderEditorGallery();
       };
 
-      window.addPhotosToCard = function(event, idx) {
-        const files = Array.from(event.target.files || []);
-        files.forEach(async file => {
-          try {
-            const dataUrl = await compressImageSafe(file);
-            if (!PORTFOLIO_CONFIG.gallery[idx].images) PORTFOLIO_CONFIG.gallery[idx].images = [];
-            PORTFOLIO_CONFIG.gallery[idx].images.push(dataUrl);
-            renderGalleryCards();
-            renderEditorGallery();
-            await saveAllGalleryToCloud();
-            showToast("Foto galeri tersinkron ke semua perangkat!");
-          } catch (err) {
-            showToast(`Gagal upload: ${err.message}`);
-          }
-        });
+      window.updateCardImageUrls = function(idx, rawText) {
+        const urls = rawText
+          .split('\n')
+          .map(u => normalizeImageUrl(u.trim()))
+          .filter(Boolean);
+        PORTFOLIO_CONFIG.gallery[idx].images = urls.length ? urls : ["https://placehold.co/960x640/EFECE6/0E0E10?text=FOTO+BARU"];
+        renderGalleryCards();
       };
 
       closeEditorBtn.addEventListener("click", closeEditor);
-
-      document.getElementById("ed-hero-file").addEventListener("change", async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        try {
-          const url = await compressImageSafe(file);
-          PORTFOLIO_CONFIG.personal.profileImage = url;
-          document.getElementById("hero-profile-img").src = url;
-          await savePhotoDocToCloud("hero_photo", url);
-          showToast("Foto profil tersinkron ke semua perangkat!");
-        } catch (err) {
-          showToast(`Gagal simpan foto: ${err.message}`);
-        }
-      });
-
-      document.getElementById("ed-about-file").addEventListener("change", async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        try {
-          const url = await compressImageSafe(file);
-          PORTFOLIO_CONFIG.personal.secondaryImage = url;
-          document.getElementById("about-secondary-img").src = url;
-          await savePhotoDocToCloud("about_photo", url);
-          showToast("Foto kegiatan tersinkron ke semua perangkat!");
-        } catch (err) {
-          showToast(`Gagal simpan foto: ${err.message}`);
-        }
-      });
 
       saveEditorBtn.addEventListener("click", async () => {
         PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-fullname").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
         PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
         PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-hero-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
         PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("ed-about").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
+
+        const heroUrl = normalizeImageUrl(document.getElementById("ed-hero-url").value);
+        const aboutUrl = normalizeImageUrl(document.getElementById("ed-about-url").value);
+        if (heroUrl) {
+          PORTFOLIO_CONFIG.personal.profileImage = heroUrl;
+          document.getElementById("hero-profile-img").src = heroUrl;
+        }
+        if (aboutUrl) {
+          PORTFOLIO_CONFIG.personal.secondaryImage = aboutUrl;
+          document.getElementById("about-secondary-img").src = aboutUrl;
+        }
 
         document.getElementById("hero-tagline").textContent = PORTFOLIO_CONFIG.personal.tagline;
         document.getElementById("hero-description").textContent = PORTFOLIO_CONFIG.personal.shortDescription;
@@ -1741,7 +1724,7 @@
             savePhotoDocToCloud("about_photo", PORTFOLIO_CONFIG.personal.secondaryImage),
             saveAllGalleryToCloud(),
           ]);
-          showToast("Semua perubahan tersinkron ke semua perangkat!");
+          showToast("Semua perubahan & link foto tersinkron!");
         } catch (err) {
           showToast(`Gagal sinkron: ${err.message}`);
         }
