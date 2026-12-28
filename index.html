@@ -125,11 +125,6 @@
 <body class="font-sans antialiased selection:bg-acid selection:text-ink overflow-hidden" id="page-body">
 
   <!-- ANIMASI MASUK WEB (PRELOADER ESTETIK) -->
-    <!-- EFEK TRANSISI GANTI HALAMAN / SECTION -->
-  <div id="page-transition" aria-hidden="true" class="fixed inset-0 z-[190] pointer-events-none translate-y-full bg-ink text-canvas flex flex-col items-center justify-center">
-    <span class="font-serif italic text-3xl text-acid mb-2">✦</span>
-    <p id="transition-label" class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase">SECTION</p>
-  </div>
   <div id="intro-preloader" class="fixed inset-0 z-[200] bg-ink text-canvas flex flex-col items-center justify-center p-6 select-none">
     <div class="text-center space-y-4">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-acid text-ink border-2 border-canvas shadow-neo-sm mb-2 intro-item opacity-0 translate-y-4">
@@ -148,6 +143,12 @@
       </div>
       <p id="intro-percent" class="font-mono text-[11px] text-acid font-bold">0%</p>
     </div>
+  </div>
+
+  <!-- EFEK TRANSISI GANTI HALAMAN / SECTION -->
+  <div id="page-transition" aria-hidden="true" class="fixed inset-0 z-[190] pointer-events-none translate-y-full bg-ink text-canvas flex flex-col items-center justify-center">
+    <span class="font-serif italic text-3xl text-acid mb-2">✦</span>
+    <p id="transition-label" class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase">SECTION</p>
   </div>
 
   <!-- Custom Desktop Cursor -->
@@ -1131,6 +1132,53 @@
       });
     }
 
+    /* EFEK TRANSISI GANTI HALAMAN / SECTION */
+    let isTransitioning = false;
+    function initPageTransitions() {
+      const overlay = document.getElementById("page-transition");
+      const labelEl = document.getElementById("transition-label");
+      if (!overlay || !labelEl || typeof gsap === "undefined") return;
+
+      const sectionNames = {
+        "#hero": "Home",
+        "#about": "01 // About",
+        "#experience": "02 // Experience",
+        "#volunteer-gallery": "03 // Moments",
+        "#skills": "04 // Skills",
+        "#education": "05 // Certificates",
+        "#contact": "06 // Contact",
+        "#guestbook": "07 // Guestbook",
+      };
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href === "#" || !sectionNames[href]) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+
+          e.preventDefault();
+          if (isTransitioning) return;
+          isTransitioning = true;
+
+          labelEl.textContent = sectionNames[href];
+
+          gsap.timeline({
+            onComplete: () => {
+              gsap.set(overlay, { yPercent: 100 });
+              isTransitioning = false;
+            }
+          })
+          .set(overlay, { yPercent: 100 })
+          .to(overlay, { yPercent: 0, duration: 0.42, ease: "power4.inOut" })
+          .add(() => {
+            target.scrollIntoView({ behavior: "instant", block: "start" });
+          })
+          .to(overlay, { yPercent: -100, duration: 0.48, delay: 0.08, ease: "power4.inOut" });
+        });
+      });
+    }
+
     function setCardSlide(cardIdx, targetIdx) {
       const track = document.getElementById(`gal-track-${cardIdx}`);
       if (!track) return;
@@ -1454,6 +1502,7 @@
       hydrateAll();
       initCursor();
       initIntroAndGsap();
+      initPageTransitions();
 
       const commentForm = document.getElementById("comment-form");
       if (commentForm) {
