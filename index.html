@@ -1,50 +1,49 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryaas Rasyid Al-Fara — Portfolio</title>
+  <meta name="description" content="Portofolio personal Ryaas Rasyid Al-Fara — Mahasiswa Psikologi Universitas Tiga Serangkai, Surakarta." />
+  <meta name="author" content="Ryaas Rasyid Al-Fara" />
 
-  <!-- Google Fonts -->
+  <meta property="og:title" content="Ryaas Rasyid Al-Fara — Portfolio" />
+  <meta property="og:description" content="Mahasiswa Psikologi Universitas Tiga Serangkai, aktif di HIMAPSI, riset ilmiah, pasar modal, dan pengembangan alat web." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Bricolage Grotesque (Modern Display), Plus Jakarta Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-  <!-- Lucide Icons & Font Awesome -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- GSAP & ScrollTrigger untuk efek masuk dan scroll estetik -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Tailwind Config: Warm Ivory, Deep Forest Emerald & Marigold Amber -->
   <script>
-    tailwind.config = {
+    if (typeof tailwind !== 'undefined') tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
-            serif: ['Fraunces', 'serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['IBM Plex Mono', 'monospace'],
-          },
           colors: {
-            canvas: '#FAF7F0',
-            surface: '#F0EBE0',
-            ink: '#132A23',
-            muted: '#4A5D56',
-            accent: '#D96B27',
+            ivory: '#FAF7F0',
+            'ivory-dark': '#F2EDE3',
+            navy: '#132A23',
+            'navy-light': '#1D3B31',
+            orange: '#D96B27',
+            'orange-hover': '#B8561B',
+            sage: '#4A5D56',
+            'sage-light': '#CBE3D8',
             acid: '#F2B84B',
-            lilac: '#CBE3D8',
             borderline: '#D4CEC0',
           },
-          boxShadow: {
-            'neo': '6px 6px 0px 0px #132A23',
-            'neo-sm': '3px 3px 0px 0px #132A23',
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            serif: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
           },
         },
       },
@@ -52,35 +51,112 @@
   </script>
 
   <style>
+    :root {
+      --bg-ivory: #FAF7F0;
+      --bg-ivory-dark: #F2EDE3;
+      --text-navy: #132A23;
+      --accent-orange: #D96B27;
+      --support-sage: #4A5D56;
+      --soft-mint: #CBE3D8;
+      --accent-acid: #F2B84B;
+      --borderline: #D4CEC0;
+    }
+
+    html {
+      background-color: var(--bg-ivory);
+      color: var(--text-navy);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+
     body {
-      background-color: #FAF7F0;
-      color: #132A23;
-      background-image:
-        radial-gradient(at 8% 10%, rgba(203, 227, 216, 0.55) 0px, transparent 42%),
-        radial-gradient(at 92% 18%, rgba(242, 184, 75, 0.25) 0px, transparent 40%),
-        radial-gradient(at 50% 95%, rgba(217, 107, 39, 0.1) 0px, transparent 48%);
-      background-attachment: fixed;
-      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .marker-acid {
-      position: relative;
-      display: inline-block;
-      z-index: 1;
+    /* Tekstur kertas sangat halus */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.015;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
-    .marker-acid::before {
-      content: "";
+
+    /* Custom Cursor Minimal (Desktop Only) */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-dot,
+      .cursor-ring {
+        display: block;
+      }
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button,
+      body.custom-cursor-active .interactive {
+        cursor: none;
+      }
+      body.custom-cursor-active input,
+      body.custom-cursor-active textarea {
+        cursor: text;
+      }
+      body.custom-cursor-active select {
+        cursor: pointer;
+      }
+    }
+
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent-orange);
+      transition: opacity 0.18s ease;
+    }
+
+    .cursor-ring {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(19, 42, 35, 0.3);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, opacity 0.18s ease;
+    }
+
+    .cursor-ring.is-hovering {
+      width: 44px;
+      height: 44px;
+      border-color: var(--accent-orange);
+      background-color: rgba(217, 107, 39, 0.06);
+    }
+
+    /* Active Nav Link */
+    .nav-link.active {
+      color: var(--text-navy);
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: '';
       position: absolute;
-      left: -4px;
-      right: -4px;
-      bottom: 4px;
-      height: 36%;
-      background: #F2B84B;
-      z-index: -1;
-      border-radius: 4px;
-      transform: rotate(-1deg);
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      background-color: var(--accent-orange);
     }
 
+    /* Marquee Ticker (tenang & lambat) */
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -88,432 +164,665 @@
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 24s linear infinite;
+      animation: marqueeScroll 34s linear infinite;
     }
-    .animate-marquee:hover { animation-play-state: paused; }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
 
+    /* Rotating Stamp */
     @keyframes stampSpin {
       to { transform: rotate(360deg); }
     }
-    .stamp-spin { animation: stampSpin 18s linear infinite; }
-
-    @media (pointer: fine) {
-      #custom-cursor { display: flex; }
+    .stamp-spin {
+      animation: stampSpin 26s linear infinite;
     }
 
-    .modal-backdrop {
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+    /* Filter Tabs: clean modern pill */
+    .filter-tab {
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(19, 42, 35, 0.14);
+      background-color: transparent;
+      color: rgba(19, 42, 35, 0.65);
+      transition: all 0.2s ease;
     }
-
-    .social-brand-icon.linkedin { color: #0A66C2; }
-    .social-brand-icon.instagram {
-      background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .filter-tab:hover {
+      color: #132A23;
+      border-color: rgba(217, 107, 39, 0.5);
+      background-color: rgba(203, 227, 216, 0.35);
     }
-    .social-brand-icon.whatsapp { color: #25D366; }
-
-    /* Filter button active state */
     .filter-tab.active {
+      color: #132A23;
+      border-color: #132A23;
+      background-color: #CBE3D8;
+      font-weight: 600;
+    }
+
+    /* Modal Backdrop */
+    .modal-open { overflow: hidden; }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-ivory); }
+    ::-webkit-scrollbar-thumb { background: rgba(19, 42, 35, 0.18); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-orange); }
+
+    ::selection {
       background-color: #132A23;
-      color: #F2B84B;
+      color: #FAF7F0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #intro-preloader { display: none !important; }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-acid selection:text-ink overflow-hidden" id="page-body">
+<body class="bg-ivory text-navy font-sans antialiased" id="page-body">
 
-  <!-- ANIMASI MASUK WEB (PRELOADER ESTETIK) -->
-  <div id="intro-preloader" class="fixed inset-0 z-[200] bg-ink text-canvas flex flex-col items-center justify-center p-6 select-none">
+  <!-- Subtle Grain Texture -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       INTRO PRELOADER (Dipertahankan, diselaraskan secara visual)
+       ========================================================= -->
+  <div id="intro-preloader" class="fixed inset-0 z-[200] bg-navy text-ivory flex flex-col items-center justify-center p-6 select-none">
     <div class="text-center space-y-4">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-acid text-ink border-2 border-canvas shadow-neo-sm mb-2 intro-item opacity-0 translate-y-4">
-        <span class="font-serif italic text-3xl leading-none">✦</span>
-      </div>
       <div class="overflow-hidden">
-        <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase intro-title translate-y-full">
-          RYAAS RASYID
-        </h1>
+        <p class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ivory intro-title translate-y-full">
+          Ryaas Rasyid<span class="text-orange">.</span>
+        </p>
       </div>
-      <p class="font-mono text-xs sm:text-sm text-lilac tracking-[0.25em] uppercase intro-item opacity-0 translate-y-4">
-        Portfolio • Surakarta 2026
+      <p class="font-mono text-[11px] text-sage-light tracking-[0.22em] uppercase intro-item opacity-0 translate-y-2">
+        Portfolio &bull; Surakarta 2026
       </p>
-      <div class="w-48 sm:w-64 h-1.5 bg-canvas/20 rounded-full overflow-hidden mx-auto mt-6">
-        <div id="intro-progress" class="h-full w-0 bg-acid rounded-full"></div>
+      <div class="w-44 sm:w-56 h-1 rounded-full bg-ivory/20 overflow-hidden mx-auto mt-5">
+        <div id="intro-progress" class="h-full w-0 bg-orange"></div>
       </div>
-      <p id="intro-percent" class="font-mono text-[11px] text-acid font-bold">0%</p>
+      <p id="intro-percent" class="font-mono text-[10px] text-ivory/70">0%</p>
     </div>
   </div>
 
-  <!-- EFEK TRANSISI GANTI HALAMAN / SECTION -->
-  <div id="page-transition" aria-hidden="true" class="fixed inset-0 z-[190] pointer-events-none translate-y-full bg-ink text-canvas flex flex-col items-center justify-center">
-    <span class="font-serif italic text-3xl text-acid mb-2">✦</span>
-    <p id="transition-label" class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase">SECTION</p>
+  <!-- =========================================================
+       SECTION TRANSITION CURTAIN (Dipertahankan, selaras editorial)
+       ========================================================= -->
+  <div id="page-transition" aria-hidden="true" class="fixed inset-0 z-[190] pointer-events-none translate-y-full bg-navy text-ivory flex flex-col items-center justify-center">
+    <p id="transition-label" class="font-display font-semibold text-2xl sm:text-4xl tracking-tight text-ivory">Section</p>
   </div>
 
-  <!-- Custom Desktop Cursor -->
-  <div id="custom-cursor" aria-hidden="true" class="hidden fixed top-0 left-0 z-[120] pointer-events-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-acid border border-acid font-mono text-[10px] font-bold uppercase transition-[width,height,padding,background-color] duration-150 w-3.5 h-3.5">
-    <span id="custom-cursor-label" class="hidden whitespace-nowrap"></span>
-  </div>
+  <!-- Custom Cursor Elements (Desktop Only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- NAVBAR -->
-  <header class="fixed top-0 left-0 right-0 z-50 py-3.5 px-4 sm:px-6 lg:px-10">
-    <div class="max-w-7xl mx-auto">
-      <nav class="flex items-center justify-between bg-canvas/90 backdrop-blur-md border-2 border-ink rounded-full px-4 sm:px-6 py-2.5 shadow-neo-sm">
-        <a href="#hero" id="secret-studio-trigger" data-cursor="HOME" class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-acid border-2 border-ink flex items-center justify-center font-serif italic text-base text-ink leading-none">✦</span>
-          <span id="nav-brand-name" class="font-display font-bold text-sm sm:text-base tracking-tight uppercase">RYAAS RASYID</span>
-        </a>
+  <!-- =========================================================
+       NAVIGASI
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 border-b border-transparent">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+      <!-- Brand (5x klik untuk Quick Editor) -->
+      <a href="#home" id="secret-studio-trigger" class="text-[16px] font-display font-bold tracking-tight text-navy hover:text-orange transition-colors whitespace-nowrap interactive" aria-label="Beranda Ryaas Rasyid Al-Fara">
+        <span id="nav-brand-name">Ryaas Rasyid</span><span class="text-orange">.</span>
+      </a>
 
-        <ul class="hidden lg:flex items-center gap-1 font-mono text-xs font-medium">
-          <li><a href="#about" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">About</a></li>
-          <li><a href="#experience" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Experience</a></li>
-          <li><a href="#volunteer-gallery" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Moments</a></li>
-          <li><a href="#skills" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Skills</a></li>
-          <li><a href="#education" class="px-3 py-1.5 rounded-full hover:bg-lilac transition-colors">Certificates</a></li>
-        </ul>
-
-        <a href="#contact" data-cursor="HELLO" class="inline-flex items-center gap-2 bg-ink hover:bg-accent text-canvas text-xs font-semibold px-5 py-2 rounded-full border-2 border-ink transition-colors">
-          <span>Let's Talk</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
+      <!-- Navigasi Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] text-navy/65" aria-label="Navigasi Utama">
+        <a href="#about" class="nav-link relative hover:text-navy transition-colors interactive">About</a>
+        <a href="#experience" class="nav-link relative hover:text-navy transition-colors interactive">Experience</a>
+        <a href="#projects" class="nav-link relative hover:text-navy transition-colors interactive">Projects</a>
+        <a href="#moments" class="nav-link relative hover:text-navy transition-colors interactive">Moments</a>
+        <a href="#skills" class="nav-link relative hover:text-navy transition-colors interactive">Skills</a>
+        <a href="#certificates" class="nav-link relative hover:text-navy transition-colors interactive">Certificates</a>
+        <a href="#guestbook" class="nav-link relative hover:text-navy transition-colors interactive">Guestbook</a>
       </nav>
+
+      <!-- CTA Kanan -->
+      <a href="#contact" class="hidden lg:inline-flex items-center text-[13px] font-semibold px-4 py-2 rounded-xl bg-navy text-ivory hover:bg-orange transition-all hover:shadow-md hover:-translate-y-0.5 whitespace-nowrap interactive">
+        Contact
+      </a>
+
+      <!-- Toggle Menu Mobile -->
+      <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-xl border border-navy/15 bg-ivory-dark/60 flex flex-col items-center justify-center gap-1.5 text-navy interactive" aria-label="Buka Menu" aria-expanded="false">
+        <span class="w-4 h-[1.5px] bg-navy transition-transform duration-200" id="bar1"></span>
+        <span class="w-4 h-[1.5px] bg-navy transition-transform duration-200" id="bar2"></span>
+      </button>
     </div>
   </header>
 
+  <!-- Menu Mobile -->
+  <div id="mobileMenu" aria-hidden="true" class="fixed inset-0 z-40 bg-ivory/[0.98] flex flex-col justify-center items-start px-10 gap-5 opacity-0 invisible pointer-events-none transition-all duration-200 lg:hidden">
+    <nav class="flex flex-col items-start gap-4 font-display font-semibold tracking-tight text-3xl text-navy" aria-label="Navigasi Mobile">
+      <a href="#home" class="mobile-nav-link hover:text-orange transition-colors">Home</a>
+      <a href="#about" class="mobile-nav-link hover:text-orange transition-colors">About</a>
+      <a href="#experience" class="mobile-nav-link hover:text-orange transition-colors">Experience</a>
+      <a href="#projects" class="mobile-nav-link hover:text-orange transition-colors">Projects</a>
+      <a href="#moments" class="mobile-nav-link hover:text-orange transition-colors">Moments</a>
+      <a href="#skills" class="mobile-nav-link hover:text-orange transition-colors">Skills</a>
+      <a href="#certificates" class="mobile-nav-link hover:text-orange transition-colors">Certificates</a>
+      <a href="#guestbook" class="mobile-nav-link hover:text-orange transition-colors">Guestbook</a>
+      <a href="#contact" class="mobile-nav-link hover:text-orange transition-colors">Contact</a>
+    </nav>
+    <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-navy/50 border-t border-navy/15 pt-4 w-full">
+      Ryaas Rasyid Al-Fara — Surakarta
+    </p>
+  </div>
+
   <main>
-    <!-- HERO -->
-    <section id="hero" class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-10">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac border-2 border-ink font-mono text-[11px] font-semibold uppercase tracking-wider shadow-neo-sm">
-            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-            <span id="hero-location">SURAKARTA, ID</span>
-          </div>
+    <!-- =========================================================
+         BERANDA / HERO
+         ========================================================= -->
+    <section id="home" class="scroll-mt-20 pt-32 pb-16 md:pt-40 md:pb-24">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Kolom Kiri -->
+          <div class="lg:col-span-7 pt-2 md:pt-6">
+            <p class="hero-reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sage-light/60 border border-navy/10 font-mono text-[11px] uppercase tracking-[0.14em] text-navy mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange"></span>
+              <span id="hero-location">Surakarta, Indonesia</span>
+            </p>
 
-          <h1 id="hero-full-name" class="font-display font-bold text-4xl sm:text-6xl xl:text-7xl leading-[1.02] tracking-tight text-ink">
-            Ryaas Rasyid <span class="marker-acid">Al-Fara</span>
-          </h1>
+            <h1 id="hero-full-name" class="hero-reveal font-display text-4xl sm:text-5xl md:text-[4.15rem] font-bold leading-[1.04] tracking-tight text-navy mb-4">
+              Ryaas Rasyid Al-Fara
+            </h1>
 
-          <p id="hero-tagline" class="font-serif italic text-2xl sm:text-3xl text-ink/90 leading-snug">
-            Psychology Undergraduate, Student Leader &amp; Market Enthusiast
-          </p>
+            <p id="hero-tagline" class="hero-reveal font-display text-xl sm:text-2xl font-medium text-orange leading-snug mb-5 max-w-xl tracking-tight">
+              Psychology Student &middot; Leader &middot; Builder
+            </p>
 
-          <p id="hero-description" class="text-base text-muted max-w-xl leading-relaxed">
-            Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, riset kompetisi ilmiah, serta eksplorasi pasar modal.
-          </p>
+            <p id="hero-description" class="hero-reveal text-[15px] md:text-base text-sage leading-relaxed max-w-lg mb-9">
+              Mahasiswa Psikologi Universitas Tiga Serangkai. Sehari-hari aktif di HIMAPSI, riset, pasar modal, dan ngoprek web.
+            </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#volunteer-gallery" data-cursor="VIEW" class="inline-flex items-center gap-2 bg-ink hover:bg-accent text-canvas font-semibold px-6 py-3.5 rounded-full border-2 border-ink shadow-neo-sm hover:shadow-none transition-all">
-              <span>View Moments</span>
-              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-            </a>
-            <button type="button" data-cursor="COPY" onclick="copyToClipboard(PORTFOLIO_CONFIG.social.email.address, 'Email berhasil disalin!')" class="inline-flex items-center gap-2 bg-acid hover:bg-lilac text-ink border-2 border-ink font-semibold px-6 py-3.5 rounded-full shadow-neo-sm hover:shadow-none transition-all">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              <span>Collab Yuk</span>
-            </button>
-          </div>
-
-          <div id="hero-social-links" class="flex items-center gap-2.5 pt-2"></div>
-        </div>
-
-        <!-- Portrait + Rotating Stamp -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-sm">
-            <div class="hidden sm:flex absolute -top-6 -right-5 z-20 w-20 h-20 rounded-full bg-acid border-2 border-ink items-center justify-center shadow-neo-sm pointer-events-none">
-              <svg viewBox="0 0 100 100" class="w-16 h-16 stamp-spin">
-                <defs>
-                  <path id="stampPath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-                </defs>
-                <text font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="#132A23" letter-spacing="2">
-                  <textPath href="#stampPath">SURAKARTA • 2026 • PORTFOLIO •</textPath>
-                </text>
-              </svg>
-              <span class="absolute font-serif italic text-xl text-ink">✦</span>
+            <!-- Tombol Utama -->
+            <div class="hero-reveal flex flex-wrap items-center gap-3 mb-10">
+              <a href="#moments" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange text-ivory text-sm font-semibold hover:bg-orange-hover hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
+                <span>View Moments</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <button type="button" id="hero-copy-email-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-ivory-dark/70 border border-navy/15 text-navy text-sm font-semibold hover:border-orange hover:text-orange hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copy Email</span>
+              </button>
             </div>
 
-            <div class="absolute top-3 left-3 right-0 bottom-0 rounded-[2rem] bg-lilac border-2 border-ink"></div>
-            <div class="relative rounded-[2rem] overflow-hidden bg-surface border-2 border-ink aspect-[4/5]">
-              <img id="hero-profile-img" src="" alt="Foto Profil" class="w-full h-full object-cover" />
-              <div class="absolute inset-x-3.5 bottom-3.5 p-3.5 rounded-2xl bg-canvas/95 backdrop-blur border-2 border-ink flex items-center justify-between">
-                <div>
-                  <p class="font-mono text-[10px] font-bold text-accent uppercase">ACTIVE</p>
-                  <p class="font-display font-bold text-sm text-ink">Ketua HIMAPSI &amp; Tim Riset</p>
-                </div>
-                <span class="w-9 h-9 rounded-xl bg-acid border-2 border-ink flex items-center justify-center">
-                  <i data-lucide="zap" class="w-4 h-4"></i>
-                </span>
+            <!-- Tautan Sosial Polos -->
+            <div id="hero-social-links" class="hero-reveal flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 border-t border-navy/15"></div>
+          </div>
+
+          <!-- Kolom Kanan: Portrait + Rotating Stamp + Strip Caption Terintegrasi -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="hero-image-wrap relative w-full max-w-sm lg:max-w-none">
+              <!-- Rotating Stamp (dipertahankan, tampilan minimal editorial) -->
+              <div class="hidden sm:flex absolute -top-7 -right-6 z-20 w-[76px] h-[76px] rounded-full bg-ivory border border-navy/20 items-center justify-center pointer-events-none">
+                <svg viewBox="0 0 100 100" width="66" height="66" class="w-16 h-16 stamp-spin">
+                  <defs>
+                    <path id="stampPath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                  </defs>
+                  <text font-size="9.2" font-family="IBM Plex Mono, monospace" font-weight="500" fill="#132A23" letter-spacing="2">
+                    <textPath href="#stampPath">SURAKARTA &bull; 2026 &bull; PORTFOLIO &bull;</textPath>
+                  </text>
+                </svg>
+                <span class="absolute w-1.5 h-1.5 rounded-full bg-orange"></span>
               </div>
+
+              <!-- Frame Portrait Modern -->
+              <figure class="rounded-2xl overflow-hidden border border-navy/10 bg-ivory-dark shadow-sm hover:shadow-md transition-all">
+                <div class="aspect-[4/5] w-full overflow-hidden">
+                  <img
+                    id="hero-profile-img"
+                    src=""
+                    alt="Foto profil Ryaas Rasyid Al-Fara"
+                    class="hero-parallax w-full h-full object-cover object-center"
+                    loading="eager"
+                  />
+                </div>
+                <!-- Strip caption rapi menyatu di bawah frame -->
+                <figcaption class="px-4 py-3.5 bg-ivory border-t border-navy/10 flex items-center justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-orange block">Active Focus</span>
+                    <span class="text-xs font-semibold text-navy">HIMAPSI &middot; Research &middot; Markets</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-sage-light/70 font-mono text-[10px] font-medium text-navy">2026</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="w-full bg-ink text-canvas border-y-2 border-ink py-3 overflow-hidden select-none">
-      <div class="animate-marquee flex items-center gap-8 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-        <span><span class="text-acid">✦</span> Applied Psychology</span>
-        <span><span class="text-lilac">✦</span> Organizational Leadership</span>
-        <span><span class="text-acid">✦</span> Research &amp; PKM</span>
-        <span><span class="text-accent">✦</span> Capital Market</span>
-        <span><span class="text-acid">✦</span> Community Training</span>
-        <span><span class="text-lilac">✦</span> Applied Psychology</span>
-        <span><span class="text-acid">✦</span> Organizational Leadership</span>
-        <span><span class="text-accent">✦</span> Research &amp; PKM</span>
-        <span><span class="text-lilac">✦</span> Capital Market</span>
-        <span><span class="text-acid">✦</span> Community Training</span>
+    <!-- =========================================================
+         MARQUEE TICKER (Dipertahankan, tenang & editorial)
+         ========================================================= -->
+    <div class="w-full bg-navy text-ivory/80 border-y border-navy py-3 overflow-hidden select-none">
+      <div class="animate-marquee flex items-center gap-12 font-mono text-[11px] uppercase tracking-[0.2em]">
+        <span>Applied Psychology</span>
+        <span class="text-ivory/35">/</span>
+        <span>Leadership</span>
+        <span class="text-ivory/35">/</span>
+        <span>Research &amp; PKM</span>
+        <span class="text-ivory/35">/</span>
+        <span>Capital Market</span>
+        <span class="text-ivory/35">/</span>
+        <span>Web Building</span>
+        <span class="text-ivory/35">/</span>
+        <span>Applied Psychology</span>
+        <span class="text-ivory/35">/</span>
+        <span>Leadership</span>
+        <span class="text-ivory/35">/</span>
+        <span>Research &amp; PKM</span>
+        <span class="text-ivory/35">/</span>
+        <span>Capital Market</span>
+        <span class="text-ivory/35">/</span>
+        <span>Web Building</span>
+        <span class="text-ivory/35">/</span>
       </div>
     </div>
 
-    <!-- ABOUT -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-10">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5">
-          <div class="bg-canvas p-3 rounded-3xl border-2 border-ink shadow-neo">
-            <img id="about-secondary-img" src="" alt="Foto Aktivitas" class="w-full aspect-[4/3] object-cover rounded-2xl border border-ink/20" />
-          </div>
+    <!-- =========================================================
+         01. TENTANG
+         ========================================================= -->
+    <section id="about" class="scroll-mt-20 py-20 md:py-28 bg-ivory-dark/55">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-12 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">01 &mdash; About</span>
+          <span class="h-[1px] flex-1 bg-navy/15"></span>
         </div>
-        <div class="lg:col-span-7 space-y-5">
-          <span class="inline-block px-3 py-1 rounded-md bg-acid border-2 border-ink font-mono text-xs font-bold uppercase shadow-neo-sm">01 // About</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl">Mindset <span class="font-serif italic font-normal text-accent">&amp;</span> Story.</h2>
-          <p id="about-intro-text" class="text-base text-muted leading-relaxed"></p>
-          <div class="grid grid-cols-3 gap-3 pt-2">
-            <div class="p-4 rounded-2xl bg-ink text-canvas border-2 border-ink text-center">
-              <span class="font-display font-bold text-2xl text-acid block">5+</span>
-              <span class="font-mono text-[10px] uppercase text-canvas/80">Organisasi</span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-5 reveal-scale">
+            <figure>
+              <div class="aspect-[4/3] w-full bg-ivory border border-navy/10 rounded-2xl overflow-hidden shadow-sm">
+                <img
+                  id="about-secondary-img"
+                  src=""
+                  alt="Dokumentasi aktivitas Ryaas Rasyid Al-Fara"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="mt-2.5 font-mono text-[11px] text-navy/50">Aktivitas kampus &amp; organisasi di Surakarta.</figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-7">
+            <h2 class="reveal-right font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy leading-tight mb-6">
+              About Me
+            </h2>
+
+            <p id="about-intro-text" class="reveal-up text-[15px] md:text-base text-sage leading-[1.75] mb-10"></p>
+
+            <!-- Baris Statistik Seragam, Tegas & Bersih -->
+            <div class="reveal-up grid grid-cols-3 border-t border-b border-navy/15 divide-x divide-navy/15 mb-10 stagger-group">
+              <div class="stagger-item py-5 pr-4">
+                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block">5<span class="text-orange">+</span></span>
+                <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-navy/60">Organizations</span>
+              </div>
+              <div class="stagger-item py-5 px-4">
+                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block">PKM</span>
+                <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-navy/60">Research</span>
+              </div>
+              <div class="stagger-item py-5 pl-4">
+                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block">53<span class="text-orange">+</span></span>
+                <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-navy/60">Market Trades</span>
+              </div>
             </div>
-            <div class="p-4 rounded-2xl bg-lilac border-2 border-ink text-center">
-              <span class="font-display font-bold text-2xl text-ink block">PKM</span>
-              <span class="font-mono text-[10px] uppercase text-ink/80">Riset</span>
-            </div>
-            <div class="p-4 rounded-2xl bg-canvas border-2 border-ink text-center">
-              <span class="font-display font-bold text-2xl text-accent block">53+</span>
-              <span class="font-mono text-[10px] uppercase text-muted">Transaksi</span>
-            </div>
+
+            <!-- Indeks Ringkas 2x2 -->
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 stagger-group">
+              <div class="stagger-item border-t border-navy/10 pt-3">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Education</dt>
+                <dd class="text-sm text-navy font-medium">Universitas Tiga Serangkai</dd>
+                <dd class="text-xs text-sage mt-0.5">Psikologi &middot; Perilaku &amp; observasi</dd>
+              </div>
+              <div class="stagger-item border-t border-navy/10 pt-3">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Organization</dt>
+                <dd class="text-sm text-navy font-medium">HIMAPSI &amp; BEM</dd>
+                <dd class="text-xs text-sage mt-0.5">Kepemimpinan &amp; pengembangan SDM</dd>
+              </div>
+              <div class="stagger-item border-t border-navy/10 pt-3">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Finance</dt>
+                <dd class="text-sm text-navy font-medium">KSPM &amp; Kewirausahaan</dd>
+                <dd class="text-xs text-sage mt-0.5">Bendahara &amp; literasi pasar modal</dd>
+              </div>
+              <div class="stagger-item border-t border-navy/10 pt-3">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Digital</dt>
+                <dd class="text-sm text-navy font-medium">Teknologi &amp; Alat Web</dd>
+                <dd class="text-xs text-sage mt-0.5">HTML/JS, Firestore, dan alur kerja AI</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-surface/60">
-      <div class="max-w-7xl mx-auto">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">02 // Experience</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl">Leadership <span class="marker-acid">Roles.</span></h2>
+    <!-- =========================================================
+         02. PENGALAMAN & ORGANISASI (Daftar CV Editorial)
+         ========================================================= -->
+    <section id="experience" class="scroll-mt-20 py-20 md:py-28 bg-navy text-ivory">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-10 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ivory/55 whitespace-nowrap">02 &mdash; Experience</span>
+          <span class="h-[1px] flex-1 bg-ivory/15"></span>
         </div>
-        <div id="experience-list" class="border-2 border-ink rounded-3xl overflow-hidden divide-y-2 divide-ink bg-canvas shadow-neo"></div>
+
+        <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-ivory mb-12">
+          Experience &amp; Roles
+        </h2>
+
+        <div id="experience-list" class="divide-y divide-ivory/15 border-t border-b border-ivory/15 stagger-group"></div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & MOMENTS (AUTO-SLIDE PER CARD + FILTER) -->
-    <section id="volunteer-gallery" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-md bg-ink text-acid font-mono text-xs font-bold uppercase tracking-wider mb-2">03 // Experience &amp; Moments</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl">Experience <span class="font-serif italic font-normal text-accent">&amp;</span> Moments.</h2>
+    <!-- =========================================================
+         03. KARYA & PROYEK
+         ========================================================= -->
+    <section id="projects" class="scroll-mt-20 py-20 md:py-28 bg-ivory border-t border-navy/15">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-10 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">03 &mdash; Projects</span>
+          <span class="h-[1px] flex-1 bg-navy/15"></span>
+        </div>
+
+        <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-12">
+          Selected Works
+        </h2>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-group"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. DOKUMENTASI (Arsip / Lembar Kontak Foto)
+         ========================================================= -->
+    <section id="moments" class="scroll-mt-20 py-20 md:py-28 bg-ivory-dark/55 border-t border-navy/15">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-10 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">04 &mdash; Moments</span>
+          <span class="h-[1px] flex-1 bg-navy/15"></span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy">
+            Moments
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+            <button type="button" data-filter="All" class="filter-tab active interactive">All</button>
+            <button type="button" data-filter="Experience" class="filter-tab interactive">Experience</button>
+            <button type="button" data-filter="Volunteer" class="filter-tab interactive">Volunteer</button>
+            <button type="button" data-filter="Event" class="filter-tab interactive">Event</button>
           </div>
-          <!-- Filter Pemisah Experience vs Volunteer -->
-          <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
-            <button type="button" onclick="setGalleryFilter('All')" data-filter="All" class="filter-tab active px-4 py-1.5 rounded-full border-2 border-ink bg-canvas hover:bg-acid transition-colors">All</button>
-            <button type="button" onclick="setGalleryFilter('Experience')" data-filter="Experience" class="filter-tab px-4 py-1.5 rounded-full border-2 border-ink bg-canvas hover:bg-acid transition-colors">Experience</button>
-            <button type="button" onclick="setGalleryFilter('Volunteer')" data-filter="Volunteer" class="filter-tab px-4 py-1.5 rounded-full border-2 border-ink bg-canvas hover:bg-acid transition-colors">Volunteer</button>
-          </div>
         </div>
-        <div id="volunteer-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="volunteer-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 stagger-group"></div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-surface/60">
-      <div class="max-w-7xl mx-auto">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">04 // Skills</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl">Skill <span class="font-serif italic font-normal">Stack.</span></h2>
+    <!-- =========================================================
+         05. KEMAMPUAN & MINAT (Indeks Seragam)
+         ========================================================= -->
+    <section id="skills" class="scroll-mt-20 py-20 md:py-28 bg-ivory border-t border-navy/15">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-10 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">05 &mdash; Skills</span>
+          <span class="h-[1px] flex-1 bg-navy/15"></span>
         </div>
-        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+        <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-12">
+          Skills &amp; Interests
+        </h2>
+
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger-group"></div>
       </div>
     </section>
 
-    <!-- EDUCATION & CERTIFICATES (WITH PHOTOS) -->
-    <section id="education" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
-      <div class="max-w-7xl mx-auto">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">05 // Education &amp; Certificates</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl">Academic <span class="font-serif italic font-normal text-accent">&amp;</span> Certificates.</h2>
+    <!-- =========================================================
+         06. SERTIFIKAT
+         ========================================================= -->
+    <section id="certificates" class="scroll-mt-20 py-20 md:py-28 bg-ivory-dark/55 border-t border-navy/15">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-10 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">06 &mdash; Certificates</span>
+          <span class="h-[1px] flex-1 bg-navy/15"></span>
         </div>
-        <div id="certifications-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+        <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-12">
+          Certificates
+        </h2>
+
+        <div id="certifications-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 stagger-group"></div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-lilac/40">
-      <div class="max-w-7xl mx-auto">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent block mb-2">06 // Contact</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl">Let's <span class="marker-acid">Connect.</span></h2>
-        </div>
-        <div id="networking-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- GUESTBOOK / KOLOM KOMENTAR PENGUNJUNG -->
-    <section id="guestbook" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink bg-canvas">
-      <div class="max-w-7xl mx-auto">
-        <div class="mb-10 reveal-up">
-          <span class="inline-block px-3 py-1 rounded-md bg-acid border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider mb-2 shadow-neo-sm">07 // Guestbook</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl">Tinggalkan <span class="font-serif italic font-normal text-accent">Komentar.</span></h2>
-          <p class="text-sm text-muted mt-2 max-w-xl">Punya pesan, kesan, atau ajakan kolaborasi? Tulis di bawah ini agar tersimpan dan tampil untuk semua pengunjung.</p>
+    <!-- =========================================================
+         07. BUKU TAMU (Real-time Firestore)
+         ========================================================= -->
+    <section id="guestbook" class="scroll-mt-20 py-20 md:py-28 bg-ivory border-t border-navy/15">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-10 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">07 &mdash; Guestbook</span>
+          <span class="h-[1px] flex-1 bg-navy/15"></span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Form Komentar -->
-          <div class="lg:col-span-5 bg-surface p-6 rounded-3xl border-2 border-ink shadow-neo reveal-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-5 reveal-up">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-3">Guestbook</h2>
+            <p class="text-sm text-sage mb-7">Tinggalkan sapaan, masukan, atau ajakan kolaborasi di sini.</p>
+
             <form id="comment-form" class="space-y-4">
               <div>
-                <label for="comment-name" class="block font-mono text-xs font-bold uppercase mb-1.5">Nama Anda</label>
-                <input type="text" id="comment-name" required maxlength="60" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-canvas border-2 border-ink/25 focus:border-ink focus:outline-none text-sm" />
+                <label for="comment-name" class="block font-mono text-[10px] uppercase tracking-[0.15em] text-navy/65 mb-1.5">Nama</label>
+                <input type="text" id="comment-name" required maxlength="60" placeholder="Nama kamu" class="w-full px-4 py-2.5 rounded-xl bg-ivory-dark/60 border border-navy/15 focus:border-orange focus:outline-none text-sm text-navy transition-colors" />
               </div>
               <div>
-                <label for="comment-message" class="block font-mono text-xs font-bold uppercase mb-1.5">Pesan / Komentar</label>
-                <textarea id="comment-message" required rows="4" maxlength="400" placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-2.5 rounded-xl bg-canvas border-2 border-ink/25 focus:border-ink focus:outline-none text-sm resize-none"></textarea>
+                <label for="comment-message" class="block font-mono text-[10px] uppercase tracking-[0.15em] text-navy/65 mb-1.5">Pesan</label>
+                <textarea id="comment-message" required rows="4" maxlength="400" placeholder="Tulis pesan, sapaan, atau ide kolaborasi..." class="w-full px-4 py-2.5 rounded-xl bg-ivory-dark/60 border border-navy/15 focus:border-orange focus:outline-none text-sm text-navy resize-none transition-colors"></textarea>
               </div>
-              <button type="submit" id="comment-submit-btn" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider border-2 border-ink shadow-neo-sm hover:shadow-none transition-all">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Kirim Komentar</span>
+              <button type="submit" id="comment-submit-btn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-navy hover:bg-orange text-ivory text-sm font-semibold hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
+                <span>Send Message</span>
               </button>
+              <p id="comment-sync-hint" class="font-mono text-[10px] text-navy/45 pt-1">Tersambung dengan Firestore saat online.</p>
             </form>
           </div>
 
-          <!-- Daftar Komentar Pengunjung -->
-          <div class="lg:col-span-7 space-y-4 reveal-up">
-            <div class="flex items-center justify-between">
-              <p class="font-mono text-xs font-bold uppercase text-muted">Komentar Terbaru</p>
-              <span id="comment-count" class="px-2.5 py-0.5 rounded-full bg-lilac border border-ink font-mono text-[10px] font-bold">0 Komentar</span>
+          <div class="lg:col-span-7 reveal-up">
+            <div class="flex items-center justify-between border-b border-navy/15 pb-3 mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/60">Recent Notes</span>
+              <span id="comment-count" class="font-mono text-[10px] text-navy/55">0 notes</span>
             </div>
-            <div id="comments-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-              <div class="p-6 rounded-2xl bg-surface border-2 border-dashed border-ink/25 text-center text-sm text-muted">
-                Belum ada komentar. Jadilah yang pertama menulis pesan!
-              </div>
+            <div id="comments-list" class="divide-y divide-navy/10 max-h-[420px] overflow-y-auto pr-1">
+              <div class="py-8 text-sm text-sage">Belum ada catatan. Jadilah yang pertama menulis pesan.</div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         08. KONTAK & FOOTER
+         ========================================================= -->
+    <section id="contact" class="scroll-mt-20 py-20 md:py-24 bg-navy text-ivory">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="flex items-center gap-4 mb-12 reveal-left">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ivory/55 whitespace-nowrap">08 &mdash; Contact</span>
+          <span class="h-[1px] flex-1 bg-ivory/15"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-14 border-b border-ivory/15">
+          <div class="lg:col-span-8">
+            <h2 class="reveal-up font-display text-3xl sm:text-5xl font-bold tracking-tight text-ivory leading-tight mb-4">
+              Let's Connect
+            </h2>
+            <p class="reveal-up text-[15px] text-ivory/70 max-w-lg">
+              Terbuka untuk diskusi, riset, atau kolaborasi kegiatan.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3 reveal-up">
+            <a id="contact-email-cta" href="mailto:rasyidalfr@gmail.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange hover:bg-orange-hover text-ivory text-sm font-semibold hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
+              <span>Send an Email</span>
+            </a>
+            <button type="button" id="contact-copy-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-ivory/25 text-ivory text-sm font-semibold hover:border-sage-light hover:text-sage-light transition-all interactive">
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="networking-cards-grid" class="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-b border-ivory/15"></div>
+
+        <footer class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-ivory/50">
+          <p id="footer-copyright">&copy; 2026 Ryaas Rasyid Al-Fara.</p>
+          <a href="#home" class="hover:text-sage-light transition-colors interactive">Back to top &uarr;</a>
+        </footer>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-ink text-canvas py-10 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p id="footer-copyright" class="font-mono text-xs text-canvas/70">© 2026 Ryaas Rasyid Al-Fara.</p>
-      <a href="#hero" class="px-4 py-2 rounded-full bg-acid text-ink font-mono text-xs font-bold uppercase hover:bg-accent hover:text-white transition-colors">Back to Top ↑</a>
-    </div>
-  </footer>
-
-  <!-- LIGHTBOX MODAL -->
-  <div id="project-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-ink/75 modal-backdrop">
-    <div class="bg-canvas text-ink w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-ink shadow-neo p-6 relative">
-      <button type="button" onclick="closeLightbox()" class="float-right w-9 h-9 rounded-full bg-acid hover:bg-ink hover:text-canvas border-2 border-ink flex items-center justify-center transition-colors">
+  <!-- =========================================================
+       MODAL LIGHTBOX (DOKUMENTASI & SERTIFIKAT)
+       ========================================================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-navy/85 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-ivory text-navy w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-navy/15 shadow-xl p-6 relative">
+      <button type="button" id="close-lightbox-btn" class="float-right w-9 h-9 rounded-xl border border-navy/15 hover:border-orange hover:text-orange flex items-center justify-center transition-colors interactive" aria-label="Tutup pratinjau">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
-      <div id="modal-content-body" class="space-y-4 clear-both pt-2"></div>
+      <div id="lightbox-content-body" class="space-y-4 clear-both pt-2"></div>
     </div>
   </div>
 
-  <!-- HIDDEN PIN MODAL (Ctrl+E atau Klik Logo 5x) -->
-  <div id="pin-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-ink/75 modal-backdrop">
-    <div class="bg-canvas w-full max-w-xs rounded-3xl border-2 border-ink shadow-neo p-6 space-y-4">
+  <!-- =========================================================
+       MODAL PIN (Ctrl+E atau 5x klik nama di navbar)
+       ========================================================= -->
+  <div id="pin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-navy/80 modal-backdrop">
+    <div class="bg-ivory text-navy w-full max-w-xs rounded-2xl border border-navy/15 shadow-xl p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-acid border border-ink">Editor PIN</span>
-        <button type="button" onclick="closePinModal()" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-navy/70">PIN Editor</span>
+        <button type="button" id="close-pin-btn" class="w-8 h-8 rounded-xl hover:bg-ivory-dark flex items-center justify-center" aria-label="Tutup modal PIN">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
       <form id="pin-form" class="space-y-3">
-        <input type="password" id="pin-input" placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border-2 border-ink/25 focus:border-ink focus:outline-none font-mono text-sm" />
-        <p id="pin-error" class="hidden text-xs font-mono text-accent">PIN salah!</p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase tracking-wider transition-colors">Buka Editor</button>
+        <input type="password" id="pin-input" placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-dark border border-navy/15 focus:border-orange focus:outline-none font-mono text-sm" />
+        <p id="pin-error" class="hidden font-mono text-xs text-orange">PIN tidak sesuai.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-orange text-ivory text-xs font-semibold uppercase tracking-wider transition-colors">Buka Editor</button>
       </form>
     </div>
   </div>
 
-  <!-- HIDDEN QUICK EDITOR DRAWER (LINK URL BASED + REORDER + CATEGORY) -->
-  <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-[105] w-full max-w-md bg-canvas border-l-2 border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-4 bg-ink text-canvas flex items-center justify-between">
+  <!-- =========================================================
+       QUICK EDITOR DRAWER (Firebase Sync + URL/Drive Mode)
+       ========================================================= -->
+  <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-[115] w-full max-w-md bg-ivory text-navy border-l border-navy/20 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-navy text-ivory flex items-center justify-between">
       <div>
-        <h2 class="font-display font-bold text-base">Quick Editor (URL Mode)</h2>
-        <p id="ed-auth-status" class="font-mono text-[10px] text-acid">Mode: Belum login pemilik</p>
+        <h2 class="font-display font-bold text-lg">Quick Editor</h2>
+        <p id="ed-auth-status" class="font-mono text-[10px] text-ivory/70">Mode: Belum login pemilik</p>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" id="ed-google-login-btn" onclick="loginOwnerGoogle()" class="px-2.5 py-1.5 rounded-lg bg-acid text-ink font-mono text-[10px] font-bold hover:bg-accent hover:text-white transition-colors">
+        <button type="button" id="ed-google-login-btn" class="px-3 py-1.5 rounded-xl bg-orange text-ivory font-mono text-[10px] font-semibold hover:bg-orange-hover transition-colors">
           Login Google
         </button>
-        <button type="button" onclick="closeEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" id="close-editor-btn" class="w-8 h-8 rounded-xl border border-ivory/20 hover:border-ivory flex items-center justify-center" aria-label="Tutup Editor">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
     </div>
+
     <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
-      <!-- Alternatif Login Email & Password Pemilik -->
-      <div id="ed-email-login-box" class="p-3 rounded-2xl bg-lilac/40 border-2 border-ink space-y-2">
-        <p class="font-mono font-bold uppercase text-ink text-[10px]">Login Pemilik (Jika Popup Google Gagal)</p>
-        <input type="email" id="ed-auth-email" value="rasyidalfr@gmail.com" placeholder="Email pemilik" class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 font-mono text-[11px]" />
-        <input type="password" id="ed-auth-pass" placeholder="Password Firebase" class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 font-mono text-[11px]" />
-        <button type="button" onclick="loginOwnerEmail()" class="w-full py-2 rounded-xl bg-ink hover:bg-accent text-canvas font-mono text-[11px] font-bold uppercase transition-colors">
-          Masuk dengan Email &amp; Password
+      <!-- Login Email & Password Pemilik -->
+      <div id="ed-email-login-box" class="p-3.5 rounded-xl bg-ivory-dark border border-navy/15 space-y-2">
+        <p class="font-mono uppercase text-navy/70 text-[10px]">Login Pemilik (Alternatif Email &amp; Password)</p>
+        <input type="email" id="ed-auth-email" value="rasyidalfr@gmail.com" placeholder="Email pemilik" class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="password" id="ed-auth-pass" placeholder="Password Firebase" class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <button type="button" id="ed-email-login-btn" class="w-full py-2 rounded-xl bg-navy hover:bg-orange text-ivory font-mono text-[11px] uppercase tracking-wider transition-colors">
+          Masuk dengan Email
         </button>
       </div>
 
-      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
-        <p class="font-mono font-bold uppercase text-ink">1. Identitas &amp; Foto Utama (URL / Drive)</p>
-        <input type="text" id="ed-hero-url" placeholder="Link Foto Profil Hero" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-[11px]" />
-        <input type="text" id="ed-about-url" placeholder="Link Foto Kegiatan About" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline font-mono text-[11px]" />
-        <input type="text" id="ed-name" placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
-        <input type="text" id="ed-location" placeholder="Lokasi" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
-        <input type="text" id="ed-tagline" placeholder="Tagline" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline" />
-        <textarea id="ed-short-desc" rows="2" placeholder="Deskripsi Singkat Hero" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
-        <textarea id="ed-about-text" rows="3" placeholder="Narasi About" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderline"></textarea>
+      <!-- 1. Identitas -->
+      <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
+        <p class="font-mono font-medium uppercase text-navy">1. Identitas &amp; Foto Utama</p>
+        <input type="text" id="ed-hero-url" placeholder="Link Foto Profil Hero (URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="text" id="ed-about-url" placeholder="Link Foto Kegiatan Tentang (URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="text" id="ed-name" placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
+        <input type="text" id="ed-location" placeholder="Lokasi" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
+        <input type="text" id="ed-tagline" placeholder="Tagline" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
+        <textarea id="ed-short-desc" rows="2" placeholder="Deskripsi Singkat Hero" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15"></textarea>
+        <textarea id="ed-about-text" rows="3" placeholder="Narasi Tentang" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15"></textarea>
       </div>
 
-      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+      <!-- 2. Pengalaman -->
+      <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
         <div class="flex items-center justify-between">
-          <p class="font-mono font-bold uppercase text-ink">2. Experience (Peran)</p>
-          <button type="button" onclick="addEditorExp()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono text-[10px] font-bold">+ Tambah</button>
+          <p class="font-mono font-medium uppercase text-navy">2. Pengalaman</p>
+          <button type="button" id="ed-add-exp-btn" class="px-2.5 py-1 rounded-xl border border-navy/25 bg-ivory font-mono text-[10px]">+ Tambah</button>
         </div>
         <div id="ed-exp-list" class="space-y-2"></div>
       </div>
 
-      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+      <!-- 3. Karya & Proyek -->
+      <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
         <div class="flex items-center justify-between">
-          <p class="font-mono font-bold uppercase text-ink">3. Experience &amp; Moments (Slide)</p>
-          <button type="button" onclick="addEditorGalleryCard()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono text-[10px] font-bold">+ Tambah</button>
+          <p class="font-mono font-medium uppercase text-navy">3. Karya &amp; Proyek</p>
+          <button type="button" id="ed-add-project-btn" class="px-2.5 py-1 rounded-xl border border-navy/25 bg-ivory font-mono text-[10px]">+ Tambah</button>
+        </div>
+        <div id="ed-projects-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 4. Dokumentasi Galeri -->
+      <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="font-mono font-medium uppercase text-navy">4. Dokumentasi (Slide)</p>
+          <button type="button" id="ed-add-gallery-btn" class="px-2.5 py-1 rounded-xl border border-navy/25 bg-ivory font-mono text-[10px]">+ Tambah</button>
         </div>
         <div id="ed-gallery-list" class="space-y-2"></div>
       </div>
 
-      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
-        <p class="font-mono font-bold uppercase text-ink">4. Skills</p>
+      <!-- 5. Kemampuan -->
+      <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
+        <p class="font-mono font-medium uppercase text-navy">5. Kemampuan</p>
         <div id="ed-skills-list" class="space-y-2"></div>
       </div>
 
-      <div class="p-3 rounded-2xl bg-surface border border-borderline space-y-2">
+      <!-- 6. Sertifikat -->
+      <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
         <div class="flex items-center justify-between">
-          <p class="font-mono font-bold uppercase text-ink">5. Certificates (+ Foto)</p>
-          <button type="button" onclick="addEditorCert()" class="px-2.5 py-1 rounded-lg bg-acid border border-ink font-mono text-[10px] font-bold">+ Tambah</button>
+          <p class="font-mono font-medium uppercase text-navy">6. Sertifikat</p>
+          <button type="button" id="ed-add-cert-btn" class="px-2.5 py-1 rounded-xl border border-navy/25 bg-ivory font-mono text-[10px]">+ Tambah</button>
         </div>
         <div id="ed-certs-list" class="space-y-2"></div>
       </div>
     </div>
-    <div class="p-4 bg-surface border-t-2 border-ink flex gap-2">
-      <button type="button" onclick="applyEditor()" class="flex-1 py-2.5 rounded-xl bg-ink hover:bg-accent text-canvas font-semibold text-xs uppercase">Terapkan &amp; Sync</button>
-      <button type="button" onclick="downloadHtml()" class="flex-1 py-2.5 rounded-xl bg-acid border border-ink text-ink font-bold text-xs uppercase">Download HTML</button>
+
+    <div class="p-4 bg-ivory-dark border-t border-navy/15 flex gap-2">
+      <button type="button" id="ed-apply-btn" class="flex-1 py-2.5 rounded-xl bg-orange hover:bg-orange-hover text-ivory font-semibold text-xs uppercase tracking-wider transition-colors">Simpan &amp; Sync</button>
+      <button type="button" id="ed-download-btn" class="flex-1 py-2.5 rounded-xl border border-navy/20 bg-ivory text-navy font-semibold text-xs uppercase tracking-wider hover:border-orange hover:text-orange transition-colors">Unduh HTML</button>
     </div>
   </aside>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-6 right-6 z-[115] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 px-5 py-3 rounded-2xl bg-ink text-acid border-2 border-acid font-mono text-xs font-bold shadow-neo">
-    <span id="toast-msg">Berhasil!</span>
+  <div id="toast" class="fixed bottom-6 right-6 z-[120] translate-y-20 opacity-0 pointer-events-none transition-all duration-200 px-4 py-2.5 rounded-xl bg-navy text-ivory border border-ivory/15 shadow-lg font-mono text-xs">
+    <span id="toast-msg">Berhasil.</span>
   </div>
 
-  <!-- Firebase Cloud Sync (Real-time Cross-Device) -->
+  <!-- LIBRARIES: Lenis, GSAP, ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- =========================================================
+       FIREBASE CLOUD SYNC
+       ========================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
@@ -530,8 +839,26 @@
       collection,
       setDoc,
       addDoc,
+      deleteDoc,
       onSnapshot,
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /*
+     * CATATAN KEAMANAN — FIRESTORE SECURITY RULES (WAJIB DI KONSOL FIREBASE)
+     * EDITOR_PIN di sisi klien HANYA menyembunyikan UI Quick Editor, BUKAN proteksi data.
+     * Terapkan aturan berikut pada Firestore Rules:
+     *   - artifacts/{appId}/public/data/portfolio_state/{docId} & portfolio_gallery/{id}:
+     *       allow read: if true;
+     *       allow write, delete: if request.auth != null && request.auth.token.email == "rasyidalfr@gmail.com";
+     *   - artifacts/{appId}/public/data/portfolio_comments/{id}:
+     *       allow read: if true;
+     *       allow create: if request.resource.data.name is string
+     *         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+     *         && request.resource.data.message is string
+     *         && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 400;
+     *       allow update, delete: if request.auth != null && request.auth.token.email == "rasyidalfr@gmail.com";
+     * Aktifkan juga App Check / rate-limit anti-spam untuk komentar publik.
+     */
 
     const OWNER_EMAIL = "rasyidalfr@gmail.com";
     const firebaseConfig = {
@@ -560,13 +887,14 @@
         Boolean(user && user.email && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
 
       let hasCloudGallery = false;
+      const cloudGalleryDocIds = new Set();
 
       const updateAuthLabel = (user) => {
         const el = document.getElementById("ed-auth-status");
         const btn = document.getElementById("ed-google-login-btn");
         const emailBox = document.getElementById("ed-email-login-box");
         if (isAuthorizedOwner(user)) {
-          if (el) el.textContent = `Cloud Sync Aktif: ${user.email}`;
+          if (el) el.textContent = `Sync aktif: ${user.email}`;
           if (btn) btn.classList.add("hidden");
           if (emailBox) emailBox.classList.add("hidden");
         } else {
@@ -592,15 +920,15 @@
           const cred = await signInWithPopup(auth, provider);
           if (!isAuthorizedOwner(cred.user)) {
             await signOut(auth);
-            if (typeof showToast === "function") showToast(`Akun bukan pemilik (${OWNER_EMAIL})`);
+            if (typeof window.showToast === "function") window.showToast(`Akun bukan pemilik (${OWNER_EMAIL})`);
             return false;
           }
           updateAuthLabel(cred.user);
-          if (typeof showToast === "function") showToast(`Login berhasil: ${cred.user.email}`);
+          if (typeof window.showToast === "function") window.showToast(`Masuk sebagai ${cred.user.email}`);
           return true;
         } catch (err) {
           console.error("Google login error:", err);
-          if (typeof showToast === "function") showToast(`Gagal Google (${err.code || err.message}) - pakai Email di bawah`);
+          if (typeof window.showToast === "function") window.showToast(`Gagal Google (${err.code || err.message}) - pakai Email di bawah`);
           return false;
         }
       };
@@ -609,22 +937,22 @@
         const email = document.getElementById("ed-auth-email")?.value.trim() || OWNER_EMAIL;
         const pass = document.getElementById("ed-auth-pass")?.value || "";
         if (!pass) {
-          if (typeof showToast === "function") showToast("Masukkan password Firebase dulu.");
+          if (typeof window.showToast === "function") window.showToast("Masukkan password Firebase dulu.");
           return false;
         }
         try {
           const cred = await signInWithEmailAndPassword(auth, email, pass);
           if (!isAuthorizedOwner(cred.user)) {
             await signOut(auth);
-            if (typeof showToast === "function") showToast(`Akun bukan pemilik (${OWNER_EMAIL})`);
+            if (typeof window.showToast === "function") window.showToast(`Akun bukan pemilik (${OWNER_EMAIL})`);
             return false;
           }
           updateAuthLabel(cred.user);
-          if (typeof showToast === "function") showToast(`Login berhasil: ${cred.user.email}`);
+          if (typeof window.showToast === "function") window.showToast(`Masuk sebagai ${cred.user.email}`);
           return true;
         } catch (err) {
           console.error("Email login error:", err);
-          if (typeof showToast === "function") showToast(`Gagal login (${err.code || err.message})`);
+          if (typeof window.showToast === "function") window.showToast(`Gagal login (${err.code || err.message})`);
           return false;
         }
       };
@@ -633,12 +961,20 @@
         const { profileImage, secondaryImage, ...textOnlyPersonal } = cfg.personal;
         hasCloudGallery = true;
 
+        const currentGalleryIds = new Set((cfg.gallery || []).map((item) => item.id));
+        const idsToDelete = new Set([
+          ...Array.from(cloudGalleryDocIds).filter((id) => !currentGalleryIds.has(id)),
+          ...Array.from(window.__deletedGalleryIds || []),
+        ]);
+        currentGalleryIds.forEach((id) => idsToDelete.delete(id));
+
         await Promise.all([
           setDoc(
             getStateDocRef("text_config"),
             {
               personal: textOnlyPersonal,
               experiences: cfg.experiences,
+              projects: cfg.projects || [],
               skills: cfg.skills,
               certifications: cfg.certifications,
               galleryInitialized: true,
@@ -663,7 +999,12 @@
               { merge: true }
             )
           ),
+          ...Array.from(idsToDelete).map((id) => deleteDoc(doc(getGalleryColRef(), id))),
         ]);
+
+        cloudGalleryDocIds.clear();
+        currentGalleryIds.forEach((id) => cloudGalleryDocIds.add(id));
+        if (window.__deletedGalleryIds) window.__deletedGalleryIds.clear();
       };
 
       onSnapshot(getStateDocRef("text_config"), (snap) => {
@@ -671,32 +1012,35 @@
         const data = snap.data();
         if (data.personal) Object.assign(window.PORTFOLIO_CONFIG.personal, data.personal);
         if (Array.isArray(data.experiences)) window.PORTFOLIO_CONFIG.experiences = data.experiences;
+        if (Array.isArray(data.projects)) window.PORTFOLIO_CONFIG.projects = data.projects;
         if (Array.isArray(data.skills)) window.PORTFOLIO_CONFIG.skills = data.skills;
         if (Array.isArray(data.certifications)) window.PORTFOLIO_CONFIG.certifications = data.certifications;
         if (typeof data.galleryInitialized === "boolean") hasCloudGallery = data.galleryInitialized;
-        if (typeof window.hydrateAll === "function") window.hydrateAll();
-      });
+        if (typeof window.scheduleHydrate === "function") window.scheduleHydrate();
+      }, (err) => console.warn("Config listener:", err));
 
       onSnapshot(getStateDocRef("hero_photo"), (snap) => {
         if (!snap.exists() || !snap.data().image) return;
         window.PORTFOLIO_CONFIG.personal.profileImage = snap.data().image;
-        if (typeof window.hydrateAll === "function") window.hydrateAll();
-      });
+        if (typeof window.scheduleHydrate === "function") window.scheduleHydrate();
+      }, (err) => console.warn("Hero photo listener:", err));
 
       onSnapshot(getStateDocRef("about_photo"), (snap) => {
         if (!snap.exists() || !snap.data().image) return;
         window.PORTFOLIO_CONFIG.personal.secondaryImage = snap.data().image;
-        if (typeof window.hydrateAll === "function") window.hydrateAll();
-      });
+        if (typeof window.scheduleHydrate === "function") window.scheduleHydrate();
+      }, (err) => console.warn("About photo listener:", err));
 
       onSnapshot(getGalleryColRef(), (snap) => {
+        cloudGalleryDocIds.clear();
+        snap.docs.forEach((d) => cloudGalleryDocIds.add(d.id));
         if (!snap.empty || hasCloudGallery) {
           window.PORTFOLIO_CONFIG.gallery = snap.docs
-            .map((d) => d.data())
+            .map((d) => ({ ...d.data(), id: d.data().id || d.id }))
             .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-          if (typeof window.hydrateAll === "function") window.hydrateAll();
+          if (typeof window.scheduleHydrate === "function") window.scheduleHydrate();
         }
-      });
+      }, (err) => console.warn("Gallery listener:", err));
 
       window.submitVisitorComment = async (name, message) => {
         await addDoc(getCommentsColRef(), {
@@ -713,40 +1057,108 @@
             .map((d) => ({ id: d.id, ...d.data() }))
             .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           if (typeof window.renderComments === "function") window.renderComments(list);
+          const hint = document.getElementById("comment-sync-hint");
+          if (hint) hint.textContent = "Terhubung secara real-time dengan Firestore.";
         },
-        (err) => console.error("Comments listener error:", err)
+        (err) => {
+          console.warn("Comments listener:", err);
+          const hint = document.getElementById("comment-sync-hint");
+          if (hint) hint.textContent = "Catatan disimpan sementara di browser saat database tidak terjangkau.";
+        }
       );
     } catch (err) {
-      console.error("Firebase init error:", err);
+      console.warn("Firebase init skipped/offline:", err);
+      const hint = document.getElementById("comment-sync-hint");
+      if (hint) hint.textContent = "Mode pratinjau lokal — catatan tersimpan sementara di sesi ini.";
     }
   </script>
 
+  <!-- =========================================================
+       SCRIPT UTAMA
+       ========================================================= -->
   <script>
     const EDITOR_PIN = "1717";
     let activeGalleryFilter = "All";
+    let cardSlideTimers = [];
+    let localComments = [];
+    let toastTimer = null;
+    let hydrateDebounceTimer = null;
+    window.__deletedGalleryIds = new Set();
+    let lightboxState = { id: null, index: 0, images: [] };
+    window.lenisInstance = null;
 
+    // Placeholder SVG bersih tanpa ornamen bulat
+    function makeEditorialSvg(label, bg, fg) {
+      const safe = String(label).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const lines = safe.split("\n");
+      const textEls = lines.map((line, i) =>
+        `<text x="50%" y="${50 + (i - (lines.length - 1) / 2) * 10}%" text-anchor="middle" dominant-baseline="middle" fill="${fg}" fill-opacity="0.72" font-family="Georgia, serif" font-size="30" font-style="italic">${line}</text>`
+      ).join("");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+        <rect width="800" height="600" fill="${bg}"/>
+        <rect x="36" y="36" width="728" height="528" fill="none" stroke="${fg}" stroke-opacity="0.14" stroke-width="1.5"/>
+        ${textEls}
+        <text x="50%" y="88%" text-anchor="middle" fill="${fg}" fill-opacity="0.4" font-family="monospace" font-size="12" letter-spacing="3">DOKUMENTASI</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const FALLBACK_HERO = makeEditorialSvg("Ryaas Rasyid\nPortrait", "#EAE4D8", "#132A23");
+    const FALLBACK_ABOUT = makeEditorialSvg("Aktivitas\nSurakarta", "#132A23", "#FAF7F0");
+    const FALLBACK_GALLERY = makeEditorialSvg("Foto\nDokumentasi", "#EAE4D8", "#132A23");
+
+    /* PORTF_CONFIG_START */
     const PORTFOLIO_CONFIG = {
       personal: {
         fullName: "Ryaas Rasyid Al-Fara",
-        brandInitials: "RYAAS RASYID",
-        location: "Surakarta, ID",
-        tagline: "Psychology Undergraduate, Student Leader & Market Enthusiast",
-        shortDescription: "Mahasiswa Psikologi Universitas Tiga Serangkai yang aktif memimpin HIMAPSI, riset kompetisi ilmiah, serta eksplorasi pasar modal.",
-        aboutNarrative: "Saya Ryaas Rasyid Al-Fara, mahasiswa Psikologi Universitas Tiga Serangkai, Surakarta. Aktif memimpin HIMAPSI, terlibat di BEM, KSPM, riset PKM, serta mendalami pasar modal dan wirausaha kuliner.",
-        profileImage: "https://placehold.co/800x1000/F0EBE0/132A23?text=RYAAS+RASYID",
-        secondaryImage: "https://placehold.co/900x675/132A23/FAF7F0?text=FOTO+KEGIATAN",
+        brandInitials: "Ryaas Rasyid",
+        location: "Surakarta, Indonesia",
+        tagline: "Psychology Student · Leader · Builder",
+        shortDescription: "Mahasiswa Psikologi Universitas Tiga Serangkai. Sehari-hari aktif di HIMAPSI, riset, pasar modal, dan ngoprek web.",
+        aboutNarrative: "Halo, saya Ryaas Rasyid Al-Fara—mahasiswa Psikologi Universitas Tiga Serangkai di Surakarta. Selain kuliah, saya banyak belajar langsung lewat HIMAPSI, PSDM BEM, pengelolaan keuangan KSPM & Kewirausahaan, tim riset PKM/PPK Ormawa, sampai bikin alat web ringan buat bantu kerja organisasi dan belajar mandiri.",
+        profileImage: FALLBACK_HERO,
+        secondaryImage: FALLBACK_ABOUT,
       },
       social: {
-        linkedin: { label: "LinkedIn", handle: "ryaas-rasyid-al-fara", url: "https://www.linkedin.com/in/ryaas-rasyid-al-fara-a0099238a", icon: "fa-brands fa-linkedin-in", cls: "linkedin" },
-        instagram: { label: "Instagram", handle: "@rrasyiddalfr", url: "https://www.instagram.com/rrasyiddalfr", icon: "fa-brands fa-instagram", cls: "instagram" },
-        whatsapp: { label: "WhatsApp", handle: "+62 851-7531-1380", url: "https://wa.me/6285175311380", icon: "fa-brands fa-whatsapp", cls: "whatsapp" },
-        email: { label: "Email", address: "rasyidalfr@gmail.com", handle: "rasyidalfr@gmail.com", url: "mailto:rasyidalfr@gmail.com", icon: "fa-solid fa-envelope", cls: "" },
+        linkedin: { label: "LinkedIn", handle: "ryaas-rasyid-al-fara", url: "https://www.linkedin.com/in/ryaas-rasyid-al-fara-a0099238a", icon: "fa-brands fa-linkedin-in" },
+        instagram: { label: "Instagram", handle: "@rrasyiddalfr", url: "https://www.instagram.com/rrasyiddalfr", icon: "fa-brands fa-instagram" },
+        whatsapp: { label: "WhatsApp", handle: "+62 851-7531-1380", url: "https://wa.me/6285175311380", icon: "fa-brands fa-whatsapp" },
+        email: { label: "Email", address: "rasyidalfr@gmail.com", handle: "rasyidalfr@gmail.com", url: "mailto:rasyidalfr@gmail.com", icon: "fa-solid fa-envelope" },
       },
       experiences: [
-        { period: "2026 – NOW", role: "Ketua HIMAPSI", organization: "Universitas Tiga Serangkai", type: "Leadership", description: "Memimpin arah strategis himpunan mahasiswa Psikologi dan mengoordinasikan program kerja." },
-        { period: "2026 – NOW", role: "Anggota Divisi PSDM", organization: "BEM Universitas Tiga Serangkai", type: "Organization", description: "Merancang program kaderisasi dan pengembangan kapasitas mahasiswa." },
-        { period: "2026 – NOW", role: "Divisi Bendahara", organization: "KSPM & Kewirausahaan", type: "Finance", description: "Mengelola arus kas dan mendukung literasi pasar modal kampus." },
-        { period: "2026 – NOW", role: "Tim Riset & Sponsorship", organization: "PKM, P2MW, PPK ORMAWA", type: "Research", description: "Menyusun riset kompetisi ilmiah nasional dan kemitraan kegiatan." },
+        { period: "2026 – NOW", role: "Ketua HIMAPSI", organization: "Universitas Tiga Serangkai", type: "Kepemimpinan", description: "Mengoordinasikan seluruh divisi dan pengurus himpunan untuk menyusun arah gerak serta mengawal jalannya program kerja selama satu periode." },
+        { period: "2026 – NOW", role: "Anggota Divisi PSDM", organization: "BEM Universitas Tiga Serangkai", type: "Organisasi", description: "Ikut merancang dan menjalankan agenda kaderisasi serta pengembangan kapasitas mahasiswa baru di lingkungan kampus." },
+        { period: "2026 – NOW", role: "Divisi Bendahara", organization: "KSPM & Kewirausahaan", type: "Keuangan", description: "Mencatat arus kas organisasi, mengelola pembukuan 53+ transaksi pasar modal & kegiatan, serta menyusun laporan berkala." },
+        { period: "2026 – NOW", role: "Tim Riset & Sponsorship", organization: "PKM, P2MW, PPK ORMAWA", type: "Riset", description: "Menyusun proposal riset dan wirausaha kompetitif tingkat nasional sekaligus menjalin kemitraan sponsorship untuk mendukung program tim." },
+      ],
+      projects: [
+        {
+          id: "proj-1",
+          title: "Dashboard Monitoring Divisi",
+          category: "Web Tool",
+          year: "2026",
+          description: "Sistem pemantauan kinerja divisi organisasi berbasis web dengan indikator berbobot dan unggah bukti kegiatan.",
+          tags: ["HTML", "Tailwind", "Firestore"],
+          url: ""
+        },
+        {
+          id: "proj-2",
+          title: "AI Book Reader",
+          category: "Aplikasi Web",
+          year: "2026",
+          description: "Pembaca PDF dan buku pribadi bebas distraksi dengan integrasi Google Drive untuk membantu riset dan belajar.",
+          tags: ["JavaScript", "PDF", "AI"],
+          url: ""
+        },
+        {
+          id: "proj-3",
+          title: "StatPro — Statistik Web",
+          category: "Alat Akademik",
+          year: "2026",
+          description: "Aplikasi statistik gaya SPSS untuk olah data deskriptif, validitas, reliabilitas, uji-t, korelasi, dan regresi.",
+          tags: ["Statistika", "Psikologi", "Web"],
+          url: ""
+        }
       ],
       gallery: [
         {
@@ -756,10 +1168,10 @@
           year: "2026",
           location: "Surakarta",
           images: [
-            "https://placehold.co/800x600/F0EBE0/132A23?text=SOLO+MENARI+1",
-            "https://placehold.co/800x600/CBE3D8/132A23?text=SOLO+MENARI+2"
+            makeEditorialSvg("Solo Menari\n2026 — 01", "#EAE4D8", "#132A23"),
+            makeEditorialSvg("Solo Menari\n2026 — 02", "#CBE3D8", "#132A23")
           ],
-          caption: "Bertugas sebagai relawan lapangan dalam perhelatan budaya tahunan Solo Menari 2026."
+          caption: "Relawan lapangan dalam perhelatan budaya tahunan Solo Menari 2026."
         },
         {
           id: "gal-2",
@@ -768,10 +1180,10 @@
           year: "2026",
           location: "Surakarta",
           images: [
-            "https://placehold.co/800x600/F2B84B/132A23?text=FESTARA+1",
-            "https://placehold.co/800x600/F0EBE0/132A23?text=FESTARA+2"
+            makeEditorialSvg("FESTARA &\nFESPIN XIII", "#CBE3D8", "#132A23"),
+            makeEditorialSvg("Koordinasi\nPeserta", "#EAE4D8", "#132A23")
           ],
-          caption: "Mendukung koordinasi peserta dan kelancaran operasional festival tingkat nasional."
+          caption: "Koordinasi peserta dan operasional festival tingkat nasional."
         },
         {
           id: "gal-3",
@@ -780,28 +1192,31 @@
           year: "2026",
           location: "Pendhapi Balai Kota",
           images: [
-            "https://placehold.co/800x600/CBE3D8/132A23?text=SARASEHAN+1",
-            "https://placehold.co/800x600/132A23/FAF7F0?text=SARASEHAN+2"
+            makeEditorialSvg("Sarasehan\nBalai Kota", "#132A23", "#FAF7F0"),
+            makeEditorialSvg("Pendhapi\nSurakarta", "#EAE4D8", "#132A23")
           ],
-          caption: "Mengelola registrasi dan distribusi sertifikat peserta sarasehan di Pendhapi Balai Kota."
+          caption: "Pengelolaan registrasi dan distribusi sertifikat peserta di Pendhapi Balai Kota."
         }
       ],
       skills: [
-        { category: "Leadership", icon: "users", items: ["Team Coordination", "Event Management", "Budgeting"] },
-        { category: "Psychology & Research", icon: "brain", items: ["Behavioral Observation", "Qualitative Interview", "PKM & PPK ORMAWA"] },
-        { category: "Capital Market", icon: "trending-up", items: ["Equity Investing", "Technical Analysis", "Risk Management"] },
+        { category: "Kepemimpinan", icon: "users", items: ["Koordinasi Tim", "Manajemen Acara", "Penganggaran", "Public Speaking"] },
+        { category: "Psikologi & Riset", icon: "brain", items: ["Observasi Perilaku", "Wawancara Kualitatif", "PKM & PPK ORMAWA", "Analisis Masalah"] },
+        { category: "Pasar Modal", icon: "trending-up", items: ["Investasi Saham", "Analisis Teknikal", "Manajemen Risiko"] },
+        { category: "Digital & Web", icon: "code", items: ["HTML & Tailwind", "JavaScript", "Firebase Firestore", "Pemanfaatan AI"] },
       ],
       certifications: [
-        { year: "2026", title: "Sekolah Pasar Modal (SPM)", issuer: "KP BEI Jawa Tengah 2", image: "https://placehold.co/800x560/F0EBE0/132A23?text=SERTIFIKAT+SPM" },
-        { year: "2026", title: "Sofdohian Academy #3", issuer: "Tiga Serangkai Smart Office", image: "https://placehold.co/800x560/CBE3D8/132A23?text=SOFDOHIAN+ACADEMY" },
-        { year: "2026", title: "Smart Money On Tour", issuer: "Praktisi Pasar Modal Solo", image: "https://placehold.co/800x560/F2B84B/132A23?text=SMART+MONEY" },
-        { year: "2026", title: "IPOT Starter Bootcamp", issuer: "Indo Premier Sekuritas", image: "https://placehold.co/800x560/132A23/FAF7F0?text=IPOT+BOOTCAMP" },
+        { year: "2026", title: "Sekolah Pasar Modal (SPM)", issuer: "KP BEI Jawa Tengah 2", image: makeEditorialSvg("Sertifikat\nSPM BEI", "#EAE4D8", "#132A23") },
+        { year: "2026", title: "Sofdohian Academy #3", issuer: "Tiga Serangkai Smart Office", image: makeEditorialSvg("Sofdohian\nAcademy #3", "#CBE3D8", "#132A23") },
+        { year: "2026", title: "Smart Money On Tour", issuer: "Praktisi Pasar Modal Solo", image: makeEditorialSvg("Smart Money\nOn Tour", "#EAE4D8", "#132A23") },
+        { year: "2026", title: "IPOT Starter Bootcamp", issuer: "Indo Premier Sekuritas", image: makeEditorialSvg("IPOT Starter\nBootcamp", "#132A23", "#FAF7F0") },
       ],
     };
+    /* PORTF_CONFIG_END */
 
     function normalizeImageUrl(url) {
       if (!url) return "";
-      const clean = url.trim();
+      const clean = String(url).trim();
+      if (clean.startsWith("data:")) return clean;
       const driveMatch =
         clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
         clean.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
@@ -812,127 +1227,231 @@
       return clean;
     }
 
-    function escapeHtmlAttr(str) {
-      return String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
-    let toastTimer = null;
+    function categoryLabelId(cat) {
+      const map = { Experience: "Experience", Volunteer: "Volunteer", Event: "Event", All: "All" };
+      return map[cat] || cat || "Pengalaman";
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       const msgEl = document.getElementById("toast-msg");
       if (!el || !msgEl) return;
       msgEl.textContent = msg;
-      el.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+      el.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("translate-y-24", "opacity-0", "pointer-events-none"), 2800);
+      toastTimer = setTimeout(() => {
+        el.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+      }, 2600);
     }
+    window.showToast = showToast;
 
     function copyToClipboard(text, msg) {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg || "Disalin!")).catch(() => showToast(text));
+        navigator.clipboard.writeText(text).then(() => showToast(msg || "Disalin.")).catch(() => fallbackCopy(text, msg));
       } else {
-        const t = document.createElement("textarea");
-        t.value = text;
-        document.body.appendChild(t);
-        t.select();
-        document.execCommand("copy");
-        document.body.removeChild(t);
-        showToast(msg || "Disalin!");
+        fallbackCopy(text, msg);
       }
     }
+    function fallbackCopy(text, msg) {
+      const t = document.createElement("textarea");
+      t.value = text;
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); showToast(msg || "Disalin."); } catch (_) { showToast(text); }
+      document.body.removeChild(t);
+    }
 
+    /* HYDRATE SEMUA SECTION */
     function hydrateAll() {
       const { personal, social, experiences, skills, certifications } = PORTFOLIO_CONFIG;
       document.title = `${personal.fullName} — Portfolio`;
-      document.getElementById("nav-brand-name").textContent = personal.brandInitials;
-      document.getElementById("hero-location").textContent = personal.location;
-      const nameParts = personal.fullName.trim().split(/\s+/);
-      const last = nameParts.length > 1 ? nameParts.pop() : "";
-      document.getElementById("hero-full-name").innerHTML = last ? `${nameParts.join(" ")} <span class="marker-acid">${last}</span>` : personal.fullName;
-      document.getElementById("hero-tagline").textContent = personal.tagline;
-      document.getElementById("hero-description").textContent = personal.shortDescription;
-      document.getElementById("about-intro-text").textContent = personal.aboutNarrative;
-      document.getElementById("hero-profile-img").src = normalizeImageUrl(personal.profileImage);
-      document.getElementById("about-secondary-img").src = normalizeImageUrl(personal.secondaryImage);
-      document.getElementById("footer-copyright").textContent = `© ${new Date().getFullYear()} ${personal.fullName}.`;
 
+      const brandEl = document.getElementById("nav-brand-name");
+      if (brandEl) brandEl.textContent = personal.brandInitials || "Ryaas Rasyid";
+      const locEl = document.getElementById("hero-location");
+      if (locEl) locEl.textContent = personal.location;
+      const heroNameEl = document.getElementById("hero-full-name");
+      if (heroNameEl) heroNameEl.textContent = personal.fullName;
+      const tagEl = document.getElementById("hero-tagline");
+      if (tagEl) tagEl.textContent = personal.tagline;
+      const descEl = document.getElementById("hero-description");
+      if (descEl) descEl.textContent = personal.shortDescription;
+      const aboutEl = document.getElementById("about-intro-text");
+      if (aboutEl) aboutEl.textContent = personal.aboutNarrative;
+
+      const heroImg = document.getElementById("hero-profile-img");
+      if (heroImg) {
+        heroImg.src = normalizeImageUrl(personal.profileImage) || FALLBACK_HERO;
+        heroImg.onerror = () => { heroImg.onerror = null; heroImg.src = FALLBACK_HERO; };
+      }
+      const aboutImg = document.getElementById("about-secondary-img");
+      if (aboutImg) {
+        aboutImg.src = normalizeImageUrl(personal.secondaryImage) || FALLBACK_ABOUT;
+        aboutImg.onerror = () => { aboutImg.onerror = null; aboutImg.src = FALLBACK_ABOUT; };
+      }
+
+      const emailCta = document.getElementById("contact-email-cta");
+      if (emailCta && social.email) emailCta.href = social.email.url;
+      const footEl = document.getElementById("footer-copyright");
+      if (footEl) footEl.textContent = `© ${new Date().getFullYear()} ${personal.fullName}.`;
+
+      // Tautan sosial hero (teks polos editorial)
       const socials = Object.values(social);
-      document.getElementById("hero-social-links").innerHTML = socials.map(s => `
-        <a href="${s.url}" ${s.label !== "Email" ? 'target="_blank" rel="noopener noreferrer"' : ""} data-cursor="OPEN" aria-label="${s.label}" class="w-10 h-10 rounded-xl bg-canvas hover:bg-acid border-2 border-ink flex items-center justify-center shadow-neo-sm hover:shadow-none transition-all">
-          <i class="${s.icon} social-brand-icon ${s.cls}"></i>
-        </a>
-      `).join("");
+      const heroSocialWrap = document.getElementById("hero-social-links");
+      if (heroSocialWrap) {
+        heroSocialWrap.innerHTML = socials.map(s => `
+          <a href="${escapeHtml(s.url)}" ${s.label !== "Email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-navy/60 hover:text-orange transition-colors interactive">
+            <span>${escapeHtml(s.label)}</span>
+            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+          </a>
+        `).join("");
+      }
 
-      document.getElementById("experience-list").innerHTML = experiences.map((exp, i) => `
-        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-lilac/25 transition-colors">
-          <div class="flex items-start gap-4">
-            <span class="font-display font-bold text-2xl text-accent">${String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded bg-ink text-acid font-mono text-[10px] font-bold">${exp.period}</span>
-                <span class="px-2 py-0.5 rounded bg-lilac border border-ink font-mono text-[10px] font-bold">${exp.type}</span>
-              </div>
-              <h3 class="font-display font-bold text-lg">${exp.role}</h3>
-              <p class="text-xs font-semibold text-muted mb-1">${exp.organization}</p>
-              <p class="text-sm text-muted/90">${exp.description}</p>
+      // Daftar Pengalaman (gaya tabel CV editorial)
+      const expList = document.getElementById("experience-list");
+      if (expList) {
+        expList.innerHTML = experiences.map((exp) => `
+          <article class="stagger-item py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <div class="md:col-span-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ivory/55">${escapeHtml(exp.period)}</span>
+              <span class="block font-mono text-[10px] text-ivory/40 mt-0.5">${escapeHtml(exp.type)}</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3 class="font-display font-semibold text-xl sm:text-[22px] tracking-tight text-ivory leading-snug">${escapeHtml(exp.role)}</h3>
+              <p class="text-sm text-sage-light/85 mt-0.5">${escapeHtml(exp.organization)}</p>
+            </div>
+            <div class="md:col-span-5">
+              <p class="text-sm text-ivory/70 leading-relaxed">${escapeHtml(exp.description)}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Kemampuan (kartu bersih seragam dengan chip/pill ringkas)
+      const skillsGrid = document.getElementById("skills-grid");
+      if (skillsGrid) {
+        skillsGrid.innerHTML = skills.map((g) => `
+          <div class="stagger-item p-5 rounded-2xl bg-ivory-dark/65 border border-navy/10 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-9 h-9 rounded-xl bg-sage-light/70 border border-navy/10 text-navy flex items-center justify-center shrink-0">
+                <i data-lucide="${escapeHtml(g.icon || "sparkles")}" class="w-4 h-4"></i>
+              </span>
+              <h3 class="font-display font-semibold text-lg tracking-tight text-navy leading-snug">${escapeHtml(g.category)}</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${(g.items || []).map(item => `<span class="px-3 py-1.5 rounded-full bg-ivory border border-navy/10 text-xs font-medium text-navy/85">${escapeHtml(item)}</span>`).join("")}
             </div>
           </div>
-        </div>
-      `).join("");
+        `).join("");
+      }
 
-      document.getElementById("skills-grid").innerHTML = skills.map((g, idx) => `
-        <div class="p-6 rounded-3xl ${idx === 1 ? "bg-ink text-canvas" : "bg-canvas text-ink"} border-2 border-ink shadow-neo-sm">
-          <div class="w-11 h-11 rounded-xl bg-acid text-ink border-2 border-ink flex items-center justify-center mb-4">
-            <i data-lucide="${g.icon || "sparkles"}" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-xl mb-3">${g.category}</h3>
-          <div class="flex flex-wrap gap-2">
-            ${(g.items || []).map(item => `<span class="px-3 py-1 rounded-lg ${idx === 1 ? "bg-white/10 text-canvas" : "bg-surface text-ink border border-ink/15"} text-xs font-medium">${item}</span>`).join("")}
-          </div>
-        </div>
-      `).join("");
+      // Sertifikat (frame rounded-2xl modern)
+      const certList = document.getElementById("certifications-list");
+      if (certList) {
+        certList.innerHTML = certifications.map((c, idx) => `
+          <article data-cert-idx="${idx}" class="stagger-item cert-card group cursor-pointer flex flex-col interactive">
+            <div class="aspect-[16/11] bg-ivory rounded-2xl border border-navy/10 overflow-hidden mb-3 transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
+              <img src="${escapeHtml(normalizeImageUrl(c.image))}" alt="${escapeHtml(c.title)}" class="cert-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" />
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-orange">${escapeHtml(c.year)}</span>
+            <h3 class="font-display font-semibold text-base sm:text-lg tracking-tight text-navy group-hover:text-orange transition-colors mt-0.5 leading-snug">${escapeHtml(c.title)}</h3>
+            <p class="text-xs text-sage mt-1">${escapeHtml(c.issuer)}</p>
+          </article>
+        `).join("");
 
-      document.getElementById("certifications-list").innerHTML = certifications.map((c, idx) => `
-        <article onclick="openCertLightbox(${idx})" data-cursor="ZOOM" class="group cursor-pointer bg-canvas rounded-3xl border-2 border-ink overflow-hidden shadow-neo-sm hover:-translate-y-1 transition-all flex flex-col">
-          <div class="aspect-[16/11] bg-surface border-b-2 border-ink overflow-hidden">
-            <img src="${normalizeImageUrl(c.image)}" alt="${escapeHtmlAttr(c.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          </div>
-          <div class="p-4">
-            <span class="font-mono text-[10px] font-bold text-accent">${c.year}</span>
-            <h3 class="font-display font-bold text-base text-ink mt-0.5">${c.title}</h3>
-            <p class="text-xs text-muted mt-1">${c.issuer}</p>
-          </div>
-        </article>
-      `).join("");
+        certList.querySelectorAll(".cert-img").forEach((img, i) => {
+          img.addEventListener("error", () => {
+            img.onerror = null;
+            img.src = makeEditorialSvg(certifications[i]?.title || "Sertifikat", "#EAE4D8", "#132A23");
+          });
+        });
+        certList.querySelectorAll(".cert-card").forEach(card => {
+          card.addEventListener("click", () => openCertLightbox(Number(card.getAttribute("data-cert-idx"))));
+        });
+      }
 
-      document.getElementById("networking-cards-grid").innerHTML = socials.map(s => `
-        <a href="${s.url}" ${s.label !== "Email" ? 'target="_blank" rel="noopener noreferrer"' : ""} data-cursor="OPEN" class="group p-5 rounded-3xl bg-canvas hover:bg-ink hover:text-canvas border-2 border-ink shadow-neo-sm transition-all flex flex-col justify-between min-h-[160px]">
-          <div class="flex items-center justify-between">
-            <span class="w-10 h-10 rounded-xl bg-acid text-ink border-2 border-ink flex items-center justify-center">
-              <i class="${s.icon} social-brand-icon ${s.cls}"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:text-acid"></i>
-          </div>
-          <div class="pt-4">
-            <h3 class="font-display font-bold text-lg">${s.label}</h3>
-            <p class="font-mono text-xs text-accent group-hover:text-acid truncate">${s.handle}</p>
-          </div>
-        </a>
-      `).join("");
+      // Kontak index
+      const netGrid = document.getElementById("networking-cards-grid");
+      if (netGrid) {
+        netGrid.innerHTML = socials.map(s => `
+          <a href="${escapeHtml(s.url)}" ${s.label !== "Email" ? 'target="_blank" rel="noopener noreferrer"' : ""} class="group flex flex-col justify-between border-t border-ivory/15 pt-4 hover:border-orange transition-colors interactive">
+            <div class="flex items-center justify-between text-ivory/50 group-hover:text-orange transition-colors mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em]">${escapeHtml(s.label)}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+            <p class="text-sm text-ivory truncate">${escapeHtml(s.handle)}</p>
+          </a>
+        `).join("");
+      }
 
+      renderProjects();
       renderGalleryCards();
       if (window.lucide) window.lucide.createIcons();
+      if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
     }
 
-    function setGalleryFilter(category) {
-      activeGalleryFilter = category;
-      document.querySelectorAll(".filter-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-filter") === category);
-      });
-      renderGalleryCards();
+    function scheduleHydrate() {
+      clearTimeout(hydrateDebounceTimer);
+      hydrateDebounceTimer = setTimeout(() => hydrateAll(), 60);
     }
 
-    let cardSlideTimers = [];
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      if (!grid) return;
+      const list = PORTFOLIO_CONFIG.projects || [];
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full py-10 border-t border-b border-dashed border-navy/20 text-center font-mono text-xs text-navy/55">Belum ada karya. Tambahkan melalui Quick Editor.</div>`;
+        return;
+      }
+      const projIconFor = (cat) => {
+        const c = String(cat || "").toLowerCase();
+        if (c.includes("akademik") || c.includes("stat")) return "bar-chart-3";
+        if (c.includes("aplikasi") || c.includes("ai")) return "book-open";
+        return "layout-dashboard";
+      };
+      grid.innerHTML = list.map((p) => {
+        const hasUrl = p.url && /^https?:\/\//i.test(p.url.trim());
+        const tagsPills = (p.tags || []).map(t => `<span class="px-2.5 py-1 rounded-full bg-ivory border border-navy/10 font-mono text-[10px] text-navy/75">${escapeHtml(t)}</span>`).join("");
+        return `
+          <article class="stagger-item flex flex-col justify-between p-6 rounded-2xl bg-ivory-dark/70 border border-navy/10 hover:shadow-md hover:-translate-y-0.5 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="w-10 h-10 rounded-xl bg-sage-light/70 border border-navy/10 text-navy flex items-center justify-center">
+                  <i data-lucide="${projIconFor(p.category)}" class="w-4 h-4"></i>
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-navy/55">${escapeHtml(p.category || "Proyek")}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ivory border border-navy/10 font-mono text-[10px] text-navy/70">${escapeHtml(p.year || "2026")}</span>
+                </div>
+              </div>
+              <h3 class="font-display font-semibold text-xl tracking-tight text-navy leading-snug mb-2.5">${escapeHtml(p.title)}</h3>
+              <p class="text-sm text-sage leading-relaxed mb-5">${escapeHtml(p.description || "")}</p>
+            </div>
+            <div class="pt-4 border-t border-navy/10 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">${tagsPills}</div>
+              ${hasUrl ? `
+                <a href="${escapeHtml(p.url.trim())}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wider text-orange hover:text-navy transition-colors shrink-0 interactive">
+                  <span>Open</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* DOKUMENTASI / GALERI ARSIP */
     function renderGalleryCards() {
       const grid = document.getElementById("volunteer-gallery-grid");
       if (!grid) return;
@@ -946,53 +1465,61 @@
         : allItems.filter(it => (it.category || "Experience").toLowerCase() === activeGalleryFilter.toLowerCase());
 
       if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full p-8 rounded-3xl bg-surface border-2 border-dashed border-ink/25 text-center font-mono text-xs text-muted">Belum ada item dengan kategori "${activeGalleryFilter}".</div>`;
+        grid.innerHTML = `<div class="col-span-full py-10 border-t border-b border-dashed border-navy/20 text-center font-mono text-xs text-navy/55">Belum ada dokumentasi pada kategori ini.</div>`;
         return;
       }
 
       grid.innerHTML = items.map((item, cardIdx) => {
-        const imgs = (item.images && item.images.length) ? item.images : [item.image || "https://placehold.co/800x600/F0EBE0/132A23?text=MOMENT"];
+        const imgs = (item.images && item.images.length) ? item.images : [item.image || FALLBACK_GALLERY];
         const hasMultiple = imgs.length > 1;
-        const badgeClass = (item.category || "").toLowerCase() === "volunteer" ? "bg-lilac text-ink" : "bg-acid text-ink";
         return `
-          <article class="group bg-canvas rounded-3xl border-2 border-ink shadow-neo-sm overflow-hidden flex flex-col">
-            <div id="gal-viewport-${cardIdx}" class="relative aspect-[4/3] bg-surface border-b-2 border-ink overflow-hidden select-none">
+          <article class="stagger-item flex flex-col">
+            <div id="gal-viewport-${cardIdx}" class="relative aspect-[4/3] bg-ivory rounded-2xl border border-navy/10 overflow-hidden select-none mb-3.5 transition-all hover:shadow-md hover:-translate-y-0.5">
               <div id="gal-track-${cardIdx}" class="flex w-full h-full transition-transform duration-500 ease-out" data-index="0" data-count="${imgs.length}">
                 ${imgs.map((src, sIdx) => `
                   <img
-                    src="${normalizeImageUrl(src)}"
-                    alt="${escapeHtmlAttr(item.title)} ${sIdx + 1}"
-                    onclick="openGalleryLightbox('${item.id}', ${sIdx})"
-                    data-cursor="ZOOM"
-                    onerror="this.src='https://placehold.co/800x600/F0EBE0/132A23?text=FOTO+TIDAK+TERSEDIA'"
-                    class="w-full h-full object-cover shrink-0 cursor-pointer"
+                    src="${escapeHtml(normalizeImageUrl(src))}"
+                    alt="${escapeHtml(item.title)} ${sIdx + 1}"
+                    data-gal-id="${escapeHtml(item.id)}"
+                    data-slide-idx="${sIdx}"
+                    class="gal-slide-img w-full h-full object-cover shrink-0 cursor-zoom-in interactive"
+                    loading="lazy"
                   />
                 `).join("")}
               </div>
               ${hasMultiple ? `
-                <button type="button" onclick="stepCardSlide(${cardIdx}, -1)" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-canvas/90 hover:bg-acid border-2 border-ink text-ink flex items-center justify-center shadow-neo-sm">
+                <button type="button" data-card-idx="${cardIdx}" data-delta="-1" aria-label="Foto sebelumnya" class="gal-step-btn absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ivory/90 hover:bg-orange hover:text-ivory text-navy border border-navy/10 flex items-center justify-center transition-colors shadow-sm interactive">
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
-                <button type="button" onclick="stepCardSlide(${cardIdx}, 1)" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-canvas/90 hover:bg-acid border-2 border-ink text-ink flex items-center justify-center shadow-neo-sm">
+                <button type="button" data-card-idx="${cardIdx}" data-delta="1" aria-label="Foto berikutnya" class="gal-step-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ivory/90 hover:bg-orange hover:text-ivory text-navy border border-navy/10 flex items-center justify-center transition-colors shadow-sm interactive">
                   <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
-                <span id="gal-counter-${cardIdx}" class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-ink/85 text-acid font-mono text-[10px] font-bold">1 / ${imgs.length}</span>
-                <div id="gal-dots-${cardIdx}" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink/55 backdrop-blur-sm">
-                  ${imgs.map((_, dIdx) => `
-                    <button type="button" onclick="setCardSlide(${cardIdx}, ${dIdx})" aria-label="Slide ${dIdx + 1}" class="gal-dot w-2 h-2 rounded-full transition-all ${dIdx === 0 ? "bg-acid w-4" : "bg-canvas/60"}"></button>
-                  `).join("")}
-                </div>
+                <span id="gal-counter-${cardIdx}" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-navy/80 text-ivory font-mono text-[10px]">1/${imgs.length}</span>
               ` : ""}
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md ${badgeClass} border border-ink font-mono text-[10px] font-bold uppercase">${item.category || "Experience"}</span>
             </div>
-            <div class="p-5">
-              <p class="font-mono text-[11px] text-accent font-bold mb-1">${item.location || "Surakarta"} • ${item.year || "2026"}</p>
-              <h3 class="font-display font-bold text-lg text-ink mb-1.5">${item.title}</h3>
-              <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.caption || ""}</p>
+            <div class="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-navy/50 mb-1">
+              <span>${escapeHtml(categoryLabelId(item.category))} &middot; ${escapeHtml(item.location || "Surakarta")}</span>
+              <span>${escapeHtml(item.year || "2026")}</span>
             </div>
+            <h3 class="font-display font-semibold text-xl tracking-tight text-navy leading-snug mb-1">${escapeHtml(item.title)}</h3>
+            <p class="text-sm text-sage leading-relaxed">${escapeHtml(item.caption || "")}</p>
           </article>
         `;
       }).join("");
+
+      grid.querySelectorAll(".gal-slide-img").forEach(img => {
+        img.addEventListener("error", () => { img.onerror = null; img.src = FALLBACK_GALLERY; });
+        img.addEventListener("click", () => {
+          openGalleryLightbox(img.getAttribute("data-gal-id"), Number(img.getAttribute("data-slide-idx")));
+        });
+      });
+
+      grid.querySelectorAll(".gal-step-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          stepCardSlide(Number(btn.getAttribute("data-card-idx")), Number(btn.getAttribute("data-delta")));
+        });
+      });
 
       items.forEach((item, cardIdx) => {
         const vp = document.getElementById(`gal-viewport-${cardIdx}`);
@@ -1013,170 +1540,12 @@
           vp.addEventListener("mouseleave", () => { isPaused = false; });
           const timer = setInterval(() => {
             if (!isPaused) stepCardSlide(cardIdx, 1);
-          }, 2600 + cardIdx * 350);
+          }, 4200 + cardIdx * 400);
           cardSlideTimers.push(timer);
         }
       });
 
       if (window.lucide) window.lucide.createIcons();
-    }
-
-    function escapeHtmlText(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderComments(comments) {
-      const container = document.getElementById("comments-list");
-      const countEl = document.getElementById("comment-count");
-      if (!container) return;
-      if (countEl) countEl.textContent = `${comments.length} Komentar`;
-      if (!comments.length) {
-        container.innerHTML = `<div class="p-6 rounded-2xl bg-surface border-2 border-dashed border-ink/25 text-center text-sm text-muted">Belum ada komentar. Jadilah yang pertama menulis pesan!</div>`;
-        return;
-      }
-      container.innerHTML = comments.map(c => {
-        const dt = c.createdAt ? new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
-        return `
-          <div class="p-4 rounded-2xl bg-surface border-2 border-ink shadow-neo-sm space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-full bg-acid border border-ink flex items-center justify-center font-display font-bold text-xs uppercase">${escapeHtmlText((c.name || "?").charAt(0))}</span>
-                <span class="font-display font-bold text-sm text-ink">${escapeHtmlText(c.name)}</span>
-              </div>
-              <span class="font-mono text-[10px] text-muted">${dt}</span>
-            </div>
-            <p class="text-sm text-ink/90 leading-relaxed pl-9">${escapeHtmlText(c.message)}</p>
-          </div>
-        `;
-      }).join("");
-    }
-    window.renderComments = renderComments;
-
-    /* ANIMASI MASUK WEB (PRELOADER + HERO + SCROLL) */
-    function initIntroAndGsap() {
-      const preloader = document.getElementById("intro-preloader");
-      const body = document.getElementById("page-body");
-
-      if (typeof gsap === "undefined") {
-        if (preloader) preloader.style.display = "none";
-        if (body) body.classList.remove("overflow-hidden");
-        return;
-      }
-
-      if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
-
-      const progBar = document.getElementById("intro-progress");
-      const progText = document.getElementById("intro-percent");
-      const counter = { val: 0 };
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          if (preloader) preloader.style.display = "none";
-          if (body) body.classList.remove("overflow-hidden");
-        }
-      });
-
-      tl.to(".intro-title", { y: 0, duration: 0.7, ease: "power3.out" })
-        .to(".intro-item", { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, "-=0.4")
-        .to(counter, {
-          val: 100,
-          duration: 1.0,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            const p = Math.round(counter.val);
-            if (progBar) progBar.style.width = `${p}%`;
-            if (progText) progText.textContent = `${p}%`;
-          }
-        }, "-=0.2")
-        .to("#intro-preloader", {
-          yPercent: -100,
-          duration: 0.8,
-          ease: "power4.inOut"
-        })
-        .from("#hero .lg\\:col-span-7 > *", {
-          y: 32,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform"
-        }, "-=0.35")
-        .from("#hero .lg\\:col-span-5", {
-          x: 32,
-          opacity: 0,
-          scale: 0.96,
-          duration: 0.85,
-          ease: "power3.out",
-          clearProps: "transform"
-        }, "-=0.6");
-
-      // Efek muncul ke atas saat di-scroll di setiap section
-      document.querySelectorAll("main section:not(#hero)").forEach((sec) => {
-        gsap.from(sec.querySelectorAll("h2, .reveal-up, article, #experience-list > div, #skills-grid > div, #networking-cards-grid > a"), {
-          y: 34,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: sec,
-            start: "top 84%",
-            once: true
-          }
-        });
-      });
-    }
-
-    /* EFEK TRANSISI GANTI HALAMAN / SECTION */
-    let isTransitioning = false;
-    function initPageTransitions() {
-      const overlay = document.getElementById("page-transition");
-      const labelEl = document.getElementById("transition-label");
-      if (!overlay || !labelEl || typeof gsap === "undefined") return;
-
-      const sectionNames = {
-        "#hero": "Home",
-        "#about": "01 // About",
-        "#experience": "02 // Experience",
-        "#volunteer-gallery": "03 // Moments",
-        "#skills": "04 // Skills",
-        "#education": "05 // Certificates",
-        "#contact": "06 // Contact",
-        "#guestbook": "07 // Guestbook",
-      };
-
-      document.querySelectorAll('a[href^="#"]').forEach((link) => {
-        link.addEventListener("click", (e) => {
-          const href = link.getAttribute("href");
-          if (!href || href === "#" || !sectionNames[href]) return;
-          const target = document.querySelector(href);
-          if (!target) return;
-
-          e.preventDefault();
-          if (isTransitioning) return;
-          isTransitioning = true;
-
-          labelEl.textContent = sectionNames[href];
-
-          gsap.timeline({
-            onComplete: () => {
-              gsap.set(overlay, { yPercent: 100 });
-              isTransitioning = false;
-            }
-          })
-          .set(overlay, { yPercent: 100 })
-          .to(overlay, { yPercent: 0, duration: 0.42, ease: "power4.inOut" })
-          .add(() => {
-            target.scrollIntoView({ behavior: "instant", block: "start" });
-          })
-          .to(overlay, { yPercent: -100, duration: 0.48, delay: 0.08, ease: "power4.inOut" });
-        });
-      });
     }
 
     function setCardSlide(cardIdx, targetIdx) {
@@ -1185,21 +1554,9 @@
       const count = Number(track.getAttribute("data-count")) || 1;
       const nextIdx = ((targetIdx % count) + count) % count;
       track.setAttribute("data-index", String(nextIdx));
-      if (typeof gsap !== "undefined") {
-        gsap.to(track, { xPercent: -(nextIdx * 100), duration: 0.65, ease: "power3.inOut" });
-      } else {
-        track.style.transform = `translateX(-${nextIdx * 100}%)`;
-      }
+      track.style.transform = `translateX(-${nextIdx * 100}%)`;
       const counter = document.getElementById(`gal-counter-${cardIdx}`);
-      if (counter) counter.textContent = `${nextIdx + 1} / ${count}`;
-      const dotsWrap = document.getElementById(`gal-dots-${cardIdx}`);
-      if (dotsWrap) {
-        dotsWrap.querySelectorAll(".gal-dot").forEach((dot, dIdx) => {
-          dot.classList.toggle("bg-acid", dIdx === nextIdx);
-          dot.classList.toggle("w-4", dIdx === nextIdx);
-          dot.classList.toggle("bg-canvas/60", dIdx !== nextIdx);
-        });
-      }
+      if (counter) counter.textContent = `${nextIdx + 1}/${count}`;
     }
 
     function stepCardSlide(cardIdx, delta) {
@@ -1208,46 +1565,106 @@
       setCardSlide(cardIdx, (Number(track.getAttribute("data-index")) || 0) + delta);
     }
 
+    /* BUKU TAMU */
+    function renderComments(comments) {
+      const container = document.getElementById("comments-list");
+      const countEl = document.getElementById("comment-count");
+      if (!container) return;
+      if (countEl) countEl.textContent = `${comments.length} notes`;
+      if (!comments.length) {
+        container.innerHTML = `<div class="py-8 text-sm text-sage">Belum ada catatan. Jadilah yang pertama menulis pesan.</div>`;
+        return;
+      }
+      container.innerHTML = comments.map(c => {
+        const dt = c.createdAt ? new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
+        return `
+          <div class="py-4 space-y-1">
+            <div class="flex items-baseline justify-between gap-3">
+              <span class="font-medium text-sm text-navy">${escapeHtml(c.name)}</span>
+              <span class="font-mono text-[10px] text-navy/45">${dt}</span>
+            </div>
+            <p class="text-sm text-sage leading-relaxed">${escapeHtml(c.message)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+    window.renderComments = renderComments;
+
+    /* LIGHTBOX MODAL + NAVIGASI PREV/NEXT & KEYBOARD */
     function openLightboxHtml(html) {
-      const modal = document.getElementById("project-modal");
-      document.getElementById("modal-content-body").innerHTML = html;
+      const modal = document.getElementById("lightbox-modal");
+      document.getElementById("lightbox-content-body").innerHTML = html;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("modal-open");
       if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderGalleryLightboxContent() {
+      const item = (PORTFOLIO_CONFIG.gallery || []).find(g => g.id === lightboxState.id);
+      if (!item || !lightboxState.images.length) return;
+      const total = lightboxState.images.length;
+      const idx = ((lightboxState.index % total) + total) % total;
+      lightboxState.index = idx;
+      const safeSrc = escapeHtml(normalizeImageUrl(lightboxState.images[idx] || FALLBACK_GALLERY));
+      const hasNav = total > 1;
+      openLightboxHtml(`
+        <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-navy/55">
+          <span>${escapeHtml(categoryLabelId(item.category))} &middot; ${escapeHtml(item.year || "2026")}</span>
+          ${hasNav ? `<span>${idx + 1} / ${total}</span>` : ""}
+        </div>
+        <h3 class="font-display font-bold text-2xl tracking-tight text-navy">${escapeHtml(item.title)}</h3>
+        <div class="relative">
+          <img src="${safeSrc}" alt="${escapeHtml(item.title)} ${idx + 1}" class="w-full max-h-[62vh] object-contain rounded-xl border border-navy/10 bg-ivory-dark mx-auto" />
+          ${hasNav ? `
+            <button type="button" id="lb-prev-btn" aria-label="Foto sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/90 hover:bg-orange hover:text-ivory text-navy border border-navy/15 flex items-center justify-center transition-colors shadow-sm interactive">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="lb-next-btn" aria-label="Foto berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-ivory/90 hover:bg-orange hover:text-ivory text-navy border border-navy/15 flex items-center justify-center transition-colors shadow-sm interactive">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          ` : ""}
+        </div>
+        <p class="text-sm text-sage">${escapeHtml(item.caption || "")}</p>
+      `);
+      document.getElementById("lb-prev-btn")?.addEventListener("click", () => stepLightbox(-1));
+      document.getElementById("lb-next-btn")?.addEventListener("click", () => stepLightbox(1));
+    }
+
+    function stepLightbox(delta) {
+      if (!lightboxState.id || lightboxState.images.length < 2) return;
+      lightboxState.index += delta;
+      renderGalleryLightboxContent();
     }
 
     function openGalleryLightbox(id, slideIdx = 0) {
       const item = (PORTFOLIO_CONFIG.gallery || []).find(g => g.id === id);
       if (!item) return;
-      const imgs = (item.images && item.images.length) ? item.images : [item.image || ""];
-      openLightboxHtml(`
-        <span class="px-3 py-1 rounded-full bg-acid border border-ink font-mono text-xs font-bold uppercase">${item.category || "Experience"}</span>
-        <h3 class="font-display font-bold text-2xl">${item.title}</h3>
-        <img src="${normalizeImageUrl(imgs[slideIdx] || imgs[0])}" class="w-full max-h-[60vh] object-contain rounded-2xl border-2 border-ink bg-surface mx-auto" />
-        <p class="text-sm text-muted">${item.caption || ""}</p>
-      `);
+      const imgs = (item.images && item.images.length) ? item.images : [item.image || FALLBACK_GALLERY];
+      lightboxState = { id, index: slideIdx, images: imgs };
+      renderGalleryLightboxContent();
     }
 
     function openCertLightbox(idx) {
       const c = PORTFOLIO_CONFIG.certifications[idx];
       if (!c) return;
       openLightboxHtml(`
-        <span class="px-3 py-1 rounded-full bg-lilac border border-ink font-mono text-xs font-bold">${c.year}</span>
-        <h3 class="font-display font-bold text-2xl">${c.title}</h3>
-        <img src="${normalizeImageUrl(c.image)}" class="w-full max-h-[60vh] object-contain rounded-2xl border-2 border-ink bg-surface mx-auto" />
-        <p class="text-sm text-muted">${c.issuer}</p>
+        <span class="font-mono text-[10px] uppercase tracking-wider text-navy/55">${escapeHtml(c.year)}</span>
+        <h3 class="font-display font-semibold tracking-tight text-2xl text-navy">${escapeHtml(c.title)}</h3>
+        <img src="${escapeHtml(normalizeImageUrl(c.image))}" alt="${escapeHtml(c.title)}" class="w-full max-h-[62vh] object-contain rounded-xl border border-navy/10 bg-ivory-dark mx-auto" />
+        <p class="text-sm text-sage">${escapeHtml(c.issuer)}</p>
       `);
     }
 
     function closeLightbox() {
-      const modal = document.getElementById("project-modal");
+      const modal = document.getElementById("lightbox-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      document.body.style.overflow = "";
+      document.body.classList.remove("modal-open");
+      lightboxState = { id: null, index: 0, images: [] };
     }
 
-    /* HELPER REORDER (MEMINDAHKAN URUTAN DI SEMUA BAGIAN EDITOR) */
+    /* QUICK EDITOR */
     function moveItem(arrayKey, index, delta) {
       const arr = PORTFOLIO_CONFIG[arrayKey];
       if (!Array.isArray(arr)) return;
@@ -1255,13 +1672,13 @@
       if (target < 0 || target >= arr.length) return;
       [arr[index], arr[target]] = [arr[target], arr[index]];
       if (arrayKey === "experiences") renderEditorExp();
+      else if (arrayKey === "projects") renderEditorProjects();
       else if (arrayKey === "gallery") renderEditorGallery();
       else if (arrayKey === "skills") renderEditorSkills();
       else if (arrayKey === "certifications") renderEditorCerts();
       hydrateAll();
     }
 
-    /* HIDDEN EDITOR */
     function openPinModal() {
       document.getElementById("pin-input").value = "";
       document.getElementById("pin-error").classList.add("hidden");
@@ -1276,14 +1693,15 @@
       m.classList.remove("flex");
     }
     function openEditor() {
-      document.getElementById("ed-hero-url").value = PORTFOLIO_CONFIG.personal.profileImage;
-      document.getElementById("ed-about-url").value = PORTFOLIO_CONFIG.personal.secondaryImage;
+      document.getElementById("ed-hero-url").value = PORTFOLIO_CONFIG.personal.profileImage.startsWith("data:") ? "" : PORTFOLIO_CONFIG.personal.profileImage;
+      document.getElementById("ed-about-url").value = PORTFOLIO_CONFIG.personal.secondaryImage.startsWith("data:") ? "" : PORTFOLIO_CONFIG.personal.secondaryImage;
       document.getElementById("ed-name").value = PORTFOLIO_CONFIG.personal.fullName;
       document.getElementById("ed-location").value = PORTFOLIO_CONFIG.personal.location;
       document.getElementById("ed-tagline").value = PORTFOLIO_CONFIG.personal.tagline;
       document.getElementById("ed-short-desc").value = PORTFOLIO_CONFIG.personal.shortDescription;
       document.getElementById("ed-about-text").value = PORTFOLIO_CONFIG.personal.aboutNarrative;
       renderEditorExp();
+      renderEditorProjects();
       renderEditorGallery();
       renderEditorSkills();
       renderEditorCerts();
@@ -1293,115 +1711,160 @@
     function closeEditor() {
       document.getElementById("editor-drawer").classList.add("translate-x-full");
     }
+
     function renderEditorExp() {
       const len = PORTFOLIO_CONFIG.experiences.length;
-      document.getElementById("ed-exp-list").innerHTML = PORTFOLIO_CONFIG.experiences.map((e, i) => `
-        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
-            <span>ROLE #${i + 1}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('experiences', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
-              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('experiences', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
-              <button type="button" onclick="PORTFOLIO_CONFIG.experiences.splice(${i},1);renderEditorExp();hydrateAll();" class="text-accent ml-1">Hapus</button>
+      const wrap = document.getElementById("ed-exp-list");
+      wrap.innerHTML = PORTFOLIO_CONFIG.experiences.map((e, i) => `
+        <div class="p-2.5 rounded-xl bg-ivory border border-navy/15 space-y-1.5">
+          <div class="flex justify-between items-center font-mono text-[10px]">
+            <span>#${i + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-arr="experiences" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="experiences" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-del="experiences" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
-          <input type="text" data-i="${i}" data-f="role" value="${escapeHtmlAttr(e.role)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Jabatan" />
-          <input type="text" data-i="${i}" data-f="organization" value="${escapeHtmlAttr(e.organization)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Organisasi" />
+          <input type="text" data-i="${i}" data-f="role" value="${escapeHtml(e.role)}" class="ed-exp w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Jabatan" />
+          <input type="text" data-i="${i}" data-f="organization" value="${escapeHtml(e.organization)}" class="ed-exp w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Organisasi" />
           <div class="grid grid-cols-2 gap-1.5">
-            <input type="text" data-i="${i}" data-f="period" value="${escapeHtmlAttr(e.period)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Periode" />
-            <input type="text" data-i="${i}" data-f="type" value="${escapeHtmlAttr(e.type)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Kategori" />
+            <input type="text" data-i="${i}" data-f="period" value="${escapeHtml(e.period)}" class="ed-exp w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Periode" />
+            <input type="text" data-i="${i}" data-f="type" value="${escapeHtml(e.type)}" class="ed-exp w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Kategori" />
           </div>
-          <textarea rows="2" data-i="${i}" data-f="description" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Deskripsi">${escapeHtmlAttr(e.description)}</textarea>
+          <textarea rows="2" data-i="${i}" data-f="description" class="ed-exp w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Deskripsi">${escapeHtml(e.description)}</textarea>
         </div>
       `).join("");
+      bindEditorListButtons(wrap);
     }
-    function addEditorExp() {
-      PORTFOLIO_CONFIG.experiences.unshift({ period: "2026 – NOW", role: "Peran Baru", organization: "Nama Organisasi", type: "Organization", description: "Deskripsi singkat tanggung jawab." });
-      renderEditorExp();
+
+    function renderEditorProjects() {
+      if (!Array.isArray(PORTFOLIO_CONFIG.projects)) PORTFOLIO_CONFIG.projects = [];
+      const len = PORTFOLIO_CONFIG.projects.length;
+      const wrap = document.getElementById("ed-projects-list");
+      wrap.innerHTML = PORTFOLIO_CONFIG.projects.map((p, i) => `
+        <div class="p-2.5 rounded-xl bg-ivory border border-navy/15 space-y-1.5">
+          <div class="flex justify-between items-center font-mono text-[10px]">
+            <span>#${i + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-arr="projects" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="projects" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-del="projects" data-i="${i}" class="ed-del text-orange">Hapus</button>
+            </div>
+          </div>
+          <input type="text" data-i="${i}" data-f="title" value="${escapeHtml(p.title)}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Judul" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-i="${i}" data-f="category" value="${escapeHtml(p.category || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Kategori" />
+            <input type="text" data-i="${i}" data-f="year" value="${escapeHtml(p.year || "2026")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tahun" />
+          </div>
+          <textarea rows="2" data-i="${i}" data-f="description" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Deskripsi singkat">${escapeHtml(p.description || "")}</textarea>
+          <input type="text" data-i="${i}" data-f="tags" value="${escapeHtml((p.tags || []).join(", "))}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tag pisahkan koma" />
+          <input type="text" data-i="${i}" data-f="url" value="${escapeHtml(p.url || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link opsional (https://...)" />
+        </div>
+      `).join("");
+      bindEditorListButtons(wrap);
     }
+
     function renderEditorGallery() {
       const len = PORTFOLIO_CONFIG.gallery.length;
-      document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => `
-        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
-            <span>CARD #${i + 1}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('gallery', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
-              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('gallery', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
-              <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent ml-1">Hapus</button>
+      const wrap = document.getElementById("ed-gallery-list");
+      wrap.innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => `
+        <div class="p-2.5 rounded-xl bg-ivory border border-navy/15 space-y-1.5">
+          <div class="flex justify-between items-center font-mono text-[10px]">
+            <span>#${i + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-arr="gallery" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="gallery" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-del="gallery" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
-          <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(g.title)}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Judul" />
+          <input type="text" data-i="${i}" data-f="title" value="${escapeHtml(g.title)}" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Judul" />
           <div class="grid grid-cols-3 gap-1.5">
-            <select data-i="${i}" data-f="category" class="ed-g w-full px-1.5 py-1 rounded border border-borderline bg-canvas">
-              <option value="Experience" ${(g.category || "Experience") === "Experience" ? "selected" : ""}>Experience</option>
-              <option value="Volunteer" ${g.category === "Volunteer" ? "selected" : ""}>Volunteer</option>
-              <option value="Event" ${g.category === "Event" ? "selected" : ""}>Event</option>
+            <select data-i="${i}" data-f="category" class="ed-g w-full px-1.5 py-1 rounded-xl border border-navy/15 bg-ivory">
+              <option value="Experience" ${(g.category || "Experience") === "Experience" ? "selected" : ""}>Pengalaman</option>
+              <option value="Volunteer" ${g.category === "Volunteer" ? "selected" : ""}>Relawan</option>
+              <option value="Event" ${g.category === "Event" ? "selected" : ""}>Acara</option>
             </select>
-            <input type="text" data-i="${i}" data-f="location" value="${escapeHtmlAttr(g.location || "")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Lokasi" />
-            <input type="text" data-i="${i}" data-f="year" value="${escapeHtmlAttr(g.year || "2026")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Tahun" />
+            <input type="text" data-i="${i}" data-f="location" value="${escapeHtml(g.location || "")}" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Lokasi" />
+            <input type="text" data-i="${i}" data-f="year" value="${escapeHtml(g.year || "2026")}" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tahun" />
           </div>
-          <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="1 link per baris">${(g.images || []).join("\n")}</textarea>
-          <textarea rows="2" data-i="${i}" data-f="caption" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Caption">${escapeHtmlAttr(g.caption || "")}</textarea>
+          <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="1 link per baris">${(g.images || []).filter(u => !String(u).startsWith("data:")).join("\n")}</textarea>
+          <textarea rows="2" data-i="${i}" data-f="caption" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Caption">${escapeHtml(g.caption || "")}</textarea>
         </div>
       `).join("");
+      bindEditorListButtons(wrap);
     }
-    function addEditorGalleryCard() {
-      PORTFOLIO_CONFIG.gallery.unshift({
-        id: `gal-${Date.now()}`,
-        title: "Pengalaman Baru",
-        category: "Experience",
-        year: "2026",
-        location: "Surakarta",
-        images: ["https://placehold.co/800x600/F0EBE0/132A23?text=FOTO+BARU"],
-        caption: "Deskripsi singkat pengalaman.",
-      });
-      renderEditorGallery();
-    }
+
     function renderEditorSkills() {
       const len = PORTFOLIO_CONFIG.skills.length;
-      document.getElementById("ed-skills-list").innerHTML = PORTFOLIO_CONFIG.skills.map((s, i) => `
-        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
-            <span>SKILL #${i + 1}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('skills', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
-              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('skills', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
+      const wrap = document.getElementById("ed-skills-list");
+      wrap.innerHTML = PORTFOLIO_CONFIG.skills.map((s, i) => `
+        <div class="p-2.5 rounded-xl bg-ivory border border-navy/15 space-y-1.5">
+          <div class="flex justify-between items-center font-mono text-[10px]">
+            <span>#${i + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-arr="skills" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="skills" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
             </div>
           </div>
-          <input type="text" data-i="${i}" data-f="category" value="${escapeHtmlAttr(s.category)}" class="ed-sk w-full px-2 py-1 rounded border border-borderline font-semibold" placeholder="Kategori" />
-          <input type="text" data-i="${i}" data-f="items" value="${escapeHtmlAttr((s.items || []).join(", "))}" class="ed-sk w-full px-2 py-1 rounded border border-borderline" placeholder="Pisahkan dengan koma" />
+          <input type="text" data-i="${i}" data-f="category" value="${escapeHtml(s.category)}" class="ed-sk w-full px-2 py-1 rounded-xl border border-navy/15 font-medium" placeholder="Kategori" />
+          <input type="text" data-i="${i}" data-f="items" value="${escapeHtml((s.items || []).join(", "))}" class="ed-sk w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Pisahkan dengan koma" />
         </div>
       `).join("");
+      bindEditorListButtons(wrap);
     }
+
     function renderEditorCerts() {
       const len = PORTFOLIO_CONFIG.certifications.length;
-      document.getElementById("ed-certs-list").innerHTML = PORTFOLIO_CONFIG.certifications.map((c, i) => `
-        <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
-            <span>CERT #${i + 1}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('certifications', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
-              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('certifications', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
-              <button type="button" onclick="PORTFOLIO_CONFIG.certifications.splice(${i},1);renderEditorCerts();hydrateAll();" class="text-accent ml-1">Hapus</button>
+      const wrap = document.getElementById("ed-certs-list");
+      wrap.innerHTML = PORTFOLIO_CONFIG.certifications.map((c, i) => `
+        <div class="p-2.5 rounded-xl bg-ivory border border-navy/15 space-y-1.5">
+          <div class="flex justify-between items-center font-mono text-[10px]">
+            <span>#${i + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-arr="certifications" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="certifications" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-del="certifications" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
-          <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(c.title)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Judul Sertifikat" />
+          <input type="text" data-i="${i}" data-f="title" value="${escapeHtml(c.title)}" class="ed-cert w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Judul Sertifikat" />
           <div class="grid grid-cols-2 gap-1.5">
-            <input type="text" data-i="${i}" data-f="issuer" value="${escapeHtmlAttr(c.issuer)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Penerbit" />
-            <input type="text" data-i="${i}" data-f="year" value="${escapeHtmlAttr(c.year)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Tahun" />
+            <input type="text" data-i="${i}" data-f="issuer" value="${escapeHtml(c.issuer)}" class="ed-cert w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Penerbit" />
+            <input type="text" data-i="${i}" data-f="year" value="${escapeHtml(c.year)}" class="ed-cert w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tahun" />
           </div>
-          <input type="text" data-i="${i}" data-f="image" value="${escapeHtmlAttr(c.image || "")}" class="ed-cert w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="Link Foto Sertifikat (https://... atau Drive)" />
+          <input type="text" data-i="${i}" data-f="image" value="${String(c.image || "").startsWith("data:") ? "" : escapeHtml(c.image || "")}" class="ed-cert w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link Foto Sertifikat (URL / Drive)" />
         </div>
       `).join("");
+      bindEditorListButtons(wrap);
     }
-    function addEditorCert() {
-      PORTFOLIO_CONFIG.certifications.unshift({ year: "2026", title: "Sertifikat Baru", issuer: "Penyelenggara", image: "https://placehold.co/800x560/F0EBE0/132A23?text=SERTIFIKAT+BARU" });
-      renderEditorCerts();
+
+    function bindEditorListButtons(container) {
+      container.querySelectorAll(".ed-move").forEach(btn => {
+        btn.addEventListener("click", () => {
+          moveItem(btn.getAttribute("data-arr"), Number(btn.getAttribute("data-i")), Number(btn.getAttribute("data-d")));
+        });
+      });
+      container.querySelectorAll(".ed-del").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const arrKey = btn.getAttribute("data-del");
+          const idx = Number(btn.getAttribute("data-i"));
+          const removed = PORTFOLIO_CONFIG[arrKey].splice(idx, 1);
+          if (arrKey === "gallery" && removed[0]?.id && window.__deletedGalleryIds) {
+            window.__deletedGalleryIds.add(removed[0].id);
+          }
+          if (arrKey === "experiences") renderEditorExp();
+          else if (arrKey === "projects") renderEditorProjects();
+          else if (arrKey === "gallery") renderEditorGallery();
+          else if (arrKey === "certifications") renderEditorCerts();
+          hydrateAll();
+        });
+      });
     }
+
     async function applyEditor() {
-      PORTFOLIO_CONFIG.personal.profileImage = document.getElementById("ed-hero-url").value.trim() || PORTFOLIO_CONFIG.personal.profileImage;
-      PORTFOLIO_CONFIG.personal.secondaryImage = document.getElementById("ed-about-url").value.trim() || PORTFOLIO_CONFIG.personal.secondaryImage;
+      const heroVal = document.getElementById("ed-hero-url").value.trim();
+      const aboutVal = document.getElementById("ed-about-url").value.trim();
+      if (heroVal) PORTFOLIO_CONFIG.personal.profileImage = heroVal;
+      if (aboutVal) PORTFOLIO_CONFIG.personal.secondaryImage = aboutVal;
       PORTFOLIO_CONFIG.personal.fullName = document.getElementById("ed-name").value.trim() || PORTFOLIO_CONFIG.personal.fullName;
       PORTFOLIO_CONFIG.personal.location = document.getElementById("ed-location").value.trim() || PORTFOLIO_CONFIG.personal.location;
       PORTFOLIO_CONFIG.personal.tagline = document.getElementById("ed-tagline").value.trim() || PORTFOLIO_CONFIG.personal.tagline;
@@ -1413,12 +1876,23 @@
         const f = el.getAttribute("data-f");
         if (PORTFOLIO_CONFIG.experiences[i]) PORTFOLIO_CONFIG.experiences[i][f] = el.value.trim();
       });
+      document.querySelectorAll(".ed-proj").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.projects[i]) return;
+        if (f === "tags") {
+          PORTFOLIO_CONFIG.projects[i].tags = el.value.split(",").map(t => t.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.projects[i][f] = el.value.trim();
+        }
+      });
       document.querySelectorAll(".ed-g").forEach(el => {
         const i = Number(el.getAttribute("data-i"));
         const f = el.getAttribute("data-f");
         if (!PORTFOLIO_CONFIG.gallery[i]) return;
         if (f === "images") {
-          PORTFOLIO_CONFIG.gallery[i].images = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          const urls = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          if (urls.length) PORTFOLIO_CONFIG.gallery[i].images = urls;
         } else {
           PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
         }
@@ -1436,108 +1910,203 @@
       document.querySelectorAll(".ed-cert").forEach(el => {
         const i = Number(el.getAttribute("data-i"));
         const f = el.getAttribute("data-f");
-        if (PORTFOLIO_CONFIG.certifications[i]) PORTFOLIO_CONFIG.certifications[i][f] = el.value.trim();
+        if (!PORTFOLIO_CONFIG.certifications[i]) return;
+        const val = el.value.trim();
+        if (f === "image" && !val) return;
+        PORTFOLIO_CONFIG.certifications[i][f] = val;
       });
 
       hydrateAll();
-      try {
-        localStorage.setItem("ryaas_portfolio_backup", JSON.stringify(PORTFOLIO_CONFIG));
-      } catch (_) {}
+      try { localStorage.setItem("ryaas_portfolio_backup", JSON.stringify(PORTFOLIO_CONFIG)); } catch (_) {}
+
       if (typeof window.savePortfolioToCloud === "function") {
         try {
           await window.savePortfolioToCloud(PORTFOLIO_CONFIG);
-          showToast("Tersimpan & tersinkron ke semua device!");
+          showToast("Tersimpan & tersinkron ke Firestore.");
         } catch (err) {
-          console.error("Detail gagal sync:", err);
-          const reason = err?.code || err?.message || "unknown";
-          showToast(`Gagal sync (${reason})`);
+          console.error("Sync error:", err);
+          showToast(`Tersimpan lokal (Cloud sync: ${err?.code || err?.message || "login dulu"})`);
         }
       } else {
-        showToast("Perubahan diterapkan!");
+        showToast("Perubahan diterapkan.");
       }
     }
-    window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
-    window.hydrateAll = hydrateAll;
+
     function downloadHtml() {
       applyEditor();
       const raw = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const cfg = `const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};`;
-      const finalHtml = raw.replace(/const PORTFOLIO_CONFIG = \{[\s\S]*?\n    \};/, cfg);
+      const startMarker = "/* PORTF_CONFIG_START */";
+      const endMarker = "/* PORTF_CONFIG_END */";
+      const startIdx = raw.indexOf(startMarker);
+      const endIdx = raw.indexOf(endMarker);
+      const cfgBlock = `${startMarker}\n    const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};\n    ${endMarker}`;
+      const finalHtml = (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx)
+        ? raw.slice(0, startIdx) + cfgBlock + raw.slice(endIdx + endMarker.length)
+        : raw;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([finalHtml], { type: "text/html;charset=utf-8" }));
       a.download = "index.html";
       a.click();
-      showToast("index.html diunduh!");
+      showToast("index.html diunduh.");
     }
 
-    /* CUSTOM CURSOR */
-    function initCursor() {
-      const c = document.getElementById("custom-cursor");
-      const l = document.getElementById("custom-cursor-label");
-      if (!c || !l || !window.matchMedia("(pointer: fine)").matches) return;
-      window.addEventListener("mousemove", e => {
-        c.style.left = `${e.clientX}px`;
-        c.style.top = `${e.clientY}px`;
-      });
-      document.addEventListener("mouseover", e => {
-        const t = e.target.closest("[data-cursor]");
-        if (t) {
-          l.textContent = t.getAttribute("data-cursor");
-          l.classList.remove("hidden");
-          c.classList.add("w-auto", "h-7", "px-3", "bg-acid", "text-ink", "border-ink");
-          c.classList.remove("w-3.5", "h-3.5", "bg-ink", "text-acid");
-        }
-      });
-      document.addEventListener("mouseout", e => {
-        if (e.target.closest("[data-cursor]")) {
-          l.classList.add("hidden");
-          c.classList.remove("w-auto", "h-7", "px-3", "bg-acid", "text-ink", "border-ink");
-          c.classList.add("w-3.5", "h-3.5", "bg-ink", "text-acid");
-        }
-      });
-    }
+    window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
+    window.hydrateAll = hydrateAll;
+    window.scheduleHydrate = scheduleHydrate;
 
-    /* INIT */
+    /* INISIALISASI */
     window.addEventListener("DOMContentLoaded", () => {
       hydrateAll();
-      initCursor();
-      initIntroAndGsap();
-      initPageTransitions();
 
-      const commentForm = document.getElementById("comment-form");
-      if (commentForm) {
-        commentForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const nameInput = document.getElementById("comment-name");
-          const msgInput = document.getElementById("comment-message");
-          const btn = document.getElementById("comment-submit-btn");
-          const name = nameInput.value.trim();
-          const msg = msgInput.value.trim();
-          if (!name || !msg) return;
-          if (typeof window.submitVisitorComment !== "function") {
-            showToast("Koneksi database belum siap.");
-            return;
-          }
-          btn.disabled = true;
-          try {
+      try {
+        const cached = localStorage.getItem("ryaas_portfolio_backup");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed.personal) Object.assign(PORTFOLIO_CONFIG.personal, parsed.personal);
+          if (Array.isArray(parsed.experiences)) PORTFOLIO_CONFIG.experiences = parsed.experiences;
+          if (Array.isArray(parsed.projects)) PORTFOLIO_CONFIG.projects = parsed.projects;
+          if (Array.isArray(parsed.gallery)) PORTFOLIO_CONFIG.gallery = parsed.gallery;
+          if (Array.isArray(parsed.skills)) PORTFOLIO_CONFIG.skills = parsed.skills;
+          if (Array.isArray(parsed.certifications)) PORTFOLIO_CONFIG.certifications = parsed.certifications;
+          hydrateAll();
+        }
+      } catch (_) {}
+
+      const emailCopy = () => copyToClipboard(PORTFOLIO_CONFIG.social.email.address, "Email disalin.");
+      document.getElementById("hero-copy-email-btn")?.addEventListener("click", emailCopy);
+      document.getElementById("contact-copy-btn")?.addEventListener("click", emailCopy);
+
+      document.getElementById("close-lightbox-btn")?.addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-modal")?.addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-modal") closeLightbox();
+      });
+
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeGalleryFilter = btn.getAttribute("data-filter") || "All";
+          document.querySelectorAll(".filter-tab").forEach(b => b.classList.toggle("active", b === btn));
+          renderGalleryCards();
+        });
+      });
+
+      // Navbar & indikator aktif
+      const navbar = document.getElementById("navbar");
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 36) {
+          navbar.classList.add("bg-ivory/[0.92]", "backdrop-blur-sm", "border-navy/10", "py-3.5");
+          navbar.classList.remove("border-transparent", "py-5");
+        } else {
+          navbar.classList.remove("bg-ivory/[0.92]", "backdrop-blur-sm", "border-navy/10", "py-3.5");
+          navbar.classList.add("border-transparent", "py-5");
+        }
+        let current = "";
+        sections.forEach(sec => {
+          if (window.scrollY >= sec.offsetTop - 160) current = sec.getAttribute("id");
+        });
+        navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${current}`));
+      });
+
+      // Menu Mobile (aksesibel)
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const bar1 = document.getElementById("bar1");
+      const bar2 = document.getElementById("bar2");
+      let menuOpen = false;
+      function toggleMobileMenu() {
+        menuOpen = !menuOpen;
+        mobileMenuBtn.setAttribute("aria-expanded", String(menuOpen));
+        mobileMenu.setAttribute("aria-hidden", String(!menuOpen));
+        mobileMenu.classList.toggle("opacity-0", !menuOpen);
+        mobileMenu.classList.toggle("invisible", !menuOpen);
+        mobileMenu.classList.toggle("pointer-events-none", !menuOpen);
+        bar1.style.transform = menuOpen ? "translateY(3.75px) rotate(45deg)" : "";
+        bar2.style.transform = menuOpen ? "translateY(-3.75px) rotate(-45deg)" : "";
+      }
+      mobileMenuBtn?.addEventListener("click", toggleMobileMenu);
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => { if (menuOpen) toggleMobileMenu(); });
+      });
+
+      // Buku Tamu
+      document.getElementById("comment-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("comment-name");
+        const msgInput = document.getElementById("comment-message");
+        const btn = document.getElementById("comment-submit-btn");
+        const name = nameInput.value.trim();
+        const msg = msgInput.value.trim();
+        if (!name || !msg) return;
+
+        btn.disabled = true;
+        try {
+          if (typeof window.submitVisitorComment === "function") {
             await window.submitVisitorComment(name, msg);
             nameInput.value = "";
             msgInput.value = "";
-            showToast("Terima kasih! Komentar berhasil dikirim.");
-          } catch (err) {
-            console.error("Comment submit error:", err);
-            showToast("Gagal mengirim komentar. Pastikan Rules Firestore mengizinkan tulis.");
-          } finally {
-            btn.disabled = false;
+            showToast("Terima kasih, pesan berhasil dikirim.");
+          } else {
+            throw new Error("offline");
           }
-        });
-      }
-
-      document.getElementById("project-modal").addEventListener("click", e => {
-        if (e.target.id === "project-modal") closeLightbox();
+        } catch (_) {
+          localComments.unshift({ name, message: msg, createdAt: Date.now() });
+          renderComments(localComments);
+          nameInput.value = "";
+          msgInput.value = "";
+          showToast("Pesan ditampilkan sementara di sesi ini.");
+        } finally {
+          btn.disabled = false;
+        }
       });
 
-      document.getElementById("pin-form").addEventListener("submit", e => {
+      // Quick Editor bindings
+      document.getElementById("close-pin-btn")?.addEventListener("click", closePinModal);
+      document.getElementById("close-editor-btn")?.addEventListener("click", closeEditor);
+      document.getElementById("ed-google-login-btn")?.addEventListener("click", () => window.loginOwnerGoogle && window.loginOwnerGoogle());
+      document.getElementById("ed-email-login-btn")?.addEventListener("click", () => window.loginOwnerEmail && window.loginOwnerEmail());
+      document.getElementById("ed-apply-btn")?.addEventListener("click", applyEditor);
+      document.getElementById("ed-download-btn")?.addEventListener("click", downloadHtml);
+      document.getElementById("ed-add-exp-btn")?.addEventListener("click", () => {
+        PORTFOLIO_CONFIG.experiences.unshift({ period: "2026 – NOW", role: "Peran Baru", organization: "Nama Organisasi", type: "Organisasi", description: "Deskripsi singkat peran dan capaian." });
+        renderEditorExp();
+      });
+      document.getElementById("ed-add-project-btn")?.addEventListener("click", () => {
+        if (!Array.isArray(PORTFOLIO_CONFIG.projects)) PORTFOLIO_CONFIG.projects = [];
+        PORTFOLIO_CONFIG.projects.unshift({
+          id: `proj-${Date.now()}`,
+          title: "Proyek Baru",
+          category: "Web Tool",
+          year: "2026",
+          description: "Deskripsi singkat proyek.",
+          tags: ["HTML", "JS"],
+          url: ""
+        });
+        renderEditorProjects();
+      });
+      document.getElementById("ed-add-gallery-btn")?.addEventListener("click", () => {
+        PORTFOLIO_CONFIG.gallery.unshift({
+          id: `gal-${Date.now()}`,
+          title: "Dokumentasi Baru",
+          category: "Experience",
+          year: "2026",
+          location: "Surakarta",
+          images: [FALLBACK_GALLERY],
+          caption: "Keterangan singkat kegiatan.",
+        });
+        renderEditorGallery();
+      });
+      document.getElementById("ed-add-cert-btn")?.addEventListener("click", () => {
+        PORTFOLIO_CONFIG.certifications.unshift({
+          year: "2026",
+          title: "Sertifikat Baru",
+          issuer: "Penyelenggara",
+          image: makeEditorialSvg("Sertifikat\nBaru", "#EAE4D8", "#132A23")
+        });
+        renderEditorCerts();
+      });
+
+      document.getElementById("pin-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (document.getElementById("pin-input").value === EDITOR_PIN) {
           closePinModal();
@@ -1548,14 +2117,14 @@
       });
 
       let taps = 0, tapTimer = null;
-      document.getElementById("secret-studio-trigger").addEventListener("click", () => {
+      document.getElementById("secret-studio-trigger")?.addEventListener("click", () => {
         taps++;
         clearTimeout(tapTimer);
         tapTimer = setTimeout(() => taps = 0, 1500);
         if (taps >= 5) { taps = 0; openPinModal(); }
       });
 
-      document.addEventListener("keydown", e => {
+      document.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
           e.preventDefault();
           openPinModal();
@@ -1563,7 +2132,166 @@
           closeLightbox();
           closePinModal();
           closeEditor();
+        } else if (e.key === "ArrowLeft" && lightboxState.id) {
+          stepLightbox(-1);
+        } else if (e.key === "ArrowRight" && lightboxState.id) {
+          stepLightbox(1);
         }
+      });
+
+      // Custom Cursor Minimal (Desktop Only)
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+      if (!isTouchDevice && !prefersReducedMotion) {
+        const dot = document.getElementById("cursorDot");
+        const ring = document.getElementById("cursorRing");
+        document.body.classList.add("custom-cursor-active");
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        window.addEventListener("mousemove", (e) => {
+          mx = e.clientX; my = e.clientY;
+          dot.style.left = `${mx}px`;
+          dot.style.top = `${my}px`;
+        });
+        (function loop() {
+          rx += (mx - rx) * 0.16;
+          ry += (my - ry) * 0.16;
+          ring.style.left = `${rx}px`;
+          ring.style.top = `${ry}px`;
+          requestAnimationFrame(loop);
+        })();
+        document.addEventListener("mouseover", (e) => {
+          if (e.target.closest("a, button, .interactive")) ring.classList.add("is-hovering");
+          const isField = Boolean(e.target.closest("input, textarea, select"));
+          dot.style.opacity = isField ? "0" : "1";
+          ring.style.opacity = isField ? "0" : "1";
+        });
+        document.addEventListener("mouseout", (e) => {
+          if (e.target.closest("a, button, .interactive")) ring.classList.remove("is-hovering");
+        });
+      }
+
+      // Preloader + Lenis + GSAP Animations
+      const preloader = document.getElementById("intro-preloader");
+      if (prefersReducedMotion || typeof gsap === "undefined") {
+        if (preloader) preloader.style.display = "none";
+        return;
+      }
+
+      if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
+
+      // Lenis smooth scroll
+      if (typeof Lenis !== "undefined") {
+        window.lenisInstance = new Lenis({
+          duration: 1.0,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+        window.lenisInstance.on("scroll", () => { if (typeof ScrollTrigger !== "undefined") ScrollTrigger.update(); });
+        gsap.ticker.add((time) => window.lenisInstance.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Preloader animation (1x per sesi, cepat & halus)
+      let preloaderSeen = false;
+      try { preloaderSeen = sessionStorage.getItem("ryaas_preloader_seen") === "1"; } catch (_) {}
+      if (preloaderSeen) {
+        if (preloader) preloader.style.display = "none";
+        gsap.from(".hero-reveal", { y: 16, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
+        gsap.from(".hero-image-wrap", { scale: 0.98, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform" });
+      } else {
+        try { sessionStorage.setItem("ryaas_preloader_seen", "1"); } catch (_) {}
+        const progBar = document.getElementById("intro-progress");
+        const progText = document.getElementById("intro-percent");
+        const counter = { val: 0 };
+        const tl = gsap.timeline({
+          onComplete: () => {
+            if (preloader) preloader.style.display = "none";
+            if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+          }
+        });
+        tl.to(".intro-title", { y: 0, duration: 0.3, ease: "power3.out" })
+          .to(".intro-item", { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, "-=0.18")
+          .to(counter, {
+            val: 100,
+            duration: 0.4,
+            ease: "power2.inOut",
+            onUpdate: () => {
+              const p = Math.round(counter.val);
+              if (progBar) progBar.style.width = `${p}%`;
+              if (progText) progText.textContent = `${p}%`;
+            }
+          }, "-=0.1")
+          .to("#intro-preloader", { yPercent: -100, duration: 0.42, ease: "power4.inOut" })
+          .from(".hero-reveal", { y: 16, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power2.out", clearProps: "transform" }, "-=0.2")
+          .from(".hero-image-wrap", { scale: 0.97, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform" }, "-=0.35");
+      }
+
+      // Hero image parallax
+      gsap.to(".hero-parallax", {
+        yPercent: 6,
+        ease: "none",
+        scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true }
+      });
+
+      // Directional reveals (halus & dewasa)
+      gsap.utils.toArray(".reveal-up").forEach(el => {
+        gsap.from(el, { y: 18, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+      gsap.utils.toArray(".reveal-left").forEach(el => {
+        gsap.from(el, { x: -16, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+      gsap.utils.toArray(".reveal-right").forEach(el => {
+        gsap.from(el, { x: 16, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+      gsap.utils.toArray(".reveal-scale").forEach(el => {
+        gsap.from(el, { scale: 0.98, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+      gsap.utils.toArray(".stagger-group").forEach(group => {
+        gsap.from(group.querySelectorAll(".stagger-item"), {
+          y: 14, opacity: 0, duration: 0.48, stagger: 0.06, ease: "power2.out", clearProps: "transform",
+          scrollTrigger: { trigger: group, start: "top 86%", once: true }
+        });
+      });
+
+      // Section transition curtain on nav click (sinkron dengan Lenis)
+      const overlay = document.getElementById("page-transition");
+      const labelEl = document.getElementById("transition-label");
+      const sectionNames = {
+        "#home": "Home",
+        "#about": "01 — About",
+        "#experience": "02 — Experience",
+        "#projects": "03 — Projects",
+        "#moments": "04 — Moments",
+        "#skills": "05 — Skills",
+        "#certificates": "06 — Certificates",
+        "#guestbook": "07 — Guestbook",
+        "#contact": "08 — Contact",
+      };
+      let isTransitioning = false;
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || !sectionNames[href]) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          if (isTransitioning) return;
+          isTransitioning = true;
+          labelEl.textContent = sectionNames[href];
+          gsap.timeline({
+            onComplete: () => { gsap.set(overlay, { yPercent: 100 }); isTransitioning = false; }
+          })
+          .set(overlay, { yPercent: 100 })
+          .to(overlay, { yPercent: 0, duration: 0.34, ease: "power4.inOut" })
+          .add(() => {
+            if (window.lenisInstance && typeof window.lenisInstance.scrollTo === "function") {
+              window.lenisInstance.scrollTo(target, { offset: -70, immediate: true });
+            } else {
+              target.scrollIntoView({ behavior: "instant", block: "start" });
+            }
+          })
+          .to(overlay, { yPercent: -100, duration: 0.4, delay: 0.05, ease: "power4.inOut" });
+        });
       });
     });
   </script>
