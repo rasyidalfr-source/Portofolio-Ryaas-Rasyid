@@ -226,12 +226,109 @@
       }
       #intro-preloader { display: none !important; }
     }
+
+    /* Scroll Progress Indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #D96B27 0%, #F2B84B 100%);
+      z-index: 60;
+      pointer-events: none;
+      transform-origin: left center;
+    }
+
+    /* Ambient Warm Depth (Hero) */
+    .hero-aura {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Experience Interactive Row */
+    .exp-row {
+      position: relative;
+      transition: background-color 0.25s ease, padding-left 0.28s ease;
+    }
+    .exp-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      width: 2px;
+      background-color: #D96B27;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.28s ease;
+    }
+    @media (hover: hover) {
+      .exp-row:hover {
+        background-color: rgba(250, 247, 240, 0.035);
+        padding-left: 1rem;
+      }
+      .exp-row:hover::before {
+        transform: scaleY(1);
+      }
+    }
+
+    /* Project Card Animated Top Bar */
+    .proj-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #D96B27, #F2B84B);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proj-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Cursor View State for Gallery/Cert Images */
+    .cursor-ring.is-media {
+      width: 58px;
+      height: 58px;
+      border-color: rgba(250, 247, 240, 0.85);
+      background-color: rgba(19, 42, 35, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .cursor-ring.is-media::after {
+      content: 'VIEW';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #FAF7F0;
+    }
+    .cursor-dot.is-media {
+      opacity: 0 !important;
+    }
+
   </style>
 </head>
 <body class="bg-ivory text-navy font-sans antialiased" id="page-body">
 
   <!-- Subtle Grain Texture -->
   <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- =========================================================
        INTRO PRELOADER (Dipertahankan, diselaraskan secara visual)
@@ -320,13 +417,16 @@
     <!-- =========================================================
          BERANDA / HERO
          ========================================================= -->
-    <section id="home" class="scroll-mt-20 pt-32 pb-16 md:pt-40 md:pb-24">
-      <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <section id="home" class="relative overflow-hidden scroll-mt-20 pt-32 pb-16 md:pt-40 md:pb-24">
+      <!-- Subtle Ambient Glow -->
+      <div class="hero-aura w-72 h-72 bg-sage-light/55 -top-12 right-[8%]" aria-hidden="true"></div>
+      <div class="hero-aura w-64 h-64 bg-orange/10 bottom-8 right-[24%]" aria-hidden="true"></div>
+      <div class="max-w-6xl mx-auto px-6 md:px-10 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <!-- Kolom Kiri -->
           <div class="lg:col-span-7 pt-2 md:pt-6">
             <p class="hero-reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sage-light/60 border border-navy/10 font-mono text-[11px] uppercase tracking-[0.14em] text-navy mb-6">
-              <span class="w-1.5 h-1.5 rounded-full bg-orange"></span>
+              <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange opacity-60"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-orange"></span></span>
               <span id="hero-location">Surakarta, Indonesia</span>
             </p>
 
@@ -344,9 +444,9 @@
 
             <!-- Tombol Utama -->
             <div class="hero-reveal flex flex-wrap items-center gap-3 mb-10">
-              <a href="#moments" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange text-ivory text-sm font-semibold hover:bg-orange-hover hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
+              <a href="#moments" class="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange text-ivory text-sm font-semibold hover:bg-orange-hover hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
                 <span>View Moments</span>
-                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
               </a>
               <button type="button" id="hero-copy-email-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-ivory-dark/70 border border-navy/15 text-navy text-sm font-semibold hover:border-orange hover:text-orange hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
                 <i data-lucide="copy" class="w-4 h-4"></i>
@@ -464,7 +564,7 @@
             <!-- Baris Statistik Seragam, Tegas & Bersih -->
             <div class="reveal-up grid grid-cols-3 border-t border-b border-navy/15 divide-x divide-navy/15 mb-10 stagger-group">
               <div class="stagger-item py-5 pr-4">
-                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block">5<span class="text-orange">+</span></span>
+                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block"><span class="stat-counter" data-target="5">5</span><span class="text-orange">+</span></span>
                 <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-navy/60">Organizations</span>
               </div>
               <div class="stagger-item py-5 px-4">
@@ -472,7 +572,7 @@
                 <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-navy/60">Research</span>
               </div>
               <div class="stagger-item py-5 pl-4">
-                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block">53<span class="text-orange">+</span></span>
+                <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-navy block"><span class="stat-counter" data-target="53">53</span><span class="text-orange">+</span></span>
                 <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-navy/60">Market Trades</span>
               </div>
             </div>
@@ -1320,18 +1420,18 @@
       // Daftar Pengalaman (gaya tabel CV editorial)
       const expList = document.getElementById("experience-list");
       if (expList) {
-        expList.innerHTML = experiences.map((exp) => `
-          <article class="stagger-item py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+        expList.innerHTML = experiences.map((exp, i) => `
+          <article class="stagger-item exp-row py-7 pr-2 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline group">
             <div class="md:col-span-3">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-ivory/55">${escapeHtml(exp.period)}</span>
-              <span class="block font-mono text-[10px] text-ivory/40 mt-0.5">${escapeHtml(exp.type)}</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ivory/60 group-hover:text-orange transition-colors">${escapeHtml(exp.period)}</span>
+              <span class="block font-mono text-[10px] text-ivory/40 mt-0.5">${String(i + 1).padStart(2, "0")} &middot; ${escapeHtml(exp.type)}</span>
             </div>
             <div class="md:col-span-4">
-              <h3 class="font-display font-semibold text-xl sm:text-[22px] tracking-tight text-ivory leading-snug">${escapeHtml(exp.role)}</h3>
+              <h3 class="font-display font-semibold text-xl sm:text-[22px] tracking-tight text-ivory group-hover:text-acid transition-colors leading-snug">${escapeHtml(exp.role)}</h3>
               <p class="text-sm text-sage-light/85 mt-0.5">${escapeHtml(exp.organization)}</p>
             </div>
             <div class="md:col-span-5">
-              <p class="text-sm text-ivory/70 leading-relaxed">${escapeHtml(exp.description)}</p>
+              <p class="text-sm text-ivory/75 leading-relaxed">${escapeHtml(exp.description)}</p>
             </div>
           </article>
         `).join("");
@@ -1349,7 +1449,7 @@
               <h3 class="font-display font-semibold text-lg tracking-tight text-navy leading-snug">${escapeHtml(g.category)}</h3>
             </div>
             <div class="flex flex-wrap gap-2">
-              ${(g.items || []).map(item => `<span class="px-3 py-1.5 rounded-full bg-ivory border border-navy/10 text-xs font-medium text-navy/85">${escapeHtml(item)}</span>`).join("")}
+              ${(g.items || []).map(item => `<span class="px-3 py-1.5 rounded-full bg-ivory border border-navy/10 text-xs font-medium text-navy/85 hover:border-orange/50 hover:bg-sage-light/35 transition-colors">${escapeHtml(item)}</span>`).join("")}
             </div>
           </div>
         `).join("");
@@ -1361,7 +1461,7 @@
         certList.innerHTML = certifications.map((c, idx) => `
           <article data-cert-idx="${idx}" class="stagger-item cert-card group cursor-pointer flex flex-col interactive">
             <div class="aspect-[16/11] bg-ivory rounded-2xl border border-navy/10 overflow-hidden mb-3 transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
-              <img src="${escapeHtml(normalizeImageUrl(c.image))}" alt="${escapeHtml(c.title)}" class="cert-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" />
+              <img src="${escapeHtml(normalizeImageUrl(c.image))}" alt="${escapeHtml(c.title)}" class="cert-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" data-cursor="media" loading="lazy" />
             </div>
             <span class="font-mono text-[10px] uppercase tracking-wider text-orange">${escapeHtml(c.year)}</span>
             <h3 class="font-display font-semibold text-base sm:text-lg tracking-tight text-navy group-hover:text-orange transition-colors mt-0.5 leading-snug">${escapeHtml(c.title)}</h3>
@@ -1397,7 +1497,8 @@
       renderProjects();
       renderGalleryCards();
       if (window.lucide) window.lucide.createIcons();
-      if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+      if (typeof window.rebindScrollAnimations === "function") window.rebindScrollAnimations();
+      else if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
     }
 
     function scheduleHydrate() {
@@ -1423,7 +1524,7 @@
         const hasUrl = p.url && /^https?:\/\//i.test(p.url.trim());
         const tagsPills = (p.tags || []).map(t => `<span class="px-2.5 py-1 rounded-full bg-ivory border border-navy/10 font-mono text-[10px] text-navy/75">${escapeHtml(t)}</span>`).join("");
         return `
-          <article class="stagger-item flex flex-col justify-between p-6 rounded-2xl bg-ivory-dark/70 border border-navy/10 hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <article class="stagger-item proj-card group flex flex-col justify-between p-6 rounded-2xl bg-ivory-dark/75 border border-navy/10 hover:border-navy/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
                 <span class="w-10 h-10 rounded-xl bg-sage-light/70 border border-navy/10 text-navy flex items-center justify-center">
@@ -1482,7 +1583,7 @@
                     alt="${escapeHtml(item.title)} ${sIdx + 1}"
                     data-gal-id="${escapeHtml(item.id)}"
                     data-slide-idx="${sIdx}"
-                    class="gal-slide-img w-full h-full object-cover shrink-0 cursor-zoom-in interactive"
+                    class="gal-slide-img w-full h-full object-cover shrink-0 cursor-zoom-in interactive transition-transform duration-700 hover:scale-[1.03]" data-cursor="media"
                     loading="lazy"
                   />
                 `).join("")}
@@ -1494,7 +1595,12 @@
                 <button type="button" data-card-idx="${cardIdx}" data-delta="1" aria-label="Foto berikutnya" class="gal-step-btn absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ivory/90 hover:bg-orange hover:text-ivory text-navy border border-navy/10 flex items-center justify-center transition-colors shadow-sm interactive">
                   <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
-                <span id="gal-counter-${cardIdx}" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-navy/80 text-ivory font-mono text-[10px]">1/${imgs.length}</span>
+                <span id="gal-counter-${cardIdx}" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-navy/80 backdrop-blur-sm text-ivory font-mono text-[10px]">1/${imgs.length}</span>
+                <div id="gal-dots-${cardIdx}" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2 py-1 rounded-full bg-navy/45 backdrop-blur-sm">
+                  ${imgs.map((_, dIdx) => `
+                    <button type="button" data-card-idx="${cardIdx}" data-target-idx="${dIdx}" aria-label="Slide ${dIdx + 1}" class="gal-dot h-1.5 rounded-full transition-all duration-300 ${dIdx === 0 ? "bg-orange w-4" : "bg-ivory/75 w-1.5 hover:bg-ivory"}"></button>
+                  `).join("")}
+                </div>
               ` : ""}
             </div>
             <div class="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-navy/50 mb-1">
@@ -1518,6 +1624,13 @@
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           stepCardSlide(Number(btn.getAttribute("data-card-idx")), Number(btn.getAttribute("data-delta")));
+        });
+      });
+
+      grid.querySelectorAll(".gal-dot").forEach(dot => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setCardSlide(Number(dot.getAttribute("data-card-idx")), Number(dot.getAttribute("data-target-idx")));
         });
       });
 
@@ -1557,6 +1670,15 @@
       track.style.transform = `translateX(-${nextIdx * 100}%)`;
       const counter = document.getElementById(`gal-counter-${cardIdx}`);
       if (counter) counter.textContent = `${nextIdx + 1}/${count}`;
+      const dotsWrap = document.getElementById(`gal-dots-${cardIdx}`);
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".gal-dot").forEach((dot, dIdx) => {
+          dot.classList.toggle("bg-orange", dIdx === nextIdx);
+          dot.classList.toggle("w-4", dIdx === nextIdx);
+          dot.classList.toggle("bg-ivory/75", dIdx !== nextIdx);
+          dot.classList.toggle("w-1.5", dIdx !== nextIdx);
+        });
+      }
     }
 
     function stepCardSlide(cardIdx, delta) {
@@ -1577,13 +1699,17 @@
       }
       container.innerHTML = comments.map(c => {
         const dt = c.createdAt ? new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
+        const initial = escapeHtml((String(c.name || "?").trim().charAt(0) || "?").toUpperCase());
         return `
-          <div class="py-4 space-y-1">
-            <div class="flex items-baseline justify-between gap-3">
-              <span class="font-medium text-sm text-navy">${escapeHtml(c.name)}</span>
-              <span class="font-mono text-[10px] text-navy/45">${dt}</span>
+          <div class="py-4 flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-sage-light/70 border border-navy/10 text-navy font-display font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">${initial}</span>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-semibold text-sm text-navy truncate">${escapeHtml(c.name)}</span>
+                <span class="font-mono text-[10px] text-navy/45 shrink-0">${dt}</span>
+              </div>
+              <p class="text-sm text-sage leading-relaxed break-words">${escapeHtml(c.message)}</p>
             </div>
-            <p class="text-sm text-sage leading-relaxed">${escapeHtml(c.message)}</p>
           </div>
         `;
       }).join("");
@@ -1720,8 +1846,8 @@
           <div class="flex justify-between items-center font-mono text-[10px]">
             <span>#${i + 1}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-arr="experiences" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
-              <button type="button" data-arr="experiences" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-arr="experiences" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="experiences" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↓</button>
               <button type="button" data-del="experiences" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
@@ -1746,8 +1872,8 @@
           <div class="flex justify-between items-center font-mono text-[10px]">
             <span>#${i + 1}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-arr="projects" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
-              <button type="button" data-arr="projects" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-arr="projects" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="projects" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↓</button>
               <button type="button" data-del="projects" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
@@ -1772,8 +1898,8 @@
           <div class="flex justify-between items-center font-mono text-[10px]">
             <span>#${i + 1}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-arr="gallery" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
-              <button type="button" data-arr="gallery" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-arr="gallery" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="gallery" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↓</button>
               <button type="button" data-del="gallery" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
@@ -1802,8 +1928,8 @@
           <div class="flex justify-between items-center font-mono text-[10px]">
             <span>#${i + 1}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-arr="skills" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
-              <button type="button" data-arr="skills" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-arr="skills" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="skills" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↓</button>
             </div>
           </div>
           <input type="text" data-i="${i}" data-f="category" value="${escapeHtml(s.category)}" class="ed-sk w-full px-2 py-1 rounded-xl border border-navy/15 font-medium" placeholder="Kategori" />
@@ -1821,8 +1947,8 @@
           <div class="flex justify-between items-center font-mono text-[10px]">
             <span>#${i + 1}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-arr="certifications" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↑</button>
-              <button type="button" data-arr="certifications" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 bg-ivory-dark disabled:opacity-30">↓</button>
+              <button type="button" data-arr="certifications" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↑</button>
+              <button type="button" data-arr="certifications" data-i="${i}" data-d="1" ${i === len - 1 ? "disabled" : ""} class="ed-move px-1.5 py-0.5 rounded-lg bg-ivory-dark disabled:opacity-30">↓</button>
               <button type="button" data-del="certifications" data-i="${i}" class="ed-del text-orange">Hapus</button>
             </div>
           </div>
@@ -1986,6 +2112,7 @@
           activeGalleryFilter = btn.getAttribute("data-filter") || "All";
           document.querySelectorAll(".filter-tab").forEach(b => b.classList.toggle("active", b === btn));
           renderGalleryCards();
+          if (typeof window.rebindScrollAnimations === "function") window.rebindScrollAnimations();
         });
       });
 
@@ -1993,7 +2120,13 @@
       const navbar = document.getElementById("navbar");
       const sections = document.querySelectorAll("section[id]");
       const navLinks = document.querySelectorAll(".nav-link");
+      const scrollProgressEl = document.getElementById("scroll-progress");
       window.addEventListener("scroll", () => {
+        if (scrollProgressEl) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+          scrollProgressEl.style.width = `${pct}%`;
+        }
         if (window.scrollY > 36) {
           navbar.classList.add("bg-ivory/[0.92]", "backdrop-blur-sm", "border-navy/10", "py-3.5");
           navbar.classList.remove("border-transparent", "py-5");
@@ -2160,12 +2293,20 @@
           requestAnimationFrame(loop);
         })();
         document.addEventListener("mouseover", (e) => {
-          if (e.target.closest("a, button, .interactive")) ring.classList.add("is-hovering");
+          const isMedia = Boolean(e.target.closest('[data-cursor="media"]'));
+          const isInteractive = Boolean(e.target.closest("a, button, .interactive"));
+          ring.classList.toggle("is-media", isMedia);
+          dot.classList.toggle("is-media", isMedia);
+          ring.classList.toggle("is-hovering", isInteractive && !isMedia);
           const isField = Boolean(e.target.closest("input, textarea, select"));
-          dot.style.opacity = isField ? "0" : "1";
+          dot.style.opacity = (isField || isMedia) ? "0" : "1";
           ring.style.opacity = isField ? "0" : "1";
         });
         document.addEventListener("mouseout", (e) => {
+          if (e.target.closest('[data-cursor="media"]')) {
+            ring.classList.remove("is-media");
+            dot.classList.remove("is-media");
+          }
           if (e.target.closest("a, button, .interactive")) ring.classList.remove("is-hovering");
         });
       }
@@ -2226,6 +2367,20 @@
           .from(".hero-image-wrap", { scale: 0.97, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform" }, "-=0.35");
       }
 
+      // Stat counter animation on scroll
+      gsap.utils.toArray(".stat-counter").forEach(el => {
+        const target = Number(el.getAttribute("data-target")) || 0;
+        if (!target) return;
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.15,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          onUpdate: () => { el.textContent = String(Math.round(obj.val)); }
+        });
+      });
+
       // Hero image parallax
       gsap.to(".hero-parallax", {
         yPercent: 6,
@@ -2233,25 +2388,90 @@
         scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true }
       });
 
-      // Directional reveals (halus & dewasa)
-      gsap.utils.toArray(".reveal-up").forEach(el => {
-        gsap.from(el, { y: 18, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-      });
-      gsap.utils.toArray(".reveal-left").forEach(el => {
-        gsap.from(el, { x: -16, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-      });
-      gsap.utils.toArray(".reveal-right").forEach(el => {
-        gsap.from(el, { x: 16, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-      });
-      gsap.utils.toArray(".reveal-scale").forEach(el => {
-        gsap.from(el, { scale: 0.98, opacity: 0, duration: 0.55, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-      });
-      gsap.utils.toArray(".stagger-group").forEach(group => {
-        gsap.from(group.querySelectorAll(".stagger-item"), {
-          y: 14, opacity: 0, duration: 0.48, stagger: 0.06, ease: "power2.out", clearProps: "transform",
-          scrollTrigger: { trigger: group, start: "top 86%", once: true }
+      // Multi-directional scroll choreography (re-runs smoothly when scrolling down again)
+      let directionalTriggers = [];
+
+      function bindDirectionalScroll() {
+        directionalTriggers.forEach(t => t && t.kill && t.kill());
+        directionalTriggers = [];
+
+        const makeST = (el, start = "top 90%") => ({
+          trigger: el,
+          start,
+          toggleActions: "play none none reverse",
         });
-      });
+
+        const anim = (el, fromVars, toVars, start = "top 90%") => {
+          const tween = gsap.fromTo(
+            el,
+            fromVars,
+            {
+              ...toVars,
+              duration: toVars.duration ?? 0.65,
+              ease: toVars.ease ?? "power3.out",
+              overwrite: "auto",
+              scrollTrigger: makeST(el, start),
+            }
+          );
+          if (tween.scrollTrigger) directionalTriggers.push(tween.scrollTrigger);
+        };
+
+        // Base directional helper classes
+        gsap.utils.toArray(".reveal-up").forEach(el => {
+          anim(el, { y: 34, opacity: 0 }, { y: 0, opacity: 1 });
+        });
+        gsap.utils.toArray(".reveal-left").forEach(el => {
+          anim(el, { x: -42, opacity: 0 }, { x: 0, opacity: 1 });
+        });
+        gsap.utils.toArray(".reveal-right").forEach(el => {
+          anim(el, { x: 42, opacity: 0 }, { x: 0, opacity: 1 });
+        });
+        gsap.utils.toArray(".reveal-scale").forEach(el => {
+          anim(el, { scale: 0.92, x: -32, rotate: -1.5, opacity: 0 }, { scale: 1, x: 0, rotate: 0, opacity: 1, duration: 0.72 });
+        });
+
+        // Multi-angle entrances inside every stagger-group (from left, right, bottom, diagonal)
+        const directions = [
+          { x: -40, y: 14, rotate: -1, scale: 0.96 },
+          { x: 0,   y: 38, rotate: 0,  scale: 0.95 },
+          { x: 40,  y: 14, rotate: 1,  scale: 0.96 },
+          { x: -28, y: 28, rotate: -1, scale: 0.96 },
+          { x: 28,  y: -18, rotate: 1, scale: 0.96 },
+        ];
+
+        gsap.utils.toArray(".stagger-group").forEach(group => {
+          const items = Array.from(group.querySelectorAll(".stagger-item"));
+          if (!items.length) return;
+          const isExperience = group.id === "experience-list";
+          items.forEach((item, i) => {
+            const preset = isExperience
+              ? (i % 2 === 0 ? { x: -48, y: 0, rotate: 0, scale: 1 } : { x: 48, y: 0, rotate: 0, scale: 1 })
+              : directions[i % directions.length];
+            const tween = gsap.fromTo(
+              item,
+              { ...preset, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                rotate: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.62,
+                delay: Math.min(i * 0.06, 0.24),
+                ease: "power3.out",
+                overwrite: "auto",
+                scrollTrigger: makeST(group, "top 88%"),
+              }
+            );
+            if (tween.scrollTrigger) directionalTriggers.push(tween.scrollTrigger);
+          });
+        });
+
+        ScrollTrigger.refresh();
+      }
+
+      window.rebindScrollAnimations = bindDirectionalScroll;
+      bindDirectionalScroll();
 
       // Section transition curtain on nav click (sinkron dengan Lenis)
       const overlay = document.getElementById("page-transition");
