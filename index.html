@@ -114,9 +114,36 @@
       color: transparent;
     }
     .social-brand-icon.whatsapp { color: #25D366; }
+
+    /* Filter button active state */
+    .filter-tab.active {
+      background-color: #132A23;
+      color: #F2B84B;
+    }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-acid selection:text-ink">
+<body class="font-sans antialiased selection:bg-acid selection:text-ink overflow-hidden" id="page-body">
+
+  <!-- ANIMASI MASUK WEB (PRELOADER ESTETIK) -->
+  <div id="intro-preloader" class="fixed inset-0 z-[200] bg-ink text-canvas flex flex-col items-center justify-center p-6 select-none">
+    <div class="text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-acid text-ink border-2 border-canvas shadow-neo-sm mb-2 intro-item opacity-0 translate-y-4">
+        <span class="font-serif italic text-3xl leading-none">✦</span>
+      </div>
+      <div class="overflow-hidden">
+        <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-tight uppercase intro-title translate-y-full">
+          RYAAS RASYID
+        </h1>
+      </div>
+      <p class="font-mono text-xs sm:text-sm text-lilac tracking-[0.25em] uppercase intro-item opacity-0 translate-y-4">
+        Portfolio • Surakarta 2026
+      </p>
+      <div class="w-48 sm:w-64 h-1.5 bg-canvas/20 rounded-full overflow-hidden mx-auto mt-6">
+        <div id="intro-progress" class="h-full w-0 bg-acid rounded-full"></div>
+      </div>
+      <p id="intro-percent" class="font-mono text-[11px] text-acid font-bold">0%</p>
+    </div>
+  </div>
 
   <!-- Custom Desktop Cursor -->
   <div id="custom-cursor" aria-hidden="true" class="hidden fixed top-0 left-0 z-[120] pointer-events-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-acid border border-acid font-mono text-[10px] font-bold uppercase transition-[width,height,padding,background-color] duration-150 w-3.5 h-3.5">
@@ -274,7 +301,7 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE & MOMENTS (AUTO-SLIDE PER CARD + FILTER KATEGORI) -->
+    <!-- EXPERIENCE & MOMENTS (AUTO-SLIDE PER CARD + FILTER) -->
     <section id="volunteer-gallery" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
       <div class="max-w-7xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -282,11 +309,11 @@
             <span class="inline-block px-3 py-1 rounded-md bg-ink text-acid font-mono text-xs font-bold uppercase tracking-wider mb-2">03 // Experience &amp; Moments</span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl">Experience <span class="font-serif italic font-normal text-accent">&amp;</span> Moments.</h2>
           </div>
-          <!-- Tombol Filter Pemisah Experience vs Volunteer -->
-          <div id="gallery-filter-tabs" class="inline-flex flex-wrap items-center gap-2 bg-surface p-1.5 rounded-full border-2 border-ink shadow-neo-sm">
-            <button type="button" onclick="setGalleryFilter('All')" data-filter="All" class="gal-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-colors bg-ink text-acid">Semua</button>
-            <button type="button" onclick="setGalleryFilter('Experience')" data-filter="Experience" class="gal-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-colors hover:bg-lilac text-ink">Experience</button>
-            <button type="button" onclick="setGalleryFilter('Volunteer')" data-filter="Volunteer" class="gal-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-colors hover:bg-lilac text-ink">Volunteer</button>
+          <!-- Filter Pemisah Experience vs Volunteer -->
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
+            <button type="button" onclick="setGalleryFilter('All')" data-filter="All" class="filter-tab active px-4 py-1.5 rounded-full border-2 border-ink bg-canvas hover:bg-acid transition-colors">All</button>
+            <button type="button" onclick="setGalleryFilter('Experience')" data-filter="Experience" class="filter-tab px-4 py-1.5 rounded-full border-2 border-ink bg-canvas hover:bg-acid transition-colors">Experience</button>
+            <button type="button" onclick="setGalleryFilter('Volunteer')" data-filter="Volunteer" class="filter-tab px-4 py-1.5 rounded-full border-2 border-ink bg-canvas hover:bg-acid transition-colors">Volunteer</button>
           </div>
         </div>
         <div id="volunteer-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -404,7 +431,7 @@
     </div>
   </div>
 
-  <!-- HIDDEN QUICK EDITOR DRAWER (LINK URL BASED) -->
+  <!-- HIDDEN QUICK EDITOR DRAWER (LINK URL BASED + REORDER + CATEGORY) -->
   <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-[105] w-full max-w-md bg-canvas border-l-2 border-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 bg-ink text-canvas flex items-center justify-between">
       <div>
@@ -665,7 +692,6 @@
         }
       });
 
-      // Real-time Guestbook / Komentar Pengunjung
       window.submitVisitorComment = async (name, message) => {
         await addDoc(getCommentsColRef(), {
           name: String(name || "").trim().slice(0, 60),
@@ -691,7 +717,7 @@
 
   <script>
     const EDITOR_PIN = "1234";
-    let currentGalleryFilter = "All";
+    let activeGalleryFilter = "All";
 
     const PORTFOLIO_CONFIG = {
       personal: {
@@ -809,18 +835,6 @@
       }
     }
 
-    function setGalleryFilter(filter) {
-      currentGalleryFilter = filter;
-      document.querySelectorAll(".gal-filter-btn").forEach((btn) => {
-        const isActive = btn.getAttribute("data-filter") === filter;
-        btn.classList.toggle("bg-ink", isActive);
-        btn.classList.toggle("text-acid", isActive);
-        btn.classList.toggle("text-ink", !isActive);
-        btn.classList.toggle("hover:bg-lilac", !isActive);
-      });
-      renderGalleryCards();
-    }
-
     function hydrateAll() {
       const { personal, social, experiences, skills, certifications } = PORTFOLIO_CONFIG;
       document.title = `${personal.fullName} — Portfolio`;
@@ -846,7 +860,7 @@
       document.getElementById("experience-list").innerHTML = experiences.map((exp, i) => `
         <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-lilac/25 transition-colors">
           <div class="flex items-start gap-4">
-            <span class="font-display font-bold text-2xl text-accent">0${i + 1}</span>
+            <span class="font-display font-bold text-2xl text-accent">${String(i + 1).padStart(2, "0")}</span>
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1">
                 <span class="px-2 py-0.5 rounded bg-ink text-acid font-mono text-[10px] font-bold">${exp.period}</span>
@@ -863,11 +877,11 @@
       document.getElementById("skills-grid").innerHTML = skills.map((g, idx) => `
         <div class="p-6 rounded-3xl ${idx === 1 ? "bg-ink text-canvas" : "bg-canvas text-ink"} border-2 border-ink shadow-neo-sm">
           <div class="w-11 h-11 rounded-xl bg-acid text-ink border-2 border-ink flex items-center justify-center mb-4">
-            <i data-lucide="${g.icon}" class="w-5 h-5"></i>
+            <i data-lucide="${g.icon || "sparkles"}" class="w-5 h-5"></i>
           </div>
           <h3 class="font-display font-bold text-xl mb-3">${g.category}</h3>
           <div class="flex flex-wrap gap-2">
-            ${g.items.map(item => `<span class="px-3 py-1 rounded-lg ${idx === 1 ? "bg-white/10 text-canvas" : "bg-surface text-ink border border-ink/15"} text-xs font-medium">${item}</span>`).join("")}
+            ${(g.items || []).map(item => `<span class="px-3 py-1 rounded-lg ${idx === 1 ? "bg-white/10 text-canvas" : "bg-surface text-ink border border-ink/15"} text-xs font-medium">${item}</span>`).join("")}
           </div>
         </div>
       `).join("");
@@ -904,6 +918,14 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
+    function setGalleryFilter(category) {
+      activeGalleryFilter = category;
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === category);
+      });
+      renderGalleryCards();
+    }
+
     let cardSlideTimers = [];
     function renderGalleryCards() {
       const grid = document.getElementById("volunteer-gallery-grid");
@@ -913,19 +935,19 @@
       cardSlideTimers = [];
 
       const allItems = PORTFOLIO_CONFIG.gallery || [];
-      const items = currentGalleryFilter === "All"
+      const items = activeGalleryFilter === "All"
         ? allItems
-        : allItems.filter(it => String(it.category || "Experience").toLowerCase() === currentGalleryFilter.toLowerCase());
+        : allItems.filter(it => (it.category || "Experience").toLowerCase() === activeGalleryFilter.toLowerCase());
 
       if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full p-10 rounded-3xl bg-surface border-2 border-dashed border-ink/25 text-center font-mono text-xs text-muted">Belum ada kartu dengan kategori <b>${currentGalleryFilter}</b>. Tambahkan atau ubah kategori di Quick Editor.</div>`;
+        grid.innerHTML = `<div class="col-span-full p-8 rounded-3xl bg-surface border-2 border-dashed border-ink/25 text-center font-mono text-xs text-muted">Belum ada item dengan kategori "${activeGalleryFilter}".</div>`;
         return;
       }
 
       grid.innerHTML = items.map((item, cardIdx) => {
         const imgs = (item.images && item.images.length) ? item.images : [item.image || "https://placehold.co/800x600/F0EBE0/132A23?text=MOMENT"];
         const hasMultiple = imgs.length > 1;
-        const badgeColor = String(item.category).toLowerCase() === "volunteer" ? "bg-lilac text-ink" : "bg-acid text-ink";
+        const badgeClass = (item.category || "").toLowerCase() === "volunteer" ? "bg-lilac text-ink" : "bg-acid text-ink";
         return `
           <article class="group bg-canvas rounded-3xl border-2 border-ink shadow-neo-sm overflow-hidden flex flex-col">
             <div id="gal-viewport-${cardIdx}" class="relative aspect-[4/3] bg-surface border-b-2 border-ink overflow-hidden select-none">
@@ -955,7 +977,7 @@
                   `).join("")}
                 </div>
               ` : ""}
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md ${badgeColor} border border-ink font-mono text-[10px] font-bold uppercase">${item.category || "Experience"}</span>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md ${badgeClass} border border-ink font-mono text-[10px] font-bold uppercase">${item.category || "Experience"}</span>
             </div>
             <div class="p-5">
               <p class="font-mono text-[11px] text-accent font-bold mb-1">${item.location || "Surakarta"} • ${item.year || "2026"}</p>
@@ -1028,28 +1050,65 @@
     }
     window.renderComments = renderComments;
 
-    function initGsapAnimations() {
-      if (typeof gsap === "undefined") return;
+    /* ANIMASI MASUK WEB (PRELOADER + HERO + SCROLL) */
+    function initIntroAndGsap() {
+      const preloader = document.getElementById("intro-preloader");
+      const body = document.getElementById("page-body");
+
+      if (typeof gsap === "undefined") {
+        if (preloader) preloader.style.display = "none";
+        if (body) body.classList.remove("overflow-hidden");
+        return;
+      }
+
       if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
-      gsap.from("#hero .lg\\:col-span-7 > *", {
-        y: 32,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform"
-      });
-      gsap.from("#hero .lg\\:col-span-5", {
-        x: 36,
-        opacity: 0,
-        scale: 0.96,
-        duration: 0.95,
-        delay: 0.15,
-        ease: "power3.out",
-        clearProps: "transform"
+      const progBar = document.getElementById("intro-progress");
+      const progText = document.getElementById("intro-percent");
+      const counter = { val: 0 };
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          if (preloader) preloader.style.display = "none";
+          if (body) body.classList.remove("overflow-hidden");
+        }
       });
 
+      tl.to(".intro-title", { y: 0, duration: 0.7, ease: "power3.out" })
+        .to(".intro-item", { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, "-=0.4")
+        .to(counter, {
+          val: 100,
+          duration: 1.0,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            const p = Math.round(counter.val);
+            if (progBar) progBar.style.width = `${p}%`;
+            if (progText) progText.textContent = `${p}%`;
+          }
+        }, "-=0.2")
+        .to("#intro-preloader", {
+          yPercent: -100,
+          duration: 0.8,
+          ease: "power4.inOut"
+        })
+        .from("#hero .lg\\:col-span-7 > *", {
+          y: 32,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform"
+        }, "-=0.35")
+        .from("#hero .lg\\:col-span-5", {
+          x: 32,
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "transform"
+        }, "-=0.6");
+
+      // Efek muncul ke atas saat di-scroll di setiap section
       document.querySelectorAll("main section:not(#hero)").forEach((sec) => {
         gsap.from(sec.querySelectorAll("h2, .reveal-up, article, #experience-list > div, #skills-grid > div, #networking-cards-grid > a"), {
           y: 34,
@@ -1060,7 +1119,7 @@
           clearProps: "transform",
           scrollTrigger: {
             trigger: sec,
-            start: "top 82%",
+            start: "top 84%",
             once: true
           }
         });
@@ -1135,54 +1194,21 @@
       document.body.style.overflow = "";
     }
 
-    /* HIDDEN EDITOR + REORDER HELPERS */
-    function syncEditorInputsToConfig() {
-      document.querySelectorAll(".ed-exp").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (PORTFOLIO_CONFIG.experiences[i]) PORTFOLIO_CONFIG.experiences[i][f] = el.value.trim();
-      });
-      document.querySelectorAll(".ed-g").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (!PORTFOLIO_CONFIG.gallery[i]) return;
-        if (f === "images") {
-          PORTFOLIO_CONFIG.gallery[i].images = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-        } else {
-          PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
-        }
-      });
-      document.querySelectorAll(".ed-sk").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (!PORTFOLIO_CONFIG.skills[i]) return;
-        if (f === "items") {
-          PORTFOLIO_CONFIG.skills[i].items = el.value.split(",").map(s => s.trim()).filter(Boolean);
-        } else {
-          PORTFOLIO_CONFIG.skills[i][f] = el.value.trim();
-        }
-      });
-      document.querySelectorAll(".ed-cert").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (PORTFOLIO_CONFIG.certifications[i]) PORTFOLIO_CONFIG.certifications[i][f] = el.value.trim();
-      });
-    }
-
-    function moveEditorItem(listKey, index, delta) {
-      syncEditorInputsToConfig();
-      const arr = PORTFOLIO_CONFIG[listKey];
+    /* HELPER REORDER (MEMINDAHKAN URUTAN DI SEMUA BAGIAN EDITOR) */
+    function moveItem(arrayKey, index, delta) {
+      const arr = PORTFOLIO_CONFIG[arrayKey];
       if (!Array.isArray(arr)) return;
       const target = index + delta;
       if (target < 0 || target >= arr.length) return;
-      const [moved] = arr.splice(index, 1);
-      arr.splice(target, 0, moved);
-      if (listKey === "experiences") renderEditorExp();
-      else if (listKey === "gallery") renderEditorGallery();
-      else if (listKey === "skills") renderEditorSkills();
-      else if (listKey === "certifications") renderEditorCerts();
+      [arr[index], arr[target]] = [arr[target], arr[index]];
+      if (arrayKey === "experiences") renderEditorExp();
+      else if (arrayKey === "gallery") renderEditorGallery();
+      else if (arrayKey === "skills") renderEditorSkills();
+      else if (arrayKey === "certifications") renderEditorCerts();
+      hydrateAll();
     }
 
+    /* HIDDEN EDITOR */
     function openPinModal() {
       document.getElementById("pin-input").value = "";
       document.getElementById("pin-error").classList.add("hidden");
@@ -1214,17 +1240,16 @@
     function closeEditor() {
       document.getElementById("editor-drawer").classList.add("translate-x-full");
     }
-
     function renderEditorExp() {
-      const total = PORTFOLIO_CONFIG.experiences.length;
+      const len = PORTFOLIO_CONFIG.experiences.length;
       document.getElementById("ed-exp-list").innerHTML = PORTFOLIO_CONFIG.experiences.map((e, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
+          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
             <span>ROLE #${i + 1}</span>
             <div class="flex items-center gap-1">
-              <button type="button" title="Naikkan" onclick="moveEditorItem('experiences',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
-              <button type="button" title="Turunkan" onclick="moveEditorItem('experiences',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
-              <button type="button" onclick="syncEditorInputsToConfig();PORTFOLIO_CONFIG.experiences.splice(${i},1);renderEditorExp();" class="text-accent ml-1">Hapus</button>
+              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('experiences', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
+              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('experiences', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
+              <button type="button" onclick="PORTFOLIO_CONFIG.experiences.splice(${i},1);renderEditorExp();hydrateAll();" class="text-accent ml-1">Hapus</button>
             </div>
           </div>
           <input type="text" data-i="${i}" data-f="role" value="${escapeHtmlAttr(e.role)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Jabatan" />
@@ -1238,31 +1263,27 @@
       `).join("");
     }
     function addEditorExp() {
-      syncEditorInputsToConfig();
       PORTFOLIO_CONFIG.experiences.unshift({ period: "2026 – NOW", role: "Peran Baru", organization: "Nama Organisasi", type: "Organization", description: "Deskripsi singkat tanggung jawab." });
       renderEditorExp();
     }
-
     function renderEditorGallery() {
-      const total = PORTFOLIO_CONFIG.gallery.length;
-      document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => {
-        const cat = g.category || "Experience";
-        return `
+      const len = PORTFOLIO_CONFIG.gallery.length;
+      document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
+          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
             <span>CARD #${i + 1}</span>
             <div class="flex items-center gap-1">
-              <button type="button" title="Naikkan" onclick="moveEditorItem('gallery',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
-              <button type="button" title="Turunkan" onclick="moveEditorItem('gallery',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
-              <button type="button" onclick="syncEditorInputsToConfig();PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent ml-1">Hapus</button>
+              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('gallery', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
+              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('gallery', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
+              <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent ml-1">Hapus</button>
             </div>
           </div>
           <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(g.title)}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Judul" />
           <div class="grid grid-cols-3 gap-1.5">
-            <select data-i="${i}" data-f="category" class="ed-g w-full px-2 py-1 rounded border border-borderline bg-canvas font-mono text-[10px]">
-              <option value="Experience" ${cat === "Experience" ? "selected" : ""}>Experience</option>
-              <option value="Volunteer" ${cat === "Volunteer" ? "selected" : ""}>Volunteer</option>
-              <option value="Event" ${cat === "Event" ? "selected" : ""}>Event</option>
+            <select data-i="${i}" data-f="category" class="ed-g w-full px-1.5 py-1 rounded border border-borderline bg-canvas">
+              <option value="Experience" ${(g.category || "Experience") === "Experience" ? "selected" : ""}>Experience</option>
+              <option value="Volunteer" ${g.category === "Volunteer" ? "selected" : ""}>Volunteer</option>
+              <option value="Event" ${g.category === "Event" ? "selected" : ""}>Event</option>
             </select>
             <input type="text" data-i="${i}" data-f="location" value="${escapeHtmlAttr(g.location || "")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Lokasi" />
             <input type="text" data-i="${i}" data-f="year" value="${escapeHtmlAttr(g.year || "2026")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Tahun" />
@@ -1270,10 +1291,9 @@
           <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="1 link per baris">${(g.images || []).join("\n")}</textarea>
           <textarea rows="2" data-i="${i}" data-f="caption" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Caption">${escapeHtmlAttr(g.caption || "")}</textarea>
         </div>
-      `;}).join("");
+      `).join("");
     }
     function addEditorGalleryCard() {
-      syncEditorInputsToConfig();
       PORTFOLIO_CONFIG.gallery.unshift({
         id: `gal-${Date.now()}`,
         title: "Pengalaman Baru",
@@ -1285,16 +1305,15 @@
       });
       renderEditorGallery();
     }
-
     function renderEditorSkills() {
-      const total = PORTFOLIO_CONFIG.skills.length;
+      const len = PORTFOLIO_CONFIG.skills.length;
       document.getElementById("ed-skills-list").innerHTML = PORTFOLIO_CONFIG.skills.map((s, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
+          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
             <span>SKILL #${i + 1}</span>
             <div class="flex items-center gap-1">
-              <button type="button" title="Naikkan" onclick="moveEditorItem('skills',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
-              <button type="button" title="Turunkan" onclick="moveEditorItem('skills',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
+              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('skills', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
+              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('skills', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
             </div>
           </div>
           <input type="text" data-i="${i}" data-f="category" value="${escapeHtmlAttr(s.category)}" class="ed-sk w-full px-2 py-1 rounded border border-borderline font-semibold" placeholder="Kategori" />
@@ -1302,17 +1321,16 @@
         </div>
       `).join("");
     }
-
     function renderEditorCerts() {
-      const total = PORTFOLIO_CONFIG.certifications.length;
+      const len = PORTFOLIO_CONFIG.certifications.length;
       document.getElementById("ed-certs-list").innerHTML = PORTFOLIO_CONFIG.certifications.map((c, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
+          <div class="flex justify-between items-center font-mono text-[10px] font-bold">
             <span>CERT #${i + 1}</span>
             <div class="flex items-center gap-1">
-              <button type="button" title="Naikkan" onclick="moveEditorItem('certifications',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
-              <button type="button" title="Turunkan" onclick="moveEditorItem('certifications',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
-              <button type="button" onclick="syncEditorInputsToConfig();PORTFOLIO_CONFIG.certifications.splice(${i},1);renderEditorCerts();" class="text-accent ml-1">Hapus</button>
+              <button type="button" ${i === 0 ? "disabled" : ""} onclick="moveItem('certifications', ${i}, -1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↑</button>
+              <button type="button" ${i === len - 1 ? "disabled" : ""} onclick="moveItem('certifications', ${i}, 1)" class="px-1.5 py-0.5 rounded bg-surface border border-ink/30 disabled:opacity-30">↓</button>
+              <button type="button" onclick="PORTFOLIO_CONFIG.certifications.splice(${i},1);renderEditorCerts();hydrateAll();" class="text-accent ml-1">Hapus</button>
             </div>
           </div>
           <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(c.title)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Judul Sertifikat" />
@@ -1325,11 +1343,9 @@
       `).join("");
     }
     function addEditorCert() {
-      syncEditorInputsToConfig();
       PORTFOLIO_CONFIG.certifications.unshift({ year: "2026", title: "Sertifikat Baru", issuer: "Penyelenggara", image: "https://placehold.co/800x560/F0EBE0/132A23?text=SERTIFIKAT+BARU" });
       renderEditorCerts();
     }
-
     async function applyEditor() {
       PORTFOLIO_CONFIG.personal.profileImage = document.getElementById("ed-hero-url").value.trim() || PORTFOLIO_CONFIG.personal.profileImage;
       PORTFOLIO_CONFIG.personal.secondaryImage = document.getElementById("ed-about-url").value.trim() || PORTFOLIO_CONFIG.personal.secondaryImage;
@@ -1339,7 +1355,36 @@
       PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
       PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("ed-about-text").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
 
-      syncEditorInputsToConfig();
+      document.querySelectorAll(".ed-exp").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (PORTFOLIO_CONFIG.experiences[i]) PORTFOLIO_CONFIG.experiences[i][f] = el.value.trim();
+      });
+      document.querySelectorAll(".ed-g").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.gallery[i]) return;
+        if (f === "images") {
+          PORTFOLIO_CONFIG.gallery[i].images = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
+        }
+      });
+      document.querySelectorAll(".ed-sk").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.skills[i]) return;
+        if (f === "items") {
+          PORTFOLIO_CONFIG.skills[i].items = el.value.split(",").map(s => s.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.skills[i][f] = el.value.trim();
+        }
+      });
+      document.querySelectorAll(".ed-cert").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (PORTFOLIO_CONFIG.certifications[i]) PORTFOLIO_CONFIG.certifications[i][f] = el.value.trim();
+      });
 
       hydrateAll();
       try {
@@ -1403,7 +1448,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       hydrateAll();
       initCursor();
-      initGsapAnimations();
+      initIntroAndGsap();
 
       const commentForm = document.getElementById("comment-form");
       if (commentForm) {
