@@ -274,13 +274,19 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE & MOMENTS (AUTO-SLIDE PER CARD) -->
+    <!-- EXPERIENCE & MOMENTS (AUTO-SLIDE PER CARD + FILTER KATEGORI) -->
     <section id="volunteer-gallery" class="py-20 px-4 sm:px-6 lg:px-10 border-t-2 border-ink">
       <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span class="inline-block px-3 py-1 rounded-md bg-ink text-acid font-mono text-xs font-bold uppercase tracking-wider mb-2">03 // Experience &amp; Moments</span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl">Experience <span class="font-serif italic font-normal text-accent">&amp;</span> Moments.</h2>
+          </div>
+          <!-- Tombol Filter Pemisah Experience vs Volunteer -->
+          <div id="gallery-filter-tabs" class="inline-flex flex-wrap items-center gap-2 bg-surface p-1.5 rounded-full border-2 border-ink shadow-neo-sm">
+            <button type="button" onclick="setGalleryFilter('All')" data-filter="All" class="gal-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-colors bg-ink text-acid">Semua</button>
+            <button type="button" onclick="setGalleryFilter('Experience')" data-filter="Experience" class="gal-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-colors hover:bg-lilac text-ink">Experience</button>
+            <button type="button" onclick="setGalleryFilter('Volunteer')" data-filter="Volunteer" class="gal-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-colors hover:bg-lilac text-ink">Volunteer</button>
           </div>
         </div>
         <div id="volunteer-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -413,7 +419,7 @@
       </div>
     </div>
     <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
-      <!-- Alternatif Login Email & Password Pemilik (persis seperti index_2.html) -->
+      <!-- Alternatif Login Email & Password Pemilik -->
       <div id="ed-email-login-box" class="p-3 rounded-2xl bg-lilac/40 border-2 border-ink space-y-2">
         <p class="font-mono font-bold uppercase text-ink text-[10px]">Login Pemilik (Jika Popup Google Gagal)</p>
         <input type="email" id="ed-auth-email" value="rasyidalfr@gmail.com" placeholder="Email pemilik" class="w-full px-3 py-1.5 rounded-xl bg-canvas border border-ink/30 font-mono text-[11px]" />
@@ -590,7 +596,6 @@
         }
       };
 
-      // Struktur dokumen dipisah persis seperti index_2.html
       window.savePortfolioToCloud = async (cfg) => {
         const { profileImage, secondaryImage, ...textOnlyPersonal } = cfg.personal;
         hasCloudGallery = true;
@@ -686,6 +691,7 @@
 
   <script>
     const EDITOR_PIN = "1234";
+    let currentGalleryFilter = "All";
 
     const PORTFOLIO_CONFIG = {
       personal: {
@@ -738,7 +744,7 @@
         {
           id: "gal-3",
           title: "Sarasehan Balai Kota",
-          category: "Event",
+          category: "Experience",
           year: "2026",
           location: "Pendhapi Balai Kota",
           images: [
@@ -801,6 +807,18 @@
         document.body.removeChild(t);
         showToast(msg || "Disalin!");
       }
+    }
+
+    function setGalleryFilter(filter) {
+      currentGalleryFilter = filter;
+      document.querySelectorAll(".gal-filter-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-filter") === filter;
+        btn.classList.toggle("bg-ink", isActive);
+        btn.classList.toggle("text-acid", isActive);
+        btn.classList.toggle("text-ink", !isActive);
+        btn.classList.toggle("hover:bg-lilac", !isActive);
+      });
+      renderGalleryCards();
     }
 
     function hydrateAll() {
@@ -894,10 +912,20 @@
       cardSlideTimers.forEach(t => clearInterval(t));
       cardSlideTimers = [];
 
-      const items = PORTFOLIO_CONFIG.gallery || [];
+      const allItems = PORTFOLIO_CONFIG.gallery || [];
+      const items = currentGalleryFilter === "All"
+        ? allItems
+        : allItems.filter(it => String(it.category || "Experience").toLowerCase() === currentGalleryFilter.toLowerCase());
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full p-10 rounded-3xl bg-surface border-2 border-dashed border-ink/25 text-center font-mono text-xs text-muted">Belum ada kartu dengan kategori <b>${currentGalleryFilter}</b>. Tambahkan atau ubah kategori di Quick Editor.</div>`;
+        return;
+      }
+
       grid.innerHTML = items.map((item, cardIdx) => {
         const imgs = (item.images && item.images.length) ? item.images : [item.image || "https://placehold.co/800x600/F0EBE0/132A23?text=MOMENT"];
         const hasMultiple = imgs.length > 1;
+        const badgeColor = String(item.category).toLowerCase() === "volunteer" ? "bg-lilac text-ink" : "bg-acid text-ink";
         return `
           <article class="group bg-canvas rounded-3xl border-2 border-ink shadow-neo-sm overflow-hidden flex flex-col">
             <div id="gal-viewport-${cardIdx}" class="relative aspect-[4/3] bg-surface border-b-2 border-ink overflow-hidden select-none">
@@ -927,7 +955,7 @@
                   `).join("")}
                 </div>
               ` : ""}
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-acid text-ink border border-ink font-mono text-[10px] font-bold uppercase">${item.category || "Experience"}</span>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md ${badgeColor} border border-ink font-mono text-[10px] font-bold uppercase">${item.category || "Experience"}</span>
             </div>
             <div class="p-5">
               <p class="font-mono text-[11px] text-accent font-bold mb-1">${item.location || "Surakarta"} • ${item.year || "2026"}</p>
@@ -1004,7 +1032,6 @@
       if (typeof gsap === "undefined") return;
       if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
-      // Efek masuk Hero yang elegan
       gsap.from("#hero .lg\\:col-span-7 > *", {
         y: 32,
         opacity: 0,
@@ -1023,7 +1050,6 @@
         clearProps: "transform"
       });
 
-      // Efek muncul ke atas saat di-scroll di setiap section
       document.querySelectorAll("main section:not(#hero)").forEach((sec) => {
         gsap.from(sec.querySelectorAll("h2, .reveal-up, article, #experience-list > div, #skills-grid > div, #networking-cards-grid > a"), {
           y: 34,
@@ -1109,7 +1135,54 @@
       document.body.style.overflow = "";
     }
 
-    /* HIDDEN EDITOR */
+    /* HIDDEN EDITOR + REORDER HELPERS */
+    function syncEditorInputsToConfig() {
+      document.querySelectorAll(".ed-exp").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (PORTFOLIO_CONFIG.experiences[i]) PORTFOLIO_CONFIG.experiences[i][f] = el.value.trim();
+      });
+      document.querySelectorAll(".ed-g").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.gallery[i]) return;
+        if (f === "images") {
+          PORTFOLIO_CONFIG.gallery[i].images = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
+        }
+      });
+      document.querySelectorAll(".ed-sk").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (!PORTFOLIO_CONFIG.skills[i]) return;
+        if (f === "items") {
+          PORTFOLIO_CONFIG.skills[i].items = el.value.split(",").map(s => s.trim()).filter(Boolean);
+        } else {
+          PORTFOLIO_CONFIG.skills[i][f] = el.value.trim();
+        }
+      });
+      document.querySelectorAll(".ed-cert").forEach(el => {
+        const i = Number(el.getAttribute("data-i"));
+        const f = el.getAttribute("data-f");
+        if (PORTFOLIO_CONFIG.certifications[i]) PORTFOLIO_CONFIG.certifications[i][f] = el.value.trim();
+      });
+    }
+
+    function moveEditorItem(listKey, index, delta) {
+      syncEditorInputsToConfig();
+      const arr = PORTFOLIO_CONFIG[listKey];
+      if (!Array.isArray(arr)) return;
+      const target = index + delta;
+      if (target < 0 || target >= arr.length) return;
+      const [moved] = arr.splice(index, 1);
+      arr.splice(target, 0, moved);
+      if (listKey === "experiences") renderEditorExp();
+      else if (listKey === "gallery") renderEditorGallery();
+      else if (listKey === "skills") renderEditorSkills();
+      else if (listKey === "certifications") renderEditorCerts();
+    }
+
     function openPinModal() {
       document.getElementById("pin-input").value = "";
       document.getElementById("pin-error").classList.add("hidden");
@@ -1141,12 +1214,18 @@
     function closeEditor() {
       document.getElementById("editor-drawer").classList.add("translate-x-full");
     }
+
     function renderEditorExp() {
+      const total = PORTFOLIO_CONFIG.experiences.length;
       document.getElementById("ed-exp-list").innerHTML = PORTFOLIO_CONFIG.experiences.map((e, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between font-mono text-[10px] font-bold">
+          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
             <span>ROLE #${i + 1}</span>
-            <button type="button" onclick="PORTFOLIO_CONFIG.experiences.splice(${i},1);renderEditorExp();" class="text-accent">Hapus</button>
+            <div class="flex items-center gap-1">
+              <button type="button" title="Naikkan" onclick="moveEditorItem('experiences',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
+              <button type="button" title="Turunkan" onclick="moveEditorItem('experiences',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
+              <button type="button" onclick="syncEditorInputsToConfig();PORTFOLIO_CONFIG.experiences.splice(${i},1);renderEditorExp();" class="text-accent ml-1">Hapus</button>
+            </div>
           </div>
           <input type="text" data-i="${i}" data-f="role" value="${escapeHtmlAttr(e.role)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Jabatan" />
           <input type="text" data-i="${i}" data-f="organization" value="${escapeHtmlAttr(e.organization)}" class="ed-exp w-full px-2 py-1 rounded border border-borderline" placeholder="Organisasi" />
@@ -1159,27 +1238,42 @@
       `).join("");
     }
     function addEditorExp() {
+      syncEditorInputsToConfig();
       PORTFOLIO_CONFIG.experiences.unshift({ period: "2026 – NOW", role: "Peran Baru", organization: "Nama Organisasi", type: "Organization", description: "Deskripsi singkat tanggung jawab." });
       renderEditorExp();
     }
+
     function renderEditorGallery() {
-      document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => `
+      const total = PORTFOLIO_CONFIG.gallery.length;
+      document.getElementById("ed-gallery-list").innerHTML = PORTFOLIO_CONFIG.gallery.map((g, i) => {
+        const cat = g.category || "Experience";
+        return `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between font-mono text-[10px] font-bold">
+          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
             <span>CARD #${i + 1}</span>
-            <button type="button" onclick="PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent">Hapus</button>
+            <div class="flex items-center gap-1">
+              <button type="button" title="Naikkan" onclick="moveEditorItem('gallery',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
+              <button type="button" title="Turunkan" onclick="moveEditorItem('gallery',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
+              <button type="button" onclick="syncEditorInputsToConfig();PORTFOLIO_CONFIG.gallery.splice(${i},1);renderEditorGallery();renderGalleryCards();" class="text-accent ml-1">Hapus</button>
+            </div>
           </div>
           <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(g.title)}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Judul" />
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-3 gap-1.5">
+            <select data-i="${i}" data-f="category" class="ed-g w-full px-2 py-1 rounded border border-borderline bg-canvas font-mono text-[10px]">
+              <option value="Experience" ${cat === "Experience" ? "selected" : ""}>Experience</option>
+              <option value="Volunteer" ${cat === "Volunteer" ? "selected" : ""}>Volunteer</option>
+              <option value="Event" ${cat === "Event" ? "selected" : ""}>Event</option>
+            </select>
             <input type="text" data-i="${i}" data-f="location" value="${escapeHtmlAttr(g.location || "")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Lokasi" />
             <input type="text" data-i="${i}" data-f="year" value="${escapeHtmlAttr(g.year || "2026")}" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Tahun" />
           </div>
           <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded border border-borderline font-mono text-[10px]" placeholder="1 link per baris">${(g.images || []).join("\n")}</textarea>
           <textarea rows="2" data-i="${i}" data-f="caption" class="ed-g w-full px-2 py-1 rounded border border-borderline" placeholder="Caption">${escapeHtmlAttr(g.caption || "")}</textarea>
         </div>
-      `).join("");
+      `;}).join("");
     }
     function addEditorGalleryCard() {
+      syncEditorInputsToConfig();
       PORTFOLIO_CONFIG.gallery.unshift({
         id: `gal-${Date.now()}`,
         title: "Pengalaman Baru",
@@ -1191,20 +1285,35 @@
       });
       renderEditorGallery();
     }
+
     function renderEditorSkills() {
+      const total = PORTFOLIO_CONFIG.skills.length;
       document.getElementById("ed-skills-list").innerHTML = PORTFOLIO_CONFIG.skills.map((s, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
+          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
+            <span>SKILL #${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" title="Naikkan" onclick="moveEditorItem('skills',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
+              <button type="button" title="Turunkan" onclick="moveEditorItem('skills',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
+            </div>
+          </div>
           <input type="text" data-i="${i}" data-f="category" value="${escapeHtmlAttr(s.category)}" class="ed-sk w-full px-2 py-1 rounded border border-borderline font-semibold" placeholder="Kategori" />
           <input type="text" data-i="${i}" data-f="items" value="${escapeHtmlAttr((s.items || []).join(", "))}" class="ed-sk w-full px-2 py-1 rounded border border-borderline" placeholder="Pisahkan dengan koma" />
         </div>
       `).join("");
     }
+
     function renderEditorCerts() {
+      const total = PORTFOLIO_CONFIG.certifications.length;
       document.getElementById("ed-certs-list").innerHTML = PORTFOLIO_CONFIG.certifications.map((c, i) => `
         <div class="p-2.5 rounded-xl bg-canvas border border-borderline space-y-1.5">
-          <div class="flex justify-between font-mono text-[10px] font-bold">
+          <div class="flex items-center justify-between font-mono text-[10px] font-bold">
             <span>CERT #${i + 1}</span>
-            <button type="button" onclick="PORTFOLIO_CONFIG.certifications.splice(${i},1);renderEditorCerts();" class="text-accent">Hapus</button>
+            <div class="flex items-center gap-1">
+              <button type="button" title="Naikkan" onclick="moveEditorItem('certifications',${i},-1)" ${i === 0 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↑</button>
+              <button type="button" title="Turunkan" onclick="moveEditorItem('certifications',${i},1)" ${i === total - 1 ? "disabled class='px-1.5 py-0.5 rounded border border-borderline opacity-30'" : "class='px-1.5 py-0.5 rounded border border-ink/30 hover:bg-acid'"}>↓</button>
+              <button type="button" onclick="syncEditorInputsToConfig();PORTFOLIO_CONFIG.certifications.splice(${i},1);renderEditorCerts();" class="text-accent ml-1">Hapus</button>
+            </div>
           </div>
           <input type="text" data-i="${i}" data-f="title" value="${escapeHtmlAttr(c.title)}" class="ed-cert w-full px-2 py-1 rounded border border-borderline" placeholder="Judul Sertifikat" />
           <div class="grid grid-cols-2 gap-1.5">
@@ -1216,9 +1325,11 @@
       `).join("");
     }
     function addEditorCert() {
+      syncEditorInputsToConfig();
       PORTFOLIO_CONFIG.certifications.unshift({ year: "2026", title: "Sertifikat Baru", issuer: "Penyelenggara", image: "https://placehold.co/800x560/F0EBE0/132A23?text=SERTIFIKAT+BARU" });
       renderEditorCerts();
     }
+
     async function applyEditor() {
       PORTFOLIO_CONFIG.personal.profileImage = document.getElementById("ed-hero-url").value.trim() || PORTFOLIO_CONFIG.personal.profileImage;
       PORTFOLIO_CONFIG.personal.secondaryImage = document.getElementById("ed-about-url").value.trim() || PORTFOLIO_CONFIG.personal.secondaryImage;
@@ -1228,36 +1339,7 @@
       PORTFOLIO_CONFIG.personal.shortDescription = document.getElementById("ed-short-desc").value.trim() || PORTFOLIO_CONFIG.personal.shortDescription;
       PORTFOLIO_CONFIG.personal.aboutNarrative = document.getElementById("ed-about-text").value.trim() || PORTFOLIO_CONFIG.personal.aboutNarrative;
 
-      document.querySelectorAll(".ed-exp").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (PORTFOLIO_CONFIG.experiences[i]) PORTFOLIO_CONFIG.experiences[i][f] = el.value.trim();
-      });
-      document.querySelectorAll(".ed-g").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (!PORTFOLIO_CONFIG.gallery[i]) return;
-        if (f === "images") {
-          PORTFOLIO_CONFIG.gallery[i].images = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-        } else {
-          PORTFOLIO_CONFIG.gallery[i][f] = el.value.trim();
-        }
-      });
-      document.querySelectorAll(".ed-sk").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (!PORTFOLIO_CONFIG.skills[i]) return;
-        if (f === "items") {
-          PORTFOLIO_CONFIG.skills[i].items = el.value.split(",").map(s => s.trim()).filter(Boolean);
-        } else {
-          PORTFOLIO_CONFIG.skills[i][f] = el.value.trim();
-        }
-      });
-      document.querySelectorAll(".ed-cert").forEach(el => {
-        const i = Number(el.getAttribute("data-i"));
-        const f = el.getAttribute("data-f");
-        if (PORTFOLIO_CONFIG.certifications[i]) PORTFOLIO_CONFIG.certifications[i][f] = el.value.trim();
-      });
+      syncEditorInputsToConfig();
 
       hydrateAll();
       try {
