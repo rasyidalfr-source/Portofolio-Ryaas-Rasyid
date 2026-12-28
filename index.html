@@ -2222,7 +2222,7 @@
       // Lenis smooth scroll
       if (typeof Lenis !== "undefined") {
         window.lenisInstance = new Lenis({
-          duration: 1.0,
+          duration: 1.35,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
         });
@@ -2249,7 +2249,7 @@
           ease: "power2.in",
           onComplete: () => {
             keywordEl.textContent = word;
-            gsap.fromTo(keywordEl, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" });
+            gsap.fromTo(keywordEl, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" });
           }
         });
       };
@@ -2261,29 +2261,29 @@
         }
       });
 
-      tl.to(".intro-emblem", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" })
-        .to(ringStroke, { strokeDashoffset: ringCircumference * 0.65, duration: 0.75, ease: "power2.out" }, "-=0.35")
-        .to(".intro-title", { y: 0, duration: 0.7, ease: "power4.out" }, "-=0.45")
-        .to(".intro-bar-wrap", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, "-=0.35")
+      tl.to(".intro-emblem", { opacity: 1, scale: 1, duration: 0.85, ease: "power3.out" })
+        .to(ringStroke, { strokeDashoffset: ringCircumference * 0.65, duration: 1.0, ease: "power2.out" }, "-=0.45")
+        .to(".intro-title", { y: 0, duration: 0.95, ease: "power4.out" }, "-=0.55")
+        .to(".intro-bar-wrap", { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, "-=0.45")
         .to(counter, {
           val: 100,
-          duration: 2.35,
-          ease: "power2.inOut",
+          duration: 3.1,
+          ease: "sine.inOut",
           onUpdate: () => {
             const p = Math.round(counter.val);
             if (progBar) progBar.style.width = `${p}%`;
             if (progText) progText.textContent = `${String(p).padStart(2, "0")}%`;
             if (ringStroke) ringStroke.style.strokeDashoffset = String(ringCircumference * (1 - counter.val / 100));
           }
-        }, "-=0.15")
-        .add(() => swapKeyword(keywords[1]), "-=1.75")
-        .add(() => swapKeyword(keywords[2]), "-=1.1")
-        .add(() => swapKeyword(keywords[3]), "-=0.45")
-        .to("#intro-center", { opacity: 0, scale: 1.04, duration: 0.42, ease: "power2.in" }, "+=0.2")
-        .to("#intro-shutter-top", { yPercent: -102, duration: 0.85, ease: "power4.inOut" }, "-=0.1")
-        .to("#intro-shutter-bottom", { yPercent: 102, duration: 0.85, ease: "power4.inOut" }, "<")
-        .from(".hero-reveal", { y: 26, opacity: 0, duration: 0.68, stagger: 0.08, ease: "power3.out", clearProps: "transform" }, "-=0.48")
-        .from(".hero-image-wrap", { scale: 0.94, x: 24, opacity: 0, duration: 0.78, ease: "power3.out", clearProps: "transform" }, "-=0.6");
+        }, "-=0.2")
+        .add(() => swapKeyword(keywords[1]), "-=2.3")
+        .add(() => swapKeyword(keywords[2]), "-=1.45")
+        .add(() => swapKeyword(keywords[3]), "-=0.6")
+        .to("#intro-center", { opacity: 0, scale: 1.03, duration: 0.6, ease: "sine.inOut" }, "+=0.28")
+        .to("#intro-shutter-top", { yPercent: -102, duration: 1.15, ease: "expo.inOut" }, "-=0.18")
+        .to("#intro-shutter-bottom", { yPercent: 102, duration: 1.15, ease: "expo.inOut" }, "<")
+        .from(".hero-reveal", { y: 30, opacity: 0, duration: 1.05, stagger: 0.14, ease: "power4.out", clearProps: "transform" }, "-=0.65")
+        .from(".hero-image-wrap", { scale: 0.94, x: 28, opacity: 0, duration: 1.2, ease: "power4.out", clearProps: "transform" }, "-=0.95");
 
       // Stat counter animation on scroll
       gsap.utils.toArray(".stat-counter").forEach(el => {
@@ -2292,8 +2292,8 @@
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
-          duration: 1.15,
-          ease: "power2.out",
+          duration: 1.85,
+          ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
           onUpdate: () => { el.textContent = String(Math.round(obj.val)); }
         });
@@ -2325,8 +2325,8 @@
             fromVars,
             {
               ...toVars,
-              duration: toVars.duration ?? 0.65,
-              ease: toVars.ease ?? "power3.out",
+              duration: toVars.duration ?? 1.05,
+              ease: toVars.ease ?? "power4.out",
               overwrite: "auto",
               scrollTrigger: makeST(el, start),
             }
@@ -2345,7 +2345,7 @@
           anim(el, { x: 42, opacity: 0 }, { x: 0, opacity: 1 });
         });
         gsap.utils.toArray(".reveal-scale").forEach(el => {
-          anim(el, { scale: 0.92, x: -32, rotate: -1.5, opacity: 0 }, { scale: 1, x: 0, rotate: 0, opacity: 1, duration: 0.72 });
+          anim(el, { scale: 0.92, x: -36, rotate: -1.5, opacity: 0 }, { scale: 1, x: 0, rotate: 0, opacity: 1, duration: 1.18, ease: "power4.out" });
         });
 
         // Multi-angle entrances inside every stagger-group (from left, right, bottom, diagonal)
@@ -2374,9 +2374,9 @@
                 rotate: 0,
                 scale: 1,
                 opacity: 1,
-                duration: 0.62,
-                delay: Math.min(i * 0.06, 0.24),
-                ease: "power3.out",
+                duration: 1.0,
+                delay: Math.min(i * 0.1, 0.45),
+                ease: "power4.out",
                 overwrite: "auto",
                 scrollTrigger: makeST(group, "top 88%"),
               }
@@ -2419,7 +2419,7 @@
             onComplete: () => { gsap.set(overlay, { yPercent: 100 }); isTransitioning = false; }
           })
           .set(overlay, { yPercent: 100 })
-          .to(overlay, { yPercent: 0, duration: 0.34, ease: "power4.inOut" })
+          .to(overlay, { yPercent: 0, duration: 0.48, ease: "expo.inOut" })
           .add(() => {
             if (window.lenisInstance && typeof window.lenisInstance.scrollTo === "function") {
               window.lenisInstance.scrollTo(target, { offset: -70, immediate: true });
@@ -2427,7 +2427,7 @@
               target.scrollIntoView({ behavior: "instant", block: "start" });
             }
           })
-          .to(overlay, { yPercent: -100, duration: 0.4, delay: 0.05, ease: "power4.inOut" });
+          .to(overlay, { yPercent: -100, duration: 0.58, delay: 0.1, ease: "expo.inOut" });
         });
       });
     });
