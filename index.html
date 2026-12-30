@@ -1511,41 +1511,9 @@
       };
       grid.innerHTML = list.map((p, idx) => {
         const hasUrl = p.url && /^https?:\/\//i.test(p.url.trim());
-        const hasMedia = Boolean(p.image && String(p.image).trim());
         const tagsPills = (p.tags || []).map(t => `<span class="px-2.5 py-1 rounded-full bg-ivory border border-navy/10 font-mono text-[10px] text-navy/75">${escapeHtml(t)}</span>`).join("");
         let previewHtml = "";
-        if (hasMedia) {
-          const media = parseMediaItem(p.image);
-          if (media.type === "video") {
-            previewHtml = `
-              <div class="relative aspect-[16/10] w-full bg-navy border-b border-navy/10 overflow-hidden flex items-center justify-center">
-                <video src="${escapeHtml(media.src)}" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-contain pointer-events-none"></video>
-                <span class="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-navy/85 border border-ivory/15 text-ivory font-mono text-[9px] uppercase tracking-wider">
-                  <i data-lucide="play" class="w-2.5 h-2.5 fill-current"></i>
-                  <span>Demo</span>
-                </span>
-              </div>
-            `;
-          } else if (media.type === "youtube") {
-            previewHtml = `
-              <div class="relative aspect-[16/10] w-full bg-navy border-b border-navy/10 overflow-hidden flex items-center justify-center">
-                <img src="${escapeHtml(media.src)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-contain" loading="lazy" />
-                <span class="absolute inset-0 bg-navy/20 flex items-center justify-center group-hover:bg-navy/35 transition-colors">
-                  <span class="w-11 h-11 rounded-full bg-orange text-ivory flex items-center justify-center shadow-md">
-                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-                  </span>
-                </span>
-                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-navy/85 border border-ivory/15 text-ivory font-mono text-[9px] uppercase tracking-wider">${media.isShort ? "Shorts" : "YouTube"}</span>
-              </div>
-            `;
-          } else {
-            previewHtml = `
-              <div class="aspect-[16/10] w-full bg-ivory-dark border-b border-navy/10 overflow-hidden flex items-center justify-center">
-                <img src="${escapeHtml(media.src)}" alt="${escapeHtml(p.title)}" class="proj-img w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
-              </div>
-            `;
-          }
-        } else if (hasUrl) {
+        if (hasUrl) {
           const cleanUrl = p.url.trim();
           const domain = safeDomainLabel(cleanUrl);
           previewHtml = `
@@ -1618,12 +1586,6 @@
         `;
       }).join("");
 
-      grid.querySelectorAll(".proj-img").forEach((img, i) => {
-        img.addEventListener("error", () => {
-          img.onerror = null;
-          img.src = makeEditorialSvg(list[i]?.title || "Project", "#CBE3D8", "#132A23");
-        });
-      });
       grid.querySelectorAll(".proj-card").forEach(card => {
         card.addEventListener("click", () => openProjectLightbox(Number(card.getAttribute("data-proj-idx"))));
       });
@@ -1883,27 +1845,18 @@
       renderGalleryLightboxContent();
     }
 
-    function openProjectLightbox(idx, viewMode) {
+    function openProjectLightbox(idx) {
       const p = (PORTFOLIO_CONFIG.projects || [])[idx];
       if (!p) return;
       const hasUrl = p.url && /^https?:\/\//i.test(p.url.trim());
       const cleanUrl = hasUrl ? p.url.trim() : "";
-      const hasMedia = Boolean(p.image && String(p.image).trim());
-      const activeMode = viewMode || (hasUrl && !hasMedia ? "live" : (hasMedia ? "media" : "live"));
       const tagsPills = (p.tags || []).map(t => `<span class="px-2.5 py-1 rounded-full bg-ivory-dark border border-navy/10 font-mono text-[10px] text-navy/80">${escapeHtml(t)}</span>`).join("");
 
-      const toggleTabs = (hasMedia && hasUrl) ? `
-        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-ivory-dark border border-navy/10">
-          <button type="button" id="proj-tab-media" class="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-colors ${activeMode === "media" ? "bg-navy text-ivory font-semibold" : "text-navy/65 hover:text-navy"}">Preview</button>
-          <button type="button" id="proj-tab-live" class="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-colors ${activeMode === "live" ? "bg-navy text-ivory font-semibold" : "text-navy/65 hover:text-navy"}">Live Website</button>
-        </div>
-      ` : "";
-
-      let mediaHtml = "";
-      if (activeMode === "live" && hasUrl) {
+      let liveHtml = "";
+      if (hasUrl) {
         let domain = "website";
         try { domain = new URL(cleanUrl).hostname.replace(/^www\./, ""); } catch (_) {}
-        mediaHtml = `
+        liveHtml = `
           <div class="rounded-xl overflow-hidden border border-navy/15 bg-white">
             <div class="h-8 px-3 bg-ivory-dark border-b border-navy/10 flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
@@ -1920,34 +1873,21 @@
             <iframe
               src="${escapeHtml(cleanUrl)}"
               title="Live Website ${escapeHtml(p.title)}"
-              class="w-full h-[54vh] border-0 bg-white"
+              class="w-full h-[56vh] border-0 bg-white"
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               allowfullscreen
             ></iframe>
           </div>
           <p class="font-mono text-[10px] text-navy/50">Kalau website tidak muncul (karena diblokir X-Frame-Options oleh server), klik <strong>Buka Proyek</strong> untuk membukanya langsung.</p>
         `;
-      } else if (hasMedia) {
-        const media = parseMediaItem(p.image);
-        if (media.type === "video") {
-          mediaHtml = `<video src="${escapeHtml(media.src)}" controls autoplay playsinline class="w-full max-h-[65vh] object-contain rounded-xl border border-navy/10 bg-navy mx-auto"></video>`;
-        } else if (media.type === "youtube") {
-          const frameClass = media.isShort
-            ? "aspect-[9/16] h-[64vh] max-h-[540px] w-auto max-w-full mx-auto"
-            : "aspect-video w-full";
-          mediaHtml = `<div class="${frameClass} rounded-xl overflow-hidden border border-navy/10 bg-navy"><iframe src="${escapeHtml(media.embed)}" title="${escapeHtml(p.title)}" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
-        } else {
-          mediaHtml = `<img src="${escapeHtml(media.src)}" alt="${escapeHtml(p.title)}" class="w-full max-h-[60vh] object-contain rounded-xl border border-navy/10 bg-ivory-dark mx-auto" />`;
-        }
       }
 
       openLightboxHtml(`
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-navy/55">
+        <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-navy/55">
           <span>${escapeHtml(p.category || "Project")} &middot; ${escapeHtml(p.year || "2026")}</span>
-          ${toggleTabs}
         </div>
         <h3 class="font-display font-bold text-2xl tracking-tight text-navy">${escapeHtml(p.title)}</h3>
-        ${mediaHtml}
+        ${liveHtml}
         <p class="text-sm text-sage leading-relaxed">${escapeHtml(p.description || "")}</p>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-navy/10">
           <div class="flex flex-wrap gap-1.5">${tagsPills}</div>
@@ -1959,9 +1899,6 @@
           ` : ""}
         </div>
       `);
-
-      document.getElementById("proj-tab-media")?.addEventListener("click", () => openProjectLightbox(idx, "media"));
-      document.getElementById("proj-tab-live")?.addEventListener("click", () => openProjectLightbox(idx, "live"));
     }
 
     function openCertLightbox(idx) {
@@ -2081,8 +2018,7 @@
           </div>
           <textarea rows="2" data-i="${i}" data-f="description" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Deskripsi singkat">${escapeHtml(p.description || "")}</textarea>
           <input type="text" data-i="${i}" data-f="tags" value="${escapeHtml((p.tags || []).join(", "))}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tag pisahkan koma" />
-          <input type="text" data-i="${i}" data-f="image" value="${escapeHtml(p.image || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link preview foto / .mp4 / YouTube (opsional)" />
-          <input type="text" data-i="${i}" data-f="url" value="${escapeHtml(p.url || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link demo / GitHub (https://...)" />
+          <input type="text" data-i="${i}" data-f="url" value="${escapeHtml(p.url || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link Live Website (https://...)" />
         </div>
       `).join("");
       bindEditorListButtons(wrap);
