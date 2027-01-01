@@ -195,3 +195,31 @@ body {
   }
   #intro-preloader { display: none !important; }
 }
+
+/* Accessible Keyboard Focus Indicators (Anti-Slop / A11y) */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.sr-only-focusable {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 250;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--text-navy);
+  color: var(--bg-ivory);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.sr-only-focusable:focus {
+  top: 1rem;
+}
