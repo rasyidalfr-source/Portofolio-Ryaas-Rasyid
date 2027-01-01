@@ -287,7 +287,7 @@ function hydrateAll() {
       <article class="stagger-item py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
         <div class="md:col-span-3">
           <span class="font-mono text-[11px] uppercase tracking-wider text-ivory/55">${escapeHtml(exp.period)}</span>
-          <span class="block font-mono text-[10px] text-ivory/40 mt-0.5">${escapeHtml(exp.type)}</span>
+          <span class="block font-mono text-[10px] text-ivory/65 mt-0.5">${escapeHtml(exp.type)}</span>
         </div>
         <div class="md:col-span-4">
           <h3 class="font-display font-semibold text-xl sm:text-[22px] tracking-tight text-ivory leading-snug">${escapeHtml(exp.role)}</h3>
@@ -322,7 +322,7 @@ function hydrateAll() {
   const certList = document.getElementById("certifications-list");
   if (certList) {
     certList.innerHTML = certifications.map((c, idx) => `
-      <article data-cert-idx="${idx}" class="stagger-item cert-card group cursor-pointer flex flex-col interactive">
+      <article data-cert-idx="${idx}" role="button" tabindex="0" aria-label="Lihat sertifikat ${escapeHtml(c.title)}" class="stagger-item cert-card group cursor-pointer flex flex-col interactive">
         <div class="aspect-[16/11] bg-ivory rounded-2xl border border-navy/10 overflow-hidden mb-3 transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
           <img src="${escapeHtml(normalizeImageUrl(c.image))}" alt="${escapeHtml(c.title)}" class="cert-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" />
         </div>
@@ -339,7 +339,14 @@ function hydrateAll() {
       });
     });
     certList.querySelectorAll(".cert-card").forEach(card => {
-      card.addEventListener("click", () => openCertLightbox(Number(card.getAttribute("data-cert-idx"))));
+      const open = () => openCertLightbox(Number(card.getAttribute("data-cert-idx")));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
     });
   }
 
@@ -355,7 +362,7 @@ function hydrateAll() {
           <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ivory/55 group-hover:text-sage-light transition-colors block">${escapeHtml(s.label)}</span>
           <p class="text-sm text-ivory font-medium truncate">${escapeHtml(s.handle)}</p>
         </div>
-        <i data-lucide="arrow-up-right" class="w-4 h-4 text-ivory/40 group-hover:text-orange shrink-0 transition-colors"></i>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-ivory/65 group-hover:text-orange shrink-0 transition-colors"></i>
       </a>
     `).join("");
   }
@@ -414,9 +421,6 @@ function renderProjects() {
     grid.innerHTML = `<div class="col-span-full py-10 border-t border-b border-dashed border-navy/20 text-center font-mono text-xs text-navy/55">Belum ada karya. Tambahkan melalui Quick Editor.</div>`;
     return;
   }
-  const safeDomainLabel = (rawUrl) => {
-    try { return new URL(rawUrl).hostname.replace(/^www\./, ""); } catch (_) { return "website"; }
-  };
   const projIconFor = (cat) => {
     const c = String(cat || "").toLowerCase();
     if (c.includes("akademik") || c.includes("stat")) return "bar-chart-3";
@@ -498,13 +502,13 @@ function renderProjects() {
       `;
     }
     return `
-      <article data-proj-idx="${idx}" class="stagger-item proj-card group flex flex-col justify-between rounded-2xl bg-ivory-dark/70 border border-navy/10 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer interactive">
+      <article data-proj-idx="${idx}" role="button" tabindex="0" aria-label="Buka proyek ${escapeHtml(p.title)}" class="stagger-item proj-card group flex flex-col justify-between rounded-2xl bg-ivory-dark/70 border border-navy/10 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer interactive">
         <div>
           ${previewHtml}
           <div class="p-5 pb-4">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="font-mono text-[10px] uppercase tracking-wider text-orange">${escapeHtml(p.category || "Project")}</span>
-              <span class="font-mono text-[10px] text-navy/50">${escapeHtml(p.year || "2026")}</span>
+              <span class="font-mono text-[10px] text-navy/65">${escapeHtml(p.year || "2026")}</span>
             </div>
             <h3 class="font-display font-semibold text-xl tracking-tight text-navy group-hover:text-orange transition-colors leading-snug mb-2">${escapeHtml(p.title)}</h3>
             <p class="text-sm text-sage leading-relaxed">${escapeHtml(p.description || "")}</p>
@@ -518,7 +522,7 @@ function renderProjects() {
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           ` : `
-            <span class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-navy/45 group-hover:text-orange transition-colors shrink-0">
+            <span class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-navy/65 group-hover:text-orange transition-colors shrink-0">
               <span>Preview</span>
               <i data-lucide="maximize-2" class="w-3 h-3"></i>
             </span>
@@ -529,7 +533,14 @@ function renderProjects() {
   }).join("");
 
   grid.querySelectorAll(".proj-card").forEach(card => {
-    card.addEventListener("click", () => openProjectLightbox(Number(card.getAttribute("data-proj-idx"))));
+    const open = () => openProjectLightbox(Number(card.getAttribute("data-proj-idx")));
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
   });
 }
 
@@ -623,7 +634,7 @@ function renderGalleryCards() {
             <span id="gal-counter-${cardIdx}" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-navy/80 text-ivory font-mono text-[10px]">1/${imgs.length}</span>
           ` : ""}
         </div>
-        <div class="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-navy/50 mb-1">
+        <div class="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-navy/65 mb-1">
           <span>${escapeHtml(categoryLabelId(item.category))} &middot; ${escapeHtml(item.location || "Surakarta")}</span>
           <span>${escapeHtml(item.year || "2026")}</span>
         </div>
@@ -712,7 +723,7 @@ function renderComments(comments) {
       <div class="py-4 space-y-1">
         <div class="flex items-baseline justify-between gap-3">
           <span class="font-medium text-sm text-navy">${escapeHtml(c.name)}</span>
-          <span class="font-mono text-[10px] text-navy/45">${dt}</span>
+          <span class="font-mono text-[10px] text-navy/65">${dt}</span>
         </div>
         <p class="text-sm text-sage leading-relaxed">${escapeHtml(c.message)}</p>
       </div>
@@ -838,7 +849,7 @@ function openProjectLightbox(idx) {
           allowfullscreen
         ></iframe>
       </div>
-      <p class="font-mono text-[10px] text-navy/50">Kalau website tidak muncul (karena diblokir X-Frame-Options oleh server), klik <strong>Buka Proyek</strong> untuk membukanya langsung.</p>
+      <p class="font-mono text-[10px] text-navy/65">Kalau website tidak muncul (karena diblokir X-Frame-Options oleh server), klik <strong>Buka Proyek</strong> untuk membukanya langsung.</p>
     `;
   }
 
@@ -925,11 +936,15 @@ function openEditor() {
   renderEditorGallery();
   renderEditorSkills();
   renderEditorCerts();
-  document.getElementById("editor-drawer").classList.remove("translate-x-full");
+  const edDrawer = document.getElementById("editor-drawer");
+  edDrawer.classList.remove("translate-x-full");
+  edDrawer.setAttribute("aria-hidden", "false");
   if (window.lucide) window.lucide.createIcons();
 }
 function closeEditor() {
-  document.getElementById("editor-drawer").classList.add("translate-x-full");
+  const edDrawer = document.getElementById("editor-drawer");
+  edDrawer.classList.add("translate-x-full");
+  edDrawer.setAttribute("aria-hidden", "true");
 }
 
 function renderEditorExp() {
@@ -1008,7 +1023,7 @@ function renderEditorGallery() {
         <input type="text" data-i="${i}" data-f="year" value="${escapeHtml(g.year || "2026")}" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tahun" />
       </div>
       <textarea rows="2" data-i="${i}" data-f="images" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="1 link per baris (foto / .mp4 / .webm / YouTube / Shorts)">${(g.images || []).filter(u => !String(u).startsWith("data:")).join("\n")}</textarea>
-      <p class="font-mono text-[9px] text-navy/50">Bisa campur link foto, video .mp4/.webm (mis. videos/klip.mp4), atau YouTube/Shorts.</p>
+      <p class="font-mono text-[9px] text-navy/65">Bisa campur link foto, video .mp4/.webm (mis. videos/klip.mp4), atau YouTube/Shorts.</p>
       <textarea rows="2" data-i="${i}" data-f="caption" class="ed-g w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Caption">${escapeHtml(g.caption || "")}</textarea>
     </div>
   `).join("");
@@ -1156,21 +1171,14 @@ async function applyEditor() {
 }
 
 function downloadHtml() {
-  applyEditor();
-  const raw = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  const startMarker = "/* PORTF_CONFIG_START */";
-  const endMarker = "/* PORTF_CONFIG_END */";
-  const startIdx = raw.indexOf(startMarker);
-  const endIdx = raw.indexOf(endMarker);
-  const cfgBlock = `${startMarker}\n    const PORTFOLIO_CONFIG = ${JSON.stringify(PORTFOLIO_CONFIG, null, 2)};\n    ${endMarker}`;
-  const finalHtml = (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx)
-    ? raw.slice(0, startIdx) + cfgBlock + raw.slice(endIdx + endMarker.length)
-    : raw;
+  const payload = JSON.stringify(PORTFOLIO_CONFIG, null, 2);
+  const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([finalHtml], { type: "text/html;charset=utf-8" }));
-  a.download = "index.html";
+  a.href = URL.createObjectURL(blob);
+  a.download = "portfolio-config.json";
   a.click();
-  showToast("index.html diunduh.");
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast("Backup portfolio-config.json diunduh.");
 }
 
 window.PORTFOLIO_CONFIG = PORTFOLIO_CONFIG;
@@ -1430,9 +1438,36 @@ window.addEventListener("DOMContentLoaded", () => {
       if (window.matchMedia("(hover: none) and (pointer: coarse)").matches || e.detail > 0) {
         setSpot(e.clientX, e.clientY);
         const active = heroStage.classList.toggle("is-toggled");
+        heroStage.setAttribute("aria-pressed", String(active));
         if (heroPeekHint) heroPeekHint.style.opacity = active ? "0" : "1";
       }
     });
+    heroStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const active = heroStage.classList.toggle("is-toggled");
+        heroStage.setAttribute("aria-pressed", String(active));
+        if (heroPeekHint) heroPeekHint.style.opacity = active ? "0" : "1";
+      }
+    });
+  }
+
+
+  // Real-time Surakarta clock (WIB / Asia/Jakarta)
+  const clockEl = document.getElementById("hero-live-clock");
+  if (clockEl) {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const updateClock = () => {
+      clockEl.textContent = `${fmt.format(new Date())} WIB`;
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
   }
 
   // Preloader + Lenis + GSAP Animations
