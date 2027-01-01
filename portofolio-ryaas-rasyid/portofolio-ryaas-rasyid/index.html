@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-ivory text-navy font-sans antialiased" id="page-body">
+  <a href="#main-content" class="sr-only-focusable">Skip to main content</a>
 
   <!-- Subtle Grain Texture -->
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -119,12 +120,12 @@
       <a href="#contact" class="mobile-nav-link hover:text-orange transition-colors">Contact</a>
       <a href="#guestbook" class="mobile-nav-link hover:text-orange transition-colors">Guestbook</a>
     </nav>
-    <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-navy/50 border-t border-navy/15 pt-4 w-full">
+    <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-navy/65 border-t border-navy/15 pt-4 w-full">
       Ryaas Rasyid Al-Fara — Surakarta
     </p>
   </div>
 
-  <main>
+  <main id="main-content">
     <!-- =========================================================
          BERANDA / HERO
          ========================================================= -->
@@ -133,9 +134,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <!-- Kolom Kiri -->
           <div class="lg:col-span-7 pt-2 md:pt-6">
-            <p class="hero-reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sage-light/60 border border-navy/10 font-mono text-[11px] uppercase tracking-[0.14em] text-navy mb-6">
-              <span class="w-1.5 h-1.5 rounded-full bg-orange"></span>
+            <p class="hero-reveal inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3.5 py-1.5 rounded-full bg-sage-light/60 border border-navy/10 font-mono text-[11px] uppercase tracking-[0.14em] text-navy mb-6">
               <span id="hero-location">Surakarta, Indonesia</span>
+              <span class="text-navy/40" aria-hidden="true">|</span>
+              <span id="hero-live-clock" class="tabular-nums text-navy/85" aria-live="off">--:--:-- WIB</span>
             </p>
 
             <h1 id="hero-full-name" class="hero-reveal font-display text-4xl sm:text-5xl md:text-[4.15rem] font-bold leading-[1.04] tracking-tight text-navy mb-4">
@@ -153,12 +155,12 @@
             <!-- Tombol Utama -->
             <div class="hero-reveal flex flex-wrap items-center gap-3 mb-10">
               <a href="#moments" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange text-ivory text-sm font-semibold hover:bg-orange-hover hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
-                <span>View Moments</span>
+                <span>Lihat Dokumentasi</span>
                 <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
               </a>
               <button type="button" id="hero-copy-email-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-ivory-dark/70 border border-navy/15 text-navy text-sm font-semibold hover:border-orange hover:text-orange hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
                 <i data-lucide="copy" class="w-4 h-4"></i>
-                <span>Copy Email</span>
+                <span>Salin Email</span>
               </button>
             </div>
 
@@ -184,7 +186,7 @@
 
               <!-- Frame Portrait Modern + Efek Hover/Tap Foto Alternatif -->
               <figure class="rounded-2xl overflow-hidden border border-navy/10 bg-ivory-dark shadow-sm hover:shadow-md transition-all">
-                <div id="hero-photo-stage" class="relative aspect-[4/5] w-full overflow-hidden cursor-pointer select-none interactive" title="Arahkan kursor atau ketuk untuk lihat foto lain">
+                <div id="hero-photo-stage" role="button" tabindex="0" aria-pressed="false" aria-label="Tampilkan foto alternatif Ryaas Rasyid Al-Fara" class="relative aspect-[4/5] w-full overflow-hidden cursor-pointer select-none interactive">
                   <img
                     id="hero-profile-img"
                     src=""
@@ -224,7 +226,7 @@
          ========================================================= -->
     <div class="w-full bg-navy text-ivory/80 border-y border-navy py-3 overflow-hidden select-none">
       <div class="animate-marquee flex items-center gap-12 font-mono text-[11px] uppercase tracking-[0.2em]">
-        <span>Psikologi</span>
+        <span>Psikologi Terapan</span>
         <span class="text-ivory/35">/</span>
         <span>Kepemimpinan Organisasi</span>
         <span class="text-ivory/35">/</span>
@@ -234,7 +236,8 @@
         <span class="text-ivory/35">/</span>
         <span>Pengembangan Web</span>
         <span class="text-ivory/35">/</span>
-        <span>Psikologi</span>
+        <div class="flex items-center gap-12" aria-hidden="true">
+        <span>Psikologi Terapan</span>
         <span class="text-ivory/35">/</span>
         <span>Kepemimpinan Organisasi</span>
         <span class="text-ivory/35">/</span>
@@ -252,10 +255,6 @@
          ========================================================= -->
     <section id="about" class="scroll-mt-20 py-20 md:py-28 bg-ivory-dark/55">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-12 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">01 &mdash; About</span>
-          <span class="h-[1px] flex-1 bg-navy/15"></span>
-        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-5 reveal-scale">
@@ -269,7 +268,7 @@
                   loading="lazy"
                 />
               </div>
-              <figcaption class="mt-2.5 font-mono text-[11px] text-navy/50">Aktivitas kampus &amp; organisasi di Surakarta.</figcaption>
+              <figcaption class="mt-2.5 font-mono text-[11px] text-navy/65">Aktivitas kampus &amp; organisasi di Surakarta.</figcaption>
             </figure>
           </div>
 
@@ -299,22 +298,22 @@
             <!-- Indeks Ringkas 2x2 -->
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 stagger-group">
               <div class="stagger-item border-t border-navy/10 pt-3">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Pendidikan</dt>
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/65 mb-1">Pendidikan</dt>
                 <dd class="text-sm text-navy font-medium">Universitas Tiga Serangkai</dd>
                 <dd class="text-xs text-sage mt-0.5">Psikologi &middot; Perilaku &amp; observasi</dd>
               </div>
               <div class="stagger-item border-t border-navy/10 pt-3">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Organisasi</dt>
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/65 mb-1">Organisasi</dt>
                 <dd class="text-sm text-navy font-medium">HIMAPSI &amp; BEM</dd>
                 <dd class="text-xs text-sage mt-0.5">Kepemimpinan &amp; pengembangan SDM</dd>
               </div>
               <div class="stagger-item border-t border-navy/10 pt-3">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Keuangan</dt>
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/65 mb-1">Keuangan</dt>
                 <dd class="text-sm text-navy font-medium">KSPM &amp; Kewirausahaan</dd>
                 <dd class="text-xs text-sage mt-0.5">Bendahara &amp; literasi pasar modal</dd>
               </div>
               <div class="stagger-item border-t border-navy/10 pt-3">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/50 mb-1">Eksplorasi</dt>
+                <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-navy/65 mb-1">Eksplorasi</dt>
                 <dd class="text-sm text-navy font-medium">Teknologi &amp; Alat Web</dd>
                 <dd class="text-xs text-sage mt-0.5">HTML/JS, Firestore, dan alur kerja AI</dd>
               </div>
@@ -329,10 +328,6 @@
          ========================================================= -->
     <section id="experience" class="scroll-mt-20 py-20 md:py-28 bg-navy text-ivory">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-10 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ivory/55 whitespace-nowrap">02 &mdash; Organizations</span>
-          <span class="h-[1px] flex-1 bg-ivory/15"></span>
-        </div>
 
         <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-ivory mb-12">
           Organizations
@@ -347,10 +342,6 @@
          ========================================================= -->
     <section id="projects" class="scroll-mt-20 py-20 md:py-28 bg-ivory border-t border-navy/15">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-10 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">03 &mdash; Projects</span>
-          <span class="h-[1px] flex-1 bg-navy/15"></span>
-        </div>
 
         <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-12">
           Selected Projects
@@ -365,10 +356,6 @@
          ========================================================= -->
     <section id="moments" class="scroll-mt-20 py-20 md:py-28 bg-ivory-dark/55 border-t border-navy/15">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-10 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">04 &mdash; Moments</span>
-          <span class="h-[1px] flex-1 bg-navy/15"></span>
-        </div>
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy">
@@ -392,10 +379,6 @@
          ========================================================= -->
     <section id="skills" class="scroll-mt-20 py-20 md:py-28 bg-ivory border-t border-navy/15">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-10 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">05 &mdash; Skills</span>
-          <span class="h-[1px] flex-1 bg-navy/15"></span>
-        </div>
 
         <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-12">
           Skills &amp; Interests
@@ -410,10 +393,6 @@
          ========================================================= -->
     <section id="certificates" class="scroll-mt-20 py-20 md:py-28 bg-ivory-dark/55 border-t border-navy/15">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-10 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">06 &mdash; Certificates</span>
-          <span class="h-[1px] flex-1 bg-navy/15"></span>
-        </div>
 
         <h2 class="reveal-up font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-12">
           Certificates
@@ -428,10 +407,6 @@
          ========================================================= -->
     <section id="contact" class="scroll-mt-20 py-20 md:py-24 bg-navy text-ivory">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-12 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-ivory/55 whitespace-nowrap">07 &mdash; Contact</span>
-          <span class="h-[1px] flex-1 bg-ivory/15"></span>
-        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-14 border-b border-ivory/15">
           <div class="lg:col-span-8">
@@ -462,10 +437,6 @@
          ========================================================= -->
     <section id="guestbook" class="scroll-mt-20 py-20 md:py-28 bg-ivory border-t border-navy/15">
       <div class="max-w-6xl mx-auto px-6 md:px-10">
-        <div class="flex items-center gap-4 mb-10 reveal-left">
-          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-navy/55 whitespace-nowrap">08 &mdash; Guestbook</span>
-          <span class="h-[1px] flex-1 bg-navy/15"></span>
-        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-5 reveal-up">
@@ -484,7 +455,7 @@
               <button type="submit" id="comment-submit-btn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-navy hover:bg-orange text-ivory text-sm font-semibold hover:shadow-md hover:-translate-y-0.5 transition-all interactive">
                 <span>Kirim Pesan</span>
               </button>
-              <p id="comment-sync-hint" class="font-mono text-[10px] text-navy/45 pt-1">Tersambung dengan Firestore saat online.</p>
+              <p id="comment-sync-hint" class="font-mono text-[10px] text-navy/65 pt-1">Tersambung dengan Firestore saat online.</p>
             </form>
           </div>
 
@@ -512,7 +483,7 @@
   <!-- =========================================================
        MODAL LIGHTBOX (DOKUMENTASI & SERTIFIKAT)
        ========================================================= -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-navy/85 modal-backdrop" role="dialog" aria-modal="true">
+  <div id="lightbox-modal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-navy/85 modal-backdrop" role="dialog" aria-modal="true" aria-label="Pratinjau media">
     <div class="bg-ivory text-navy w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-navy/15 shadow-xl p-6 relative">
       <button type="button" id="close-lightbox-btn" class="float-right w-9 h-9 rounded-xl border border-navy/15 hover:border-orange hover:text-orange flex items-center justify-center transition-colors interactive" aria-label="Tutup pratinjau">
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -524,7 +495,7 @@
   <!-- =========================================================
        MODAL PIN (Ctrl+E atau 5x klik nama di navbar)
        ========================================================= -->
-  <div id="pin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-navy/80 modal-backdrop">
+  <div id="pin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-navy/80 modal-backdrop" role="dialog" aria-modal="true" aria-label="PIN Quick Editor">
     <div class="bg-ivory text-navy w-full max-w-xs rounded-2xl border border-navy/15 shadow-xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-navy/70">PIN Editor</span>
@@ -533,7 +504,7 @@
         </button>
       </div>
       <form id="pin-form" class="space-y-3">
-        <input type="password" id="pin-input" placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-dark border border-navy/15 focus:border-orange focus:outline-none font-mono text-sm" />
+        <input type="password" id="pin-input" aria-label="Masukkan PIN Editor" placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-dark border border-navy/15 focus:border-orange focus:outline-none font-mono text-sm" />
         <p id="pin-error" class="hidden font-mono text-xs text-orange">PIN tidak sesuai.</p>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-orange text-ivory text-xs font-semibold uppercase tracking-wider transition-colors">Buka Editor</button>
       </form>
@@ -543,7 +514,7 @@
   <!-- =========================================================
        QUICK EDITOR DRAWER (Firebase Sync + URL/Drive Mode)
        ========================================================= -->
-  <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-[115] w-full max-w-md bg-ivory text-navy border-l border-navy/20 translate-x-full transition-transform duration-300 flex flex-col">
+  <aside id="editor-drawer" aria-hidden="true" aria-label="Quick Editor" class="fixed inset-y-0 right-0 z-[115] w-full max-w-md bg-ivory text-navy border-l border-navy/20 translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 bg-navy text-ivory flex items-center justify-between">
       <div>
         <h2 class="font-display font-bold text-lg">Quick Editor</h2>
@@ -563,8 +534,8 @@
       <!-- Login Email & Password Pemilik -->
       <div id="ed-email-login-box" class="p-3.5 rounded-xl bg-ivory-dark border border-navy/15 space-y-2">
         <p class="font-mono uppercase text-navy/70 text-[10px]">Login Pemilik (Alternatif Email &amp; Password)</p>
-        <input type="email" id="ed-auth-email" value="rasyidalfr@gmail.com" placeholder="Email pemilik" class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
-        <input type="password" id="ed-auth-pass" placeholder="Password Firebase" class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="email" id="ed-auth-email" aria-label="Email pemilik" value="rasyidalfr@gmail.com" placeholder="Email pemilik" class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="password" id="ed-auth-pass" aria-label="Password Firebase" placeholder="Password Firebase" class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
         <button type="button" id="ed-email-login-btn" class="w-full py-2 rounded-xl bg-navy hover:bg-orange text-ivory font-mono text-[11px] uppercase tracking-wider transition-colors">
           Masuk dengan Email
         </button>
@@ -573,14 +544,14 @@
       <!-- 1. Identitas -->
       <div class="p-3.5 rounded-xl bg-ivory-dark/70 border border-navy/15 space-y-2">
         <p class="font-mono font-medium uppercase text-navy">1. Identitas &amp; Foto Utama</p>
-        <input type="text" id="ed-hero-url" placeholder="Link Foto Profil Hero (URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
-        <input type="text" id="ed-hero-alt-url" placeholder="Link Foto Hover Hero (opsional, URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
-        <input type="text" id="ed-about-url" placeholder="Link Foto Kegiatan Tentang (URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
-        <input type="text" id="ed-name" placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
-        <input type="text" id="ed-location" placeholder="Lokasi" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
-        <input type="text" id="ed-tagline" placeholder="Tagline" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
-        <textarea id="ed-short-desc" rows="2" placeholder="Deskripsi Singkat Hero" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15"></textarea>
-        <textarea id="ed-about-text" rows="3" placeholder="Narasi Tentang" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15"></textarea>
+        <input type="text" id="ed-hero-url" aria-label="Link Foto Profil Hero" placeholder="Link Foto Profil Hero (URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="text" id="ed-hero-alt-url" aria-label="Link Foto Hover Hero" placeholder="Link Foto Hover Hero (opsional, URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="text" id="ed-about-url" aria-label="Link Foto Kegiatan Tentang" placeholder="Link Foto Kegiatan Tentang (URL / Drive)" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15 font-mono text-[11px]" />
+        <input type="text" id="ed-name" aria-label="Nama Lengkap" placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
+        <input type="text" id="ed-location" aria-label="Lokasi" placeholder="Lokasi" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
+        <input type="text" id="ed-tagline" aria-label="Tagline" placeholder="Tagline" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15" />
+        <textarea id="ed-short-desc" aria-label="Deskripsi Singkat Hero" rows="2" placeholder="Deskripsi Singkat Hero" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15"></textarea>
+        <textarea id="ed-about-text" aria-label="Narasi Tentang" rows="3" placeholder="Narasi Tentang" class="w-full px-3 py-2 rounded-xl bg-ivory border border-navy/15"></textarea>
       </div>
 
       <!-- 2. Pengalaman -->
@@ -628,12 +599,12 @@
 
     <div class="p-4 bg-ivory-dark border-t border-navy/15 flex gap-2">
       <button type="button" id="ed-apply-btn" class="flex-1 py-2.5 rounded-xl bg-orange hover:bg-orange-hover text-ivory font-semibold text-xs uppercase tracking-wider transition-colors">Simpan &amp; Sync</button>
-      <button type="button" id="ed-download-btn" class="flex-1 py-2.5 rounded-xl border border-navy/20 bg-ivory text-navy font-semibold text-xs uppercase tracking-wider hover:border-orange hover:text-orange transition-colors">Unduh HTML</button>
+      <button type="button" id="ed-download-btn" class="flex-1 py-2.5 rounded-xl border border-navy/20 bg-ivory text-navy font-semibold text-xs uppercase tracking-wider hover:border-orange hover:text-orange transition-colors">Backup JSON</button>
     </div>
   </aside>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-6 right-6 z-[120] translate-y-20 opacity-0 pointer-events-none transition-all duration-200 px-4 py-2.5 rounded-xl bg-navy text-ivory border border-ivory/15 shadow-lg font-mono text-xs">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[120] translate-y-20 opacity-0 pointer-events-none transition-all duration-200 px-4 py-2.5 rounded-xl bg-navy text-ivory border border-ivory/15 shadow-lg font-mono text-xs">
     <span id="toast-msg">Berhasil.</span>
   </div>
 
