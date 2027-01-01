@@ -371,6 +371,41 @@ function scheduleHydrate() {
   hydrateDebounceTimer = setTimeout(() => hydrateAll(), 60);
 }
 
+function normalizeProjectUrl(raw) {
+  const clean = String(raw || "").trim();
+  if (!clean) return "";
+  if (/^https?:\/\//i.test(clean) || /^data:/i.test(clean)) return clean;
+  if (/^(videos\/|\.\/)/i.test(clean)) return clean;
+  return `https://${clean}`;
+}
+
+function parseProjectSource(raw) {
+  const clean = normalizeProjectUrl(raw);
+  if (!clean) return { type: "none", href: "" };
+  const ytId = getYouTubeId(clean);
+  if (ytId) {
+    const isShort = /youtube\.com\/shorts\//i.test(clean);
+    return {
+      type: "youtube",
+      id: ytId,
+      isShort,
+      thumb: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+      embed: `https://www.youtube.com/embed/${ytId}?rel=0&autoplay=1`,
+      href: clean,
+    };
+  }
+  const noQuery = clean.split(/[?#]/)[0].toLowerCase();
+  if (/\.(mp4|webm|mov|m4v)$/.test(noQuery) || /^data:video\//.test(clean.toLowerCase())) {
+    return { type: "video", src: clean, href: clean };
+  }
+  if (/\.(png|jpe?g|webp|gif|svg)$/.test(noQuery) || /drive\.google\.com\/(file|open|uc)/i.test(clean)) {
+    return { type: "image", src: normalizeImageUrl(clean), href: clean };
+  }
+  let domain = "website";
+  try { domain = new URL(clean).hostname.replace(/^www\./, ""); } catch (_) {}
+  return { type: "website", src: clean, domain, href: clean };
+}
+
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
   if (!grid) return;
@@ -389,26 +424,54 @@ function renderProjects() {
     return "layout-dashboard";
   };
   grid.innerHTML = list.map((p, idx) => {
-    const hasUrl = p.url && /^https?:\/\//i.test(p.url.trim());
+    const srcInfo = parseProjectSource(p.url || p.image || "");
+    const hasUrl = srcInfo.type !== "none";
     const tagsPills = (p.tags || []).map(t => `<span class="px-2.5 py-1 rounded-full bg-ivory border border-navy/10 font-mono text-[10px] text-navy/75">${escapeHtml(t)}</span>`).join("");
     let previewHtml = "";
-    if (hasUrl) {
-      const cleanUrl = p.url.trim();
-      const domain = safeDomainLabel(cleanUrl);
+    if (srcInfo.type === "youtube") {
+      previewHtml = `
+        <div class="relative aspect-[16/10] w-full bg-navy border-b border-navy/10 overflow-hidden flex items-center justify-center">
+          <img src="${escapeHtml(srcInfo.thumb)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-contain" loading="lazy" />
+          <span class="absolute inset-0 bg-navy/20 flex items-center justify-center group-hover:bg-navy/35 transition-colors">
+            <span class="w-12 h-12 rounded-full bg-orange text-ivory flex items-center justify-center shadow-md">
+              <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+            </span>
+          </span>
+          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-navy/85 border border-ivory/15 text-ivory font-mono text-[9px] uppercase tracking-wider">${srcInfo.isShort ? "Shorts" : "YouTube"}</span>
+        </div>
+      `;
+    } else if (srcInfo.type === "video") {
+      previewHtml = `
+        <div class="relative aspect-[16/10] w-full bg-navy border-b border-navy/10 overflow-hidden flex items-center justify-center">
+          <video src="${escapeHtml(srcInfo.src)}" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-contain pointer-events-none"></video>
+          <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-navy/85 border border-ivory/15 text-ivory font-mono text-[9px] uppercase tracking-wider">
+            <i data-lucide="play" class="w-2.5 h-2.5 fill-current"></i>
+            <span>Video</span>
+          </span>
+        </div>
+      `;
+    } else if (srcInfo.type === "image") {
+      previewHtml = `
+        <div class="aspect-[16/10] w-full bg-ivory-dark border-b border-navy/10 overflow-hidden flex items-center justify-center">
+          <img src="${escapeHtml(srcInfo.src)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-contain" loading="lazy" />
+        </div>
+      `;
+    } else if (srcInfo.type === "website") {
       previewHtml = `
         <div class="aspect-[16/10] w-full bg-ivory border-b border-navy/10 overflow-hidden flex flex-col">
           <div class="h-6 px-2.5 bg-ivory-dark border-b border-navy/10 flex items-center gap-1.5 shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-orange/70"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-acid/80"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-sage/50"></span>
-            <span class="ml-1 font-mono text-[9px] text-navy/55 truncate">${escapeHtml(domain)}</span>
+            <span class="ml-1 font-mono text-[9px] text-navy/55 truncate">${escapeHtml(srcInfo.domain)}</span>
           </div>
           <div class="relative flex-1 w-full bg-ivory overflow-hidden">
             <iframe
-              src="${escapeHtml(cleanUrl)}"
+              src="${escapeHtml(srcInfo.src)}"
               title="Preview ${escapeHtml(p.title)}"
               loading="lazy"
-              sandbox="allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer-when-downgrade"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               class="w-[200%] h-[200%] origin-top-left scale-50 border-0 pointer-events-none bg-white"
             ></iframe>
             <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-navy/85 border border-ivory/15 text-ivory font-mono text-[9px] uppercase tracking-wider">
@@ -450,7 +513,7 @@ function renderProjects() {
         <div class="px-5 py-3.5 border-t border-navy/10 flex items-center justify-between gap-3">
           <div class="flex flex-wrap gap-1.5">${tagsPills}</div>
           ${hasUrl ? `
-            <a href="${escapeHtml(p.url.trim())}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wider text-orange hover:text-navy transition-colors shrink-0 interactive">
+            <a href="${escapeHtml(srcInfo.href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-wider text-orange hover:text-navy transition-colors shrink-0 interactive">
               <span>Open</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
@@ -727,32 +790,50 @@ function openGalleryLightbox(id, slideIdx = 0) {
 function openProjectLightbox(idx) {
   const p = (PORTFOLIO_CONFIG.projects || [])[idx];
   if (!p) return;
-  const hasUrl = p.url && /^https?:\/\//i.test(p.url.trim());
-  const cleanUrl = hasUrl ? p.url.trim() : "";
+  const srcInfo = parseProjectSource(p.url || p.image || "");
+  const hasUrl = srcInfo.type !== "none";
   const tagsPills = (p.tags || []).map(t => `<span class="px-2.5 py-1 rounded-full bg-ivory-dark border border-navy/10 font-mono text-[10px] text-navy/80">${escapeHtml(t)}</span>`).join("");
 
-  let liveHtml = "";
-  if (hasUrl) {
-    let domain = "website";
-    try { domain = new URL(cleanUrl).hostname.replace(/^www\./, ""); } catch (_) {}
-    liveHtml = `
+  let mediaHtml = "";
+  if (srcInfo.type === "youtube") {
+    const frameClass = srcInfo.isShort
+      ? "aspect-[9/16] h-[64vh] max-h-[540px] w-auto max-w-full mx-auto"
+      : "aspect-video w-full";
+    mediaHtml = `
+      <div class="${frameClass} rounded-xl overflow-hidden border border-navy/10 bg-navy">
+        <iframe
+          src="${escapeHtml(srcInfo.embed)}"
+          title="${escapeHtml(p.title)}"
+          class="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    `;
+  } else if (srcInfo.type === "video") {
+    mediaHtml = `<video src="${escapeHtml(srcInfo.src)}" controls autoplay playsinline class="w-full max-h-[65vh] object-contain rounded-xl border border-navy/10 bg-navy mx-auto"></video>`;
+  } else if (srcInfo.type === "image") {
+    mediaHtml = `<img src="${escapeHtml(srcInfo.src)}" alt="${escapeHtml(p.title)}" class="w-full max-h-[62vh] object-contain rounded-xl border border-navy/10 bg-ivory-dark mx-auto" />`;
+  } else if (srcInfo.type === "website") {
+    mediaHtml = `
       <div class="rounded-xl overflow-hidden border border-navy/15 bg-white">
         <div class="h-8 px-3 bg-ivory-dark border-b border-navy/10 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="w-2 h-2 rounded-full bg-orange/75 shrink-0"></span>
             <span class="w-2 h-2 rounded-full bg-acid/85 shrink-0"></span>
             <span class="w-2 h-2 rounded-full bg-sage/55 shrink-0"></span>
-            <span class="ml-1.5 font-mono text-[10px] text-navy/65 truncate">${escapeHtml(domain)}</span>
+            <span class="ml-1.5 font-mono text-[10px] text-navy/65 truncate">${escapeHtml(srcInfo.domain)}</span>
           </div>
-          <a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-wider text-orange hover:text-navy shrink-0 inline-flex items-center gap-1 interactive">
+          <a href="${escapeHtml(srcInfo.href)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-wider text-orange hover:text-navy shrink-0 inline-flex items-center gap-1 interactive">
             <span>New Tab</span>
             <i data-lucide="external-link" class="w-3 h-3"></i>
           </a>
         </div>
         <iframe
-          src="${escapeHtml(cleanUrl)}"
+          src="${escapeHtml(srcInfo.src)}"
           title="Live Website ${escapeHtml(p.title)}"
           class="w-full h-[56vh] border-0 bg-white"
+          referrerpolicy="no-referrer-when-downgrade"
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
           allowfullscreen
         ></iframe>
@@ -766,12 +847,12 @@ function openProjectLightbox(idx) {
       <span>${escapeHtml(p.category || "Project")} &middot; ${escapeHtml(p.year || "2026")}</span>
     </div>
     <h3 class="font-display font-bold text-2xl tracking-tight text-navy">${escapeHtml(p.title)}</h3>
-    ${liveHtml}
+    ${mediaHtml}
     <p class="text-sm text-sage leading-relaxed">${escapeHtml(p.description || "")}</p>
     <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-navy/10">
       <div class="flex flex-wrap gap-1.5">${tagsPills}</div>
       ${hasUrl ? `
-        <a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange hover:bg-orange-hover text-ivory text-xs font-semibold transition-colors interactive">
+        <a href="${escapeHtml(srcInfo.href)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange hover:bg-orange-hover text-ivory text-xs font-semibold transition-colors interactive">
           <span>Buka Proyek</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
@@ -897,7 +978,7 @@ function renderEditorProjects() {
       </div>
       <textarea rows="2" data-i="${i}" data-f="description" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Deskripsi singkat">${escapeHtml(p.description || "")}</textarea>
       <input type="text" data-i="${i}" data-f="tags" value="${escapeHtml((p.tags || []).join(", "))}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15" placeholder="Tag pisahkan koma" />
-      <input type="text" data-i="${i}" data-f="url" value="${escapeHtml(p.url || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link Live Website (https://...)" />
+      <input type="text" data-i="${i}" data-f="url" value="${escapeHtml(p.url || "")}" class="ed-proj w-full px-2 py-1 rounded-xl border border-navy/15 font-mono text-[10px]" placeholder="Link Website / YouTube / Shorts / .mp4" />
     </div>
   `).join("");
   bindEditorListButtons(wrap);
